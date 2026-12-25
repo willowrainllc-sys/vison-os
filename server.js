@@ -7,6 +7,8 @@
 
 const http = require('http');
 const https = require('https');
+const tls = require('tls');
+const net = require('net');
 const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
@@ -149,42 +151,188 @@ function readBody(req) {
   });
 }
 
-function proxyPost(targetUrl, payload, authHeader) {
+// Raw-socket HTTP-proxy POST for own-host slots behind a tunnel proxy
+// (e.g. Tailscale :3130). Node's http client rejects absolute-URI proxy
+// paths and its CONNECT handling hangs up against this proxy, so write the
+// request manually: absolute-URI for http targets, CONNECT+TLS for https.
+function rawProxyPost(parsed, proxy, body, headers, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const targetPort = parsed.port || (parsed.protocol === 'https:' ? 443 : 80);
+    const authority = `${parsed.hostname}:${targetPort}`;
+    const requestHead = (requestTarget) => {
+      const lines = [
+        `POST ${requestTarget} HTTP/1.1`,
+        `Host: ${authority}`,
+        ...Object.entries(headers).map(([k, v]) => `${k}: ${v}`),
+        'Connection: close',
+        '',
+        '',
+      ];
+      return lines.join('\r\n');
+    };
+    let settled = false;
+    const fail = (err) => { if (!settled) { settled = true; reject(err); } };
+    const socket = net.connect(Number(proxy.port || 80), proxy.hostname);
+    socket.setTimeout(timeoutMs, () => { socket.destroy(); fail(new Error('Upstream timeout')); });
+    socket.on('error', fail);
+    const collect = (stream, initial) => {
+      const chunks = initial && initial.length ? [initial] : [];
+      stream.on('data', (c) => chunks.push(c));
+      stream.on('error', fail);
+      stream.on('end', () => {
+        if (settled) return;
+        settled = true;
+        const raw = Buffer.concat(chunks);
+        const headEnd = raw.indexOf('\r\n\r\n');
+        if (headEnd < 0) return reject(new Error('Malformed upstream response'));
+        const head = raw.slice(0, headEnd).toString('utf8');
+        const status = Number((head.match(/^HTTP\/\d\.\d (\d{3})/) || [])[1] || 500);
+        let payload = raw.slice(headEnd + 4);
+        if (/transfer-encoding:\s*chunked/i.test(head)) {
+          const parts = [];
+          let offset = 0;
+          while (offset < payload.length) {
+            const lineEnd = payload.indexOf('\r\n', offset);
+            if (lineEnd < 0) break;
+            const size = parseInt(payload.slice(offset, lineEnd).toString('utf8'), 16);
+            if (!size) break;
+            parts.push(payload.slice(lineEnd + 2, lineEnd + 2 + size));
+            offset = lineEnd + 2 + size + 2;
+          }
+          payload = Buffer.concat(parts);
+        }
+        resolve({ status, body: payload.toString('utf8') });
+      });
+    };
+    socket.on('connect', () => {
+      if (parsed.protocol !== 'https:') {
+        collect(socket);
+        socket.write(requestHead(parsed.href) + body);
+        return;
+      }
+      socket.write(`CONNECT ${authority} HTTP/1.1\r\nHost: ${authority}\r\nProxy-Connection: keep-alive\r\n\r\n`);
+      let buf = Buffer.alloc(0);
+      const onData = (chunk) => {
+        buf = Buffer.concat([buf, chunk]);
+        const headEnd = buf.indexOf('\r\n\r\n');
+        if (headEnd < 0) return;
+        socket.removeListener('data', onData);
+        const head = buf.slice(0, headEnd).toString('utf8');
+        const status = Number((head.match(/^HTTP\/\d\.\d (\d{3})/) || [])[1] || 0);
+        if (status !== 200) {
+          socket.destroy();
+          return fail(new Error(`Proxy CONNECT failed: HTTP ${status}`));
+        }
+        const tlsSocket = tls.connect({ socket, servername: parsed.hostname });
+        tlsSocket.setTimeout(timeoutMs, () => { tlsSocket.destroy(); fail(new Error('Upstream timeout')); });
+        tlsSocket.on('secureConnect', () => {
+          collect(tlsSocket, buf.slice(headEnd + 4));
+          tlsSocket.write(requestHead(parsed.pathname + parsed.search) + body);
+        });
+        tlsSocket.on('error', fail);
+      };
+      socket.on('data', onData);
+    });
+  });
+}
+
+function proxyPost(targetUrl, payload, authHeader, proxyUrl = '', timeoutMs = 180000) {
   return new Promise((resolve, reject) => {
     let parsed;
+    let proxy = null;
     try {
       parsed = new URL(targetUrl);
+      if (proxyUrl) proxy = new URL(proxyUrl);
     } catch {
       return reject(new Error('Invalid target URL'));
     }
-    const lib = parsed.protocol === 'https:' ? https : http;
     const body = JSON.stringify(payload);
     const headers = {
       'Content-Type': 'application/json',
       'Content-Length': Buffer.byteLength(body),
     };
     if (authHeader) headers.Authorization = authHeader;
-
-    const req = lib.request(
-      {
+    const onResponse = (up) => {
+      let out = '';
+      up.on('data', (c) => (out += c));
+      up.on('end', () => resolve({ status: up.statusCode || 500, body: out }));
+    };
+    const send = (lib, options) => {
+      const req = lib.request({ ...options, method: 'POST', headers, timeout: timeoutMs }, onResponse);
+      req.on('timeout', () => req.destroy(new Error('Upstream timeout')));
+      req.on('error', reject);
+      req.write(body);
+      req.end();
+    };
+    const targetPort = parsed.port || (parsed.protocol === 'https:' ? 443 : 80);
+    if (!proxy) {
+      return send(parsed.protocol === 'https:' ? https : http, {
         hostname: parsed.hostname,
-        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        port: targetPort,
         path: parsed.pathname + parsed.search,
-        method: 'POST',
-        headers,
-        timeout: 180000,
-      },
-      (up) => {
-        let out = '';
-        up.on('data', (c) => (out += c));
-        up.on('end', () => resolve({ status: up.statusCode || 500, body: out }));
-      }
-    );
-    req.on('timeout', () => req.destroy(new Error('Upstream timeout')));
-    req.on('error', reject);
-    req.write(body);
-    req.end();
+      });
+    }
+    // Optional HTTP proxy (e.g. Tailscale tunnel proxy on :3130) for own-host
+    // slots only. Proxy URL comes from env, never from the request body.
+    rawProxyPost(parsed, proxy, body, headers, timeoutMs).then(resolve, reject);
   });
+}
+
+// --- Anthony's own-model slots (VISION-OS-MY-1214-1) ---
+// Order: 1) MY_1214_* slot when seated, 2) OWN_OLLAMA_* gen-x 9B exact.
+// No HF/commercial/hosted fallback ever: if no seated slot answers, honest 502.
+// Tokens/base/proxy values stay in env only; disclosure returns booleans only.
+const GEN_X_9B_MODEL = 'eriktonon/deepseek-v4.1-flash-1017:latest';
+function myModelSlots() {
+  const my1214Base = (process.env.MY_1214_BASE_URL || '').replace(/\/$/, '');
+  const my1214Model = process.env.MY_1214_MODEL || '';
+  const ownBase = (process.env.OWN_OLLAMA_BASE_URL || '').replace(/\/$/, '');
+  return [
+    {
+      slot: 'my-1214',
+      order: 1,
+      engine: 'my-1214-own-host',
+      label: 'Anthony 1214 slot, tried first when seated',
+      baseUrl: my1214Base,
+      model: my1214Model,
+      token: process.env.MY_1214_TOKEN || '',
+      proxyUrl: process.env.MY_1214_PROXY_URL || '',
+      env: { baseUrl: 'MY_1214_BASE_URL', model: 'MY_1214_MODEL', token: 'MY_1214_TOKEN', proxyUrl: 'MY_1214_PROXY_URL' },
+      seated: !!(my1214Base && my1214Model),
+    },
+    {
+      slot: 'own-ollama-gen-x-9b',
+      order: 2,
+      engine: 'my-uncensored-own-host-gen-x-9b',
+      label: 'Anthony uncensored own-host gen-x 9B exact, not 763B 1214',
+      baseUrl: ownBase,
+      model: process.env.OWN_OLLAMA_MODEL || GEN_X_9B_MODEL,
+      token: process.env.OWN_GATEWAY_TOKEN || '',
+      proxyUrl: process.env.OWN_OLLAMA_PROXY_URL || '',
+      env: { baseUrl: 'OWN_OLLAMA_BASE_URL', model: 'OWN_OLLAMA_MODEL', token: 'OWN_GATEWAY_TOKEN', proxyUrl: 'OWN_OLLAMA_PROXY_URL' },
+      seated: !!ownBase,
+    },
+  ];
+}
+function slotDisclosure(slot) {
+  return {
+    slot: slot.slot,
+    order: slot.order,
+    engine: slot.engine,
+    label: slot.label,
+    seated: slot.seated,
+    model: slot.model || null,
+    baseSeated: !!slot.baseUrl,
+    tokenSeated: !!slot.token,
+    proxySeated: !!slot.proxyUrl,
+    env: slot.env,
+  };
+}
+function chatCompletionsUrl(baseUrl) {
+  const base = String(baseUrl || '').replace(/\/$/, '');
+  if (/\/chat\/completions$/.test(base)) return base;
+  if (/\/v1$/.test(base)) return base + '/chat/completions';
+  return base + '/v1/chat/completions';
 }
 
 
@@ -301,13 +449,22 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Anthony's uncensored model only: own-host gateway via env, no hosted fallback.
+  // Anthony's uncensored models only: MY_1214 slot first when seated, then
+  // OWN_OLLAMA gen-x 9B exact. No HF/commercial/hosted fallback; honest 502.
   if (reqUrl.pathname === '/api/my-model' && req.method === 'GET') {
-    const base = process.env.OWN_OLLAMA_BASE_URL || '';
-    return sendJson(res, 200, { ok: true, engine: 'my-uncensored-own-host', seated: !!base,
-      model: process.env.OWN_OLLAMA_MODEL || 'eriktonon/deepseek-v4.1-flash-1017:latest',
-      label: 'Anthony uncensored own-host 9B exact, not 763B 1214',
-      error: base ? null : 'MY UNCENSORED MODEL NOT SEATED - set OWN_OLLAMA_BASE_URL/MODEL/OWN_GATEWAY_TOKEN env on host' });
+    const slots = myModelSlots();
+    const firstSeated = slots.find((s) => s.seated) || null;
+    return sendJson(res, 200, {
+      ok: true,
+      engine: firstSeated ? firstSeated.engine : 'my-uncensored-own-host',
+      seated: !!firstSeated,
+      model: firstSeated ? firstSeated.model : GEN_X_9B_MODEL,
+      label: 'MY_1214 slot first when seated, then Anthony uncensored own-host gen-x 9B exact (not 763B 1214)',
+      order: slots.map((s) => s.slot),
+      slots: slots.map(slotDisclosure),
+      fallback: 'none - no HF/commercial/hosted fallback; honest 502 if no seated slot answers',
+      error: firstSeated ? null : 'MY UNCENSORED MODEL NOT SEATED - set MY_1214_BASE_URL+MY_1214_MODEL (+MY_1214_TOKEN) or OWN_OLLAMA_BASE_URL (+OWN_OLLAMA_MODEL/OWN_GATEWAY_TOKEN) env on host',
+    });
   }
   if (reqUrl.pathname === '/api/chat' && req.method === 'POST') {
     try {
@@ -317,11 +474,67 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'Missing targetUrl or payload' });
       }
       if (targetUrl === 'my-uncensored') {
-        const base = (process.env.OWN_OLLAMA_BASE_URL || '').replace(/\/$/, '');
-        if (!base) return sendJson(res, 502, { error: 'MY UNCENSORED MODEL NOT ANSWERING - own-host not seated, no fallback' });
-        targetUrl = base + '/chat/completions';
-        payload = { ...payload, model: process.env.OWN_OLLAMA_MODEL || payload.model };
-        apiKey = process.env.OWN_GATEWAY_TOKEN || '';
+        const slots = myModelSlots();
+        const seatedSlots = slots.filter((s) => s.seated);
+        if (!seatedSlots.length) {
+          return sendJson(res, 502, {
+            ok: false,
+            error: 'MY UNCENSORED MODEL NOT ANSWERING - no slot seated (MY_1214_BASE_URL+MY_1214_MODEL, or OWN_OLLAMA_BASE_URL), no fallback',
+            slots: slots.map(slotDisclosure),
+            attempts: [],
+          });
+        }
+        const attempts = [];
+        const startedAll = Date.now();
+        for (const slot of seatedSlots) {
+          const started = Date.now();
+          try {
+            const result = await proxyPost(
+              chatCompletionsUrl(slot.baseUrl),
+              { ...payload, model: slot.model, stream: false },
+              slot.token ? `Bearer ${slot.token}` : '',
+              slot.proxyUrl,
+              180000
+            );
+            const elapsedMs = Date.now() - started;
+            let json = null;
+            try { json = JSON.parse(result.body); } catch {}
+            if (result.status >= 200 && result.status < 300 && json && Array.isArray(json.choices)) {
+              attempts.push({ slot: slot.slot, engine: slot.engine, model: slot.model, status: result.status, elapsedMs, ok: true });
+              return sendJson(res, 200, {
+                ...json,
+                ok: true,
+                engine: slot.engine,
+                slot: slot.slot,
+                model: json.model || slot.model,
+                requestedModel: slot.model,
+                label: slot.label,
+                elapsedMs,
+                attempts,
+                ownSlotFallbackUsed: attempts.length > 1,
+                fallback: 'none - no HF/commercial/hosted fallback used',
+              });
+            }
+            attempts.push({
+              slot: slot.slot, engine: slot.engine, model: slot.model,
+              status: result.status, elapsedMs, ok: false,
+              error: (json && (json.error?.message || json.error)) || String(result.body || '').slice(0, 300) || 'empty upstream response',
+            });
+          } catch (err) {
+            attempts.push({
+              slot: slot.slot, engine: slot.engine, model: slot.model,
+              status: null, elapsedMs: Date.now() - started, ok: false,
+              error: err.message || 'upstream error',
+            });
+          }
+        }
+        return sendJson(res, 502, {
+          ok: false,
+          error: 'MY UNCENSORED MODEL NOT ANSWERING - seated slot(s) failed, no HF/commercial/hosted fallback',
+          slots: slots.map(slotDisclosure),
+          attempts,
+          elapsedMs: Date.now() - startedAll,
+        });
       }
       const auth = apiKey ? `Bearer ${apiKey}` : req.headers.authorization || '';
       const result = await proxyPost(targetUrl, payload, auth);
@@ -389,6 +602,10 @@ const server = http.createServer(async (req, res) => {
     }catch(e){return sendJson(res,502,{ok:false,engine:'rugcheck-keyless',error:e.message});}
   }
 
+  if (reqUrl.pathname === '/api/vision/status' && req.method === 'GET') {
+    const slots=myModelSlots();const seated=slots.find(s=>s.seated);
+    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',team:12,connectors:124,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,voice:'browser TTS+STT wake/barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status']});
+  }
   // Safe static file serving inside ROOT only
   let filePath = reqUrl.pathname === '/' ? '/index.html' : reqUrl.pathname;
   const safePath = path.normalize(filePath).replace(/^(\.\.[/\\])+/, '');
