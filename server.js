@@ -607,7 +607,7 @@ const server = http.createServer(async (req, res) => {
   if (reqUrl.pathname === '/api/ecosystem/status' && req.method === 'GET') {
     const slots=myModelSlots();const seated=slots.find(x=>x.seated);
     return sendJson(res,200,{ok:true,service:'VISION-ECOSYSTEM-1',
-      team:['Selena','Anthony Christopher','Alpha','Omega','Ghost','V.I.S.I.O.N.','Rumi Lily'],
+      name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:['Selena','Anthony Christopher','Alpha','Omega','Ghost','Vision (Visio)','Rumi Lily'],
       projects:8,connectors:124,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,
       browser:'Vision opens/closes own tabs; Anthony tabs via extension bridge or Playwright CDP, authorized own computer',
       location:'geolocation consent tap only',crawler:'public/own/authorized, robots+rate-limit, no stealth',
@@ -663,7 +663,7 @@ const server = http.createServer(async (req, res) => {
 
   if (reqUrl.pathname === '/api/vision/status' && req.method === 'GET') {
     const slots=myModelSlots();const seated=slots.find(s=>s.seated);
-    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',team:12,connectors:124,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,voice:'browser TTS+STT wake/barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status']});
+    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:12,connectors:124,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,voice:'browser TTS+STT wake Hello Vision/Hello Visio + barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status']});
   }
   // Safe static file serving inside ROOT only
   let filePath = reqUrl.pathname === '/' ? '/index.html' : reqUrl.pathname;

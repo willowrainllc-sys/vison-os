@@ -30,14 +30,15 @@
   const defaultAgents = [
     {
       id: 'vision',
-      name: 'V.I.S.I.O.N.',
+      name: 'Vision',
+      nickname: 'Visio',
       dept: 'Command',
       role: 'Hyper-realistic synthetic orchestrator & voice lead',
       model: 'PERSONAPLEX-DUPLEX',
       plexVoice: 'NATM1',
       pitch: 0.92,
       skills: ['Orchestration', 'Voice Duplex', 'Strategy'],
-      prompt: 'You are V.I.S.I.O.N., a calm, lucid, hyper-intelligent synthetic AI Command OS addressing the operator directly. Be composed, insightful, and concise.',
+      prompt: 'You are Vision, nickname Visio (not Jarvis), a calm, lucid, hyper-intelligent synthetic AI Command OS addressing the operator directly. Be composed, insightful, and concise.',
       xp: 450,
       status: 'READY',
       progress: 0,
@@ -978,14 +979,14 @@
     }
   }
 
-  // Wake-word detector: always listening for "Hello Vision" -> "Hello Anthony."
+  // Wake-word detector: always listening for "Hello Vision" / "Hello Visio" -> "Hello Anthony."
   function processHeardSpeech(transcript) {
     const clean = (transcript || '').trim();
     if (!clean) return;
     // Ignore speaker self-echo right after V.I.S.I.O.N. finishes speaking
-    if (Date.now() - lastSpokeEndAt < 650 && !/^(hello|hey|hi)\s+vision\b/i.test(clean)) return;
+    if (Date.now() - lastSpokeEndAt < 650 && !/^(hello|hey|hi)\s+(vision|visio)\b/i.test(clean)) return;
 
-    const wakeRe = /\b(hello|hey|hi|ok|okay)[,.\s]+vision\b[,.\s]*/i;
+    const wakeRe = /\b(hello|hey|hi|ok|okay)[,.\s]+(vision|visio)\b[,.\s]*/i;
     if (wakeRe.test(clean)) {
       const now = Date.now();
       if (now - lastWakeAt < 1800) return;
@@ -993,7 +994,7 @@
       const remainder = clean.replace(wakeRe, '').trim();
       const ag = getActiveAgent();
       audio.chime();
-      addLog('Wake word detected: "Hello Vision".', 'accent');
+      addLog('Wake word detected: "Hello Vision" / "Hello Visio".', 'accent');
       appendMessage('user', clean);
       if (remainder) {
         appendMessage('ai', 'Hello Anthony.', true, ag.name);
@@ -1048,7 +1049,7 @@
         // Fast wake-word trigger even before finalization, or handle finalized phrase
         if (res.isFinal) {
           processHeardSpeech(text);
-        } else if (/\b(hello|hey|hi)[,.\s]+vision\b$/i.test(text) && Date.now() - lastWakeAt > 2500) {
+        } else if (/\b(hello|hey|hi)[,.\s]+(vision|visio)\b$/i.test(text) && Date.now() - lastWakeAt > 2500) {
           processHeardSpeech(text);
         }
       }
@@ -1117,8 +1118,8 @@
       micPermissionDenied = false;
       setVoiceOut(true);
       await ensureMicStream();
-      addLog('ALWAYS-ON VOICE MODE ENGAGED (Wake word: "Hello Vision").', 'accent');
-      appendMessage('sys', `Live mode ON. Say "Hello Vision" anytime—she will respond "Hello Anthony."`);
+      addLog('ALWAYS-ON VOICE MODE ENGAGED (Wake words: "Hello Vision" / "Hello Visio").', 'accent');
+      appendMessage('sys', `Live mode ON. Say "Hello Vision" or "Hello Visio" anytime—she will respond "Hello Anthony."`);
       startListeningSafe();
     } else {
       if (restartTimer) clearTimeout(restartTimer);
@@ -1761,11 +1762,11 @@
       return `[${ag.name} • ${ag.dept}] I found matching context in your Second Brain Vault:\n${refs}\n\nConnect an optional live API endpoint in Settings to synthesize full AI answers from your vault.`;
     }
 
-    if (/\b(hello|hey|hi|ok|okay)[,.\s]+vision\b/i.test(low)) {
+    if (/\b(hello|hey|hi|ok|okay)[,.\s]+(vision|visio)\b/i.test(low)) {
       return 'Hello Anthony.';
     }
 
-    if (/(hello|hey|hi|good (morning|afternoon|evening)|jarvis)/i.test(low)) {
+    if (/(hello|hey|hi|good (morning|afternoon|evening)|visio)/i.test(low)) {
       return `Hello Anthony. ${ag.name} (${ag.dept}) is online and listening.`;
     }
 
@@ -2001,7 +2002,7 @@
     const who = config.callsign || 'Anthony';
     appendMessage(
       'ai',
-      `Good ${getDayPeriod()}, ${who}. ${ag.name} is online with always-on voice and wake-word listening armed. Say "Hello Vision" anytime—I will respond "Hello Anthony."`,
+      `Good ${getDayPeriod()}, ${who}. ${ag.name} is online with always-on voice and wake-word listening armed. Say "Hello Vision" or "Hello Visio" anytime—I will respond "Hello Anthony."`,
       true,
       ag.name
     );

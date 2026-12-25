@@ -4,7 +4,7 @@
    Location only after Anthony taps + browser consent. Crawler: public/own/
    authorized only, robots + rate limit server-side, no stealth. */
 (function(){
-const TEAM=[["Selena","Co-lead / comms / approvals"],["Anthony Christopher","Co-lead / key holder"],["Alpha","Towers / stores / ads"],["Omega","Board / relays / content"],["Ghost","Verify / vault queue"],["V.I.S.I.O.N.","Command OS / voice / browser"],["Rumi Lily","Lily side / media"]];
+const TEAM=[["Selena","Co-lead / comms / approvals"],["Anthony Christopher","Co-lead / key holder"],["Alpha","Towers / stores / ads"],["Omega","Board / relays / content"],["Ghost","Verify / vault queue"],["Vision (Visio)","Nickname Visio — Command OS / voice / browser"],["Rumi Lily","Lily side / media"]];
 const PROJECTS=[["Anthony ASI","Live TV / feed / connectors"],["Anthony Uncensored","Chat / connectors / HF"],["FreeChat Uncensored","Chat / connectors / HF"],["Vision OS","Team merge / voice / ecosystem"],["Uncensored Trading Agent","Paper / rug / sizer, executor locked"],["Willow Rain","Cleaning / hauling / web / Pantera"],["Content + Meme Tier 0","Drafts only, exact approval per post"],["Stores / Ads","CrazyTown / AdSense / AdMob audit"]];
 const ROUTINES=[["Team good morning","daily 9am America/Chicago"],["Gmail verification watch","hourly, no codes in chat"],["Fleet governor","daily, approval-gated"],["Messenger drafts","daily, login needed"],["Health reminders","from Dec 26 until appointments made"],["Dropbox refund guard","Dec 26 06:40 CT"]];
 const CAPS=[["Memory / second brain","WIRED local"],["Search / research","WIRED crawler+HF"],["Files / code","WIRED local+GitHub setup"],["Calendar","SETUP NEEDED independent grant"],["Email","SETUP NEEDED independent grant"],["Voice live","WIRED tap+mic permission"],["Browser open/close","WIRED own tabs; bridge for Anthony tabs"],["Location","WIRED consent tap"],["Crawl / scrape","WIRED public/own robots-limited"],["Tasks / approvals","WIRED local board"],["Routines","WIRED list, cron approval-gated"],["Connectors 124","WIRED/SETUP honest badges"]];
@@ -22,7 +22,7 @@ function renderContent(){const el=document.getElementById("veContent");if(!el)re
  el.innerHTML=content.map(c=>`<div class="ve-card"><b>${esc(c.title)}</b><p>${esc(c.kind)} • DRAFT — exact approval before post • ${esc(c.at)}</p></div>`).join("")||"<p>No content drafts queued.</p>";}
 function mount(){
  const p=document.createElement("section");p.className="vm-panel";p.id="vePanel";
- p.innerHTML=`<h2>Vision Ecosystem — team ⇄ Vision, live</h2>
+ p.innerHTML=`<h2>Vision Ecosystem — team ⇄ Vision (Visio), live</h2>
  <p id="veStatus">Checking ecosystem…</p>
  <h3>Team registry</h3><div class="vm-team">${TEAM.map(t=>`<div class="vm-card"><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p><span class="vm-badge ok">WIRED TO VISION</span></div>`).join("")}</div>
  <h3>Projects</h3><div class="vm-grid">${PROJECTS.map(t=>`<div class="ve-card"><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>`).join("")}</div>
@@ -63,7 +63,7 @@ function mount(){
  fetch("/api/ecosystem/status").then(r=>r.json()).then(d=>{veStatus.textContent=d.ok?`ECOSYSTEM LIVE • team ${d.team.length} • projects ${d.projects} • connectors ${d.connectors} • brain ${d.brain} • HF seated ${d.hfSeated}`:"Ecosystem status error"}).catch(()=>{veStatus.textContent="Ecosystem API offline — restart Vision server."});
  /* Extension bridge protocol: Anthony's Chrome extension can answer these
     postMessage types to open/close/focus his real tabs. No bridge = honest. */
- window.VisionEcosystem={team:TEAM,projects:PROJECTS,queue:()=>queue,openTab:u=>{const w=window.open(u,"_blank");if(w)tabs.push(w);return !!w},
+ window.VisionEcosystem={name:"Vision",nickname:"Visio",wakePhrases:["Hello Vision","Hello Visio"],team:TEAM,projects:PROJECTS,queue:()=>queue,openTab:u=>{const w=window.open(u,"_blank");if(w)tabs.push(w);return !!w},
   closeTabs:()=>{tabs.forEach(t=>{if(!t.closed)t.close()});tabs=[]},
   bridgeCommand:(type,url)=>window.postMessage({source:"vision-os",type,url},"*")};
 }

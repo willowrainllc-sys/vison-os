@@ -14,11 +14,11 @@ npm start
 Then open **http://localhost:8787** in Chrome or Edge.
 
 ## Included Features
-- **Always-On Voice & Wake Word:** Live mode and voice output default ON. Say **"Hello Vision"** and V.I.S.I.O.N. responds **"Hello Anthony."** (Allow Microphone access in the browser.)
+- **Always-On Voice & Wake Word:** Live mode and voice output default ON. Say **"Hello Vision"** or **"Hello Visio"** and Vision (nickname **Visio**, not Jarvis) responds **"Hello Anthony."** (Allow Microphone access in the browser.)
 - **AI Brain Presets (Settings):** Pre-wired to `oathbreaker-deepseek-v4.1-flash` (`https://oathbreaker.ai/v1/chat/completions`), plus presets for Ollama (`deepseek-v4.1-flash`), DeepSeek API, and LM Studio. API keys stay only in browser `localStorage`—never commit keys.
 - **CORS-Free Local Proxy (`server.js`):** Serves static files on port `8787`, `GET /api/health`, `POST /api/chat`, `GET /api/browser/status`, and `POST /api/browser/run`.
 - **Obscura + Playwright Browser Engine:** Optional live automation via Chrome DevTools Protocol (`obscura serve --port 9222` + `npm install playwright`). Standalone CLI example in `browser-runner.js`.
-- **Muse Network Roster & Co-Worker Builder:** Includes `V.I.S.I.O.N.`, `SELENA`, `ALPHA`, `OMEGA`, `GHOST`, and `RUMI LILY`, plus on-the-fly co-worker creation (`build coworker <name> as <role>`).
+- **Muse Network Roster & Co-Worker Builder:** Includes `Vision (Visio)`, `SELENA`, `ALPHA`, `OMEGA`, `GHOST`, and `RUMI LILY`, plus on-the-fly co-worker creation (`build coworker <name> as <role>`).
 - **Task Ops, Self-Heal & Thought Trace:** Multi-agent task assignment, collapsible `THOUGHT & REASON` traces, error recovery with lessons saved to the Second Brain Vault, `.webm` screen recording, and issue screenshot capture.
 - **Connectors Hub & Body Gates:** 54 connectors across 7 categories with local webhook URLs and honest `LOCAL` / `LINKED` / `UNLINKED` status badges.
 
@@ -62,3 +62,9 @@ Vision ⇄ team live ecosystem: team registry (Selena, Anthony Christopher, Alph
 - Location: geolocation only after Anthony taps TURN LOCATION ON + browser consent; weather via Open-Meteo.
 - Crawler `GET /api/crawl?url=`: public/own/authorized only, private/local hosts blocked, robots.txt respected, 1 req/2s, honest Vision-OS UA, no stealth/login bypass. Returns title/summary/links.
 - `GET /api/ecosystem/status`: team/projects/connectors/brain/HF honest status.
+
+
+## Name / nickname (VISION-NICKNAME-1, Dec 25, 2026)
+- Name: **Vision**. Nickname: **Visio** (not Jarvis).
+- Wake phrases: **"Hello Vision"** and **"Hello Visio"** (both kept; hey/hi/ok variants too).
+- Team registry lists her as **Vision (Visio)**; `/api/vision/status` and `/api/ecosystem/status` return `name`, `nickname`, and `wakePhrases`.
