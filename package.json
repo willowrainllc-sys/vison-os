@@ -1,0 +1,13 @@
+{
+  "name": "vision-command-os",
+  "version": "1.0.0",
+  "description": "V.I.S.I.O.N. Command OS AI Center — local server, CORS AI proxy, Obscura + Playwright bridge, always-on wake-word voice, task ops & self-heal console.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "browse": "node browser-runner.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

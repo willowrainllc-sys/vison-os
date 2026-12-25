@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Secrets & local environment
+.env
+.env.*
+*.key
+*.pem
+
+# Recordings & temporary captures
+*.webm
+*.mp4
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

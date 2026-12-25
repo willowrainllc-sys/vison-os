@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V.I.S.I.O.N. — Command OS AI Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Optical atmosphere & depth layers -->
+  <div class="bg-layer bg-radial" aria-hidden="true"></div>
+  <div class="bg-layer bg-grid" aria-hidden="true"></div>
+  <div class="bg-layer bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-layer bg-vignette" aria-hidden="true"></div>
+  <div class="alert-wash" id="alertWash" aria-hidden="true"></div>
+
+  <!-- Boot Sequence Overlay -->
+  <div class="boot-overlay" id="bootOverlay" role="dialog" aria-label="System initialization">
+    <div class="boot-card">
+      <div class="boot-ring-wrap" aria-hidden="true">
+        <div class="boot-ring outer"></div>
+        <div class="boot-ring inner"></div>
+        <div class="boot-core-dot"></div>
+      </div>
+      <div class="boot-title">V.I.S.I.O.N. <span class="boot-ver">OS 13.0</span></div>
+      <div class="boot-sub" id="bootStage">INITIALIZING OPTICAL KERNEL...</div>
+      <div class="boot-progress-track">
+        <div class="boot-progress-fill" id="bootProgressFill"></div>
+      </div>
+      <div class="boot-log" id="bootLog"></div>
+      <button type="button" class="boot-skip" id="bootSkipBtn">Skip Initialization [Enter]</button>
+    </div>
+  </div>
+
+  <!-- Main OS Shell -->
+  <div class="os-shell" id="osShell">
+    <!-- Top Tactical Telemetry Header -->
+    <header class="top-bar glass-panel">
+      <div class="top-left">
+        <div class="mac-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yel"></span>
+          <span class="dot grn"></span>
+        </div>
+        <div class="brand-mark" aria-hidden="true">
+          <span class="mark-hex"></span>
+          <span class="mark-dot"></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">V.I.S.I.O.N. <span class="badge-chip">OS 18 PRO</span></div>
+          <div class="brand-meta">vision-os.local &bull; DEEPSEEK V4.1 &bull; PERSONAPLEX</div>
+        </div>
+      </div>
+
+      <div class="top-center dynamic-island">
+        <div class="status-pill" id="aiStatePill" data-state="idle">
+          <span class="status-dot"></span>
+          <span class="status-label" id="aiStateLabel">STANDBY</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="hud-metric-inline">
+          <span class="label">UPTIME</span>
+          <span class="value tabular" id="uptimeDisplay">00:00:00</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="hud-metric-inline">
+          <span class="label">LOCAL</span>
+          <span class="value tabular" id="clockDisplay">--:--:--</span>
+        </div>
+        <div class="divider-v hide-sm"></div>
+        <div class="hud-metric-inline hide-sm">
+          <span class="label">VAULT</span>
+          <span class="value accent tabular" id="brainCountTop">0 MEM</span>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="theme-switcher" role="group" aria-label="Highlighter Theme">
+          <button type="button" class="theme-dot active" data-theme-btn="lime" title="Acid Lime Highlighter"></button>
+          <button type="button" class="theme-dot" data-theme-btn="yellow" title="Solar Yellow Highlighter"></button>
+          <button type="button" class="theme-dot" data-theme-btn="pink" title="Hyper Pink Highlighter"></button>
+        </div>
+        <button type="button" class="icon-btn" id="opsTopBtn" title="Task Ops, Co-Workers, Self-Heal & Screen Recorder">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L4 6v6c0 5 3.4 9.7 8 10 4.6-.3 8-5 8-10V6l-8-4z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="connectorsTopBtn" title="Command Lanes & Connectors Hub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="brainOpenTopBtn" title="Open Second Brain Vault">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 4a3 3 0 00-3 3v1a3 3 0 00-2 5.2A3 3 0 009 18h1v-5H8M12 4a3 3 0 013 3v1a3 3 0 012 5.2A3 3 0 0115 18h-1v-5h2" />
+            <path d="M12 4v16" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="soundToggleBtn" title="Toggle UI Audio Foley" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path class="sound-wave" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="paletteBtn" title="Command Palette (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="settingsBtn" title="System Configuration">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary 3-Column Tactical Grid -->
+    <main class="hud-grid">
+      <!-- LEFT RAIL: Telemetry, Sub-Systems, Second Brain -->
+      <aside class="rail rail-left">
+        <section class="glass-panel panel-telemetry">
+          <div class="panel-header">
+            <span class="panel-title">CORE TELEMETRY</span>
+            <span class="panel-code">SIMULATED</span>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-head">
+              <span class="metric-name">NEURAL LOAD</span>
+              <span class="metric-val tabular" id="valNeural">28.4%</span>
+            </div>
+            <div class="seg-bar" data-bar="neural"></div>
+            <canvas class="sparkline" id="sparkNeural" height="36"></canvas>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-head">
+              <span class="metric-name">MEMORY MATRIX</span>
+              <span class="metric-val tabular" id="valMemory">42.1%</span>
+            </div>
+            <div class="seg-bar" data-bar="memory"></div>
+            <canvas class="sparkline" id="sparkMemory" height="36"></canvas>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-head">
+              <span class="metric-name">UPLINK BANDWIDTH</span>
+              <span class="metric-val tabular" id="valUplink">842 Mb/s</span>
+            </div>
+            <div class="seg-bar" data-bar="uplink"></div>
+          </div>
+
+          <div class="mini-kpi-grid">
+            <div class="mini-kpi">
+              <span class="k-label">CORE TEMP</span>
+              <span class="k-val tabular" id="valTemp">38.6&deg;C</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="k-label">LATENCY</span>
+              <span class="k-val tabular" id="valLatency">11 ms</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="k-label">POWER CELL</span>
+              <span class="k-val tabular" id="valPower">99.4%</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="k-label">INTEGRITY</span>
+              <span class="k-val tabular accent" id="valIntegrity">100%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-panel panel-subsystems">
+          <div class="panel-header">
+            <span class="panel-title">SUB-SYSTEMS</span>
+            <span class="panel-code">CTRL-04</span>
+          </div>
+          <div class="subsystem-list" id="subsystemList"></div>
+        </section>
+
+        <section class="glass-panel panel-timers">
+          <div class="panel-header">
+            <span class="panel-title">SECOND BRAIN &bull; MEMORY</span>
+            <button type="button" class="mini-btn" id="openBrainBtn">VAULT</button>
+          </div>
+          <div class="brain-search-wrap">
+            <input type="text" id="brainQuickSearch" class="brain-quick-input" placeholder="Search SOPs, goals, notes..." />
+          </div>
+          <div class="notes-area" id="notesList"></div>
+        </section>
+      </aside>
+
+      <!-- CENTER STAGE: Holographic Arc Neural Core + Command Console -->
+      <section class="center-stage">
+        <div class="core-viewport glass-panel">
+          <div class="hud-corner tl" aria-hidden="true"></div>
+          <div class="hud-corner tr" aria-hidden="true"></div>
+          <div class="hud-corner bl" aria-hidden="true"></div>
+          <div class="hud-corner br" aria-hidden="true"></div>
+
+          <div class="core-overlay-top">
+            <div class="core-readout">
+              <span class="readout-tag">ACTIVE PERSONA</span>
+              <span class="readout-val" id="corePersonaLabel">V.I.S.I.O.N. &bull; COMMAND</span>
+            </div>
+            <div class="core-readout center-duplex" id="duplexHudPill" hidden>
+              <span class="duplex-dot"></span>
+              <span>FULL-DUPLEX LIVE &bull; BARGE-IN READY</span>
+            </div>
+            <div class="core-readout right">
+              <span class="readout-tag">REACTOR FLUX</span>
+              <span class="readout-val tabular" id="coreFlux">3.14 GW</span>
+            </div>
+          </div>
+
+          <canvas id="coreCanvas" aria-label="Interactive 3D holographic AI core"></canvas>
+
+          <div class="core-overlay-bottom">
+            <div class="core-readout-coord tabular" id="coreCoords">AZ 042.8&deg; &bull; EL +18.2&deg;</div>
+            <div class="core-mode-pills">
+              <button type="button" class="chip-btn duplex-chip" id="duplexToggleBtn" aria-pressed="true">Live: ON</button>
+              <button type="button" class="chip-btn pplex-chip" id="openPersonaPlexBtn">PersonaPlex</button>
+              <button type="button" class="chip-btn" id="openOpsBtn">Task Ops</button>
+              <button type="button" class="chip-btn" id="openConnectorsBtn">Connectors</button>
+              <button type="button" class="chip-btn danger-chip" data-quick="lockdown" id="lockdownBtn">Lockdown</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Transcript & Command Input Console -->
+        <div class="console-panel glass-panel">
+          <div class="panel-header">
+            <div class="active-agent-bar">
+              <span class="agent-badge-dot" id="activeAgentDot"></span>
+              <span class="panel-title" id="activeAgentTitle">V.I.S.I.O.N.</span>
+              <span class="mini-tag" id="activeAgentModel">COMMAND</span>
+              <span class="mini-tag lvl" id="activeAgentLevel">LVL 5</span>
+              <button type="button" class="mini-btn" id="editActiveAgentBtn" title="Customize Active Agent">TUNE</button>
+            </div>
+            <div class="header-actions">
+              <span class="engine-badge" id="engineBadge">LOCAL ENGINE</span>
+              <button type="button" class="mini-btn" id="voiceOutToggle" aria-pressed="true" title="Toggle Spoken Responses">VOICE: ON</button>
+              <button type="button" class="mini-btn" id="clearConsoleBtn" title="Clear Transcript">CLEAR</button>
+            </div>
+          </div>
+
+          <div class="transcript" id="transcript" role="log" aria-live="polite"></div>
+
+          <form class="cmd-form" id="cmdForm" autocomplete="off">
+            <span class="cmd-prompt" aria-hidden="true">&gt;_</span>
+            <input
+              type="text"
+              id="cmdInput"
+              class="cmd-input"
+              placeholder="Talk to active agent... (try: help, brain SOP :: body, deploy friday, timer 30)"
+              aria-label="Command input"
+            />
+            <button type="button" class="mic-btn" id="micBtn" title="Push-to-Talk Voice Input" aria-label="Start voice input">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="9" y="2" width="6" height="12" rx="3" />
+                <path d="M5 10a7 7 0 0014 0M12 17v5M8 22h8" />
+              </svg>
+            </button>
+            <button type="submit" class="send-btn">EXECUTE</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- RIGHT RAIL: Orbital Radar, AI Agent Studio Deck, Live Event Log -->
+      <aside class="rail rail-right">
+        <section class="glass-panel panel-radar">
+          <div class="panel-header">
+            <span class="panel-title">ORBITAL NODE RADAR</span>
+            <span class="panel-code" id="radarTargetCode">SAT-GLOBAL</span>
+          </div>
+          <div class="radar-wrap">
+            <canvas id="radarCanvas" aria-label="Interactive orbital node radar"></canvas>
+          </div>
+          <div class="radar-detail" id="radarDetail">
+            <span class="radar-node-name">Select a node on radar</span>
+            <span class="radar-node-meta tabular">6 active relays online</span>
+          </div>
+        </section>
+
+        <section class="glass-panel panel-agents">
+          <div class="panel-header">
+            <span class="panel-title">AI TEAM STUDIO</span>
+            <button type="button" class="mini-btn accent-mini" id="newAgentBtn">+ AGENT</button>
+          </div>
+          <div class="agent-list" id="agentList"></div>
+        </section>
+
+        <section class="glass-panel panel-logs">
+          <div class="panel-header">
+            <span class="panel-title">EVENT STREAM</span>
+            <span class="panel-code">LIVE</span>
+          </div>
+          <div class="log-feed" id="logFeed"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Agent Studio Modal (Create / Customize AI Team Members) -->
+  <div class="modal-backdrop" id="agentModal" hidden>
+    <div class="modal-card glass-panel settings-card" role="dialog" aria-modal="true" aria-label="AI Agent Studio">
+      <div class="panel-header">
+        <span class="panel-title" id="agentModalTitle">AGENT STUDIO</span>
+        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
+      </div>
+      <form class="settings-body" id="agentForm">
+        <input type="hidden" id="agId" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="agName">Agent Name</label>
+            <input type="text" id="agName" placeholder="NOVA" required />
+          </div>
+          <div class="form-group">
+            <label for="agDept">Department</label>
+            <input type="text" id="agDept" placeholder="Growth / Ops / Research" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="agRole">Short Mission Role</label>
+          <input type="text" id="agRole" placeholder="Lead strategy & funnel briefs" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="agModel">Model Profile</label>
+            <select id="agModel">
+              <option value="OPUS-REASON">OPUS-REASON (Deep Logic)</option>
+              <option value="SONNET-OPS">SONNET-OPS (Everyday Build)</option>
+              <option value="GEMINI-MULTI">GEMINI-MULTI (Research & Media)</option>
+              <option value="PERSONAPLEX-DUPLEX">PERSONAPLEX (Full-Duplex Voice)</option>
+              <option value="HAIKU-FAST">HAIKU-FAST (Rapid Reply)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="agPlexVoice">NVIDIA PersonaPlex Voice</label>
+            <select id="agPlexVoice">
+              <option value="NATM1">NATM1 (Natural Male 1)</option>
+              <option value="NATM0">NATM0 (Natural Male 0)</option>
+              <option value="NATM2">NATM2 (Natural Male 2)</option>
+              <option value="NATM3">NATM3 (Natural Male 3)</option>
+              <option value="NATF2">NATF2 (Natural Female 2)</option>
+              <option value="NATF0">NATF0 (Natural Female 0)</option>
+              <option value="NATF1">NATF1 (Natural Female 1)</option>
+              <option value="NATF3">NATF3 (Natural Female 3)</option>
+              <option value="VARM0">VARM0 (Variety Male 0)</option>
+              <option value="VARM1">VARM1 (Variety Male 1)</option>
+              <option value="VARM2">VARM2 (Variety Male 2)</option>
+              <option value="VARM3">VARM3 (Variety Male 3)</option>
+              <option value="VARM4">VARM4 (Variety Male 4)</option>
+              <option value="VARF0">VARF0 (Variety Female 0)</option>
+              <option value="VARF1">VARF1 (Variety Female 1)</option>
+              <option value="VARF2">VARF2 (Variety Female 2)</option>
+              <option value="VARF3">VARF3 (Variety Female 3)</option>
+              <option value="VARF4">VARF4 (Variety Female 4)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="agPitch">Free Browser Voice Pitch (<span id="agPitchVal">0.94</span>)</label>
+          <input type="range" id="agPitch" min="0.7" max="1.35" step="0.02" value="0.94" />
+        </div>
+        <div class="form-group">
+          <label for="agSkills">Skills (comma-separated)</label>
+          <input type="text" id="agSkills" placeholder="Briefs, Outreach, Automation" />
+        </div>
+        <div class="form-group">
+          <label for="agPrompt">PersonaPlex Role Prompt (System Instruction)</label>
+          <textarea id="agPrompt" rows="3" placeholder="You are a sharp, calm operations specialist focused on speed and clarity..."></textarea>
+        </div>
+        <div class="settings-actions">
+          <button type="button" class="mini-btn danger-text" id="deleteAgentBtn" hidden>Delete Agent</button>
+          <button type="submit" class="send-btn">SAVE AGENT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task Ops, Co-Workers, Self-Heal & Screen Recorder Modal -->
+  <div class="modal-backdrop" id="opsModal" hidden>
+    <div class="modal-card glass-panel ops-card" role="dialog" aria-modal="true" aria-label="Task Ops and Self-Heal Console">
+      <div class="panel-header">
+        <span class="panel-title">TASK OPS &bull; CO-WORKERS &bull; SELF-HEAL &amp; CAPTURE</span>
+        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
+      </div>
+      <div class="vault-body ops-grid">
+        <div class="ops-section">
+          <div class="gates-title">ACTIVE TASKS &amp; MULTI-AGENT ASSIGNMENT</div>
+          <form id="taskForm" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="text" id="taskTitleInput" class="brain-quick-input" style="flex:1;min-width:160px;" placeholder="Task name (e.g. Check Shopify &amp; fix broken link)" required />
+            <button type="submit" class="mini-btn accent-mini">RUN TASK</button>
+          </form>
+          <div class="task-agents-row" id="taskAgentPicker"></div>
+          <div class="task-list" id="taskList"></div>
+          <div class="settings-divider"></div>
+          <div class="gates-title">BUILD A CO-WORKER BOT</div>
+          <form id="coworkerForm" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="text" id="cwNameInput" class="conn-url-input" style="max-width:130px;" placeholder="Bot name" required />
+            <input type="text" id="cwRoleInput" class="conn-url-input" style="flex:1;min-width:140px;" placeholder="Role (e.g. QA Debugger, Scout)" required />
+            <button type="submit" class="mini-btn accent-mini">BUILD BOT</button>
+          </form>
+        </div>
+
+        <div class="ops-section">
+          <div class="gates-title">SCREEN RECORD &amp; ISSUE SCREENSHOT</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn accent-mini" id="recordScreenBtn">RECORD SCREEN</button>
+            <button type="button" class="mini-btn" id="captureShotBtn">SCREENSHOT ISSUE</button>
+          </div>
+          <div class="settings-note" id="recStatusLabel">Recorder idle. Captures real screen video (.webm) or Obscura/screen snapshots.</div>
+          <img id="shotPreviewImg" class="shot-preview" alt="Captured issue screenshot preview" hidden />
+          <div class="settings-note" id="captureMetaLabel" style="font-family:var(--font-mono);font-size:0.62rem;"></div>
+
+          <div class="settings-divider"></div>
+          <div class="gates-title">SELF-HEAL &amp; LEARNED LESSONS</div>
+          <div class="task-list" id="healLogList" style="max-height:175px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Lanes & Connectors Hub Modal (Muse + V.I.S.I.O.N.) -->
+  <div class="modal-backdrop" id="connectorsModal" hidden>
+    <div class="modal-card glass-panel connectors-card" role="dialog" aria-modal="true" aria-label="Command Lanes and Connectors Hub">
+      <div class="panel-header">
+        <span class="panel-title">COMMAND LANES &amp; CONNECTORS HUB</span>
+        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
+      </div>
+      <div class="vault-body">
+        <div class="conn-toolbar">
+          <input type="text" id="connSearch" class="brain-quick-input" placeholder="Search 45+ connectors (Shopify, Stripe, Plaid, Gmail, Twilio, Pixel...)" />
+          <div class="conn-cat-pills" id="connCatPills"></div>
+        </div>
+        <div class="conn-summary-row">
+          <span class="panel-code tabular" id="connStatsLabel">0 READY • 0 TOTAL</span>
+          <span class="panel-code" id="proxyHealthLabel">BRIDGE: CHECKING...</span>
+        </div>
+        <div class="conn-grid" id="connGrid"></div>
+        <div class="body-gates-box" id="obscuraPanel">
+          <div class="conn-top">
+            <span class="gates-title">BROWSER ENGINE &bull; OBSCURA + PLAYWRIGHT (CDP)</span>
+            <span class="conn-badge" id="obscuraStatusBadge">CHECKING...</span>
+          </div>
+          <p class="settings-note">
+            Drives the open-source Rust <strong>Obscura</strong> browser via <strong>Playwright</strong> (<code>connectOverCDP</code>). Setup: <code>obscura serve --port 9222</code> &amp; <code>npm install playwright</code>.
+          </p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+            <input type="url" id="obscuraCdpInput" class="conn-url-input" style="max-width:210px;" value="http://127.0.0.1:9222" placeholder="CDP URL" />
+            <input type="url" id="obscuraTargetUrl" class="conn-url-input" style="flex:1;min-width:180px;" placeholder="https://example.com" value="https://example.com" />
+            <button type="button" class="mini-btn accent-mini" id="obscuraLaunchBtn">LAUNCH OBSCURA</button>
+            <button type="button" class="mini-btn" id="obscuraOpenBtn">OPEN &amp; READ</button>
+            <button type="button" class="mini-btn" id="obscuraCloseBtn">CLOSE OBSCURA</button>
+          </div>
+          <div class="settings-note" id="obscuraOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;"></div>
+        </div>
+        <div class="body-gates-box">
+          <div class="gates-title">HONEST LIMITS &bull; BODY GATES (ALWAYS YOURS)</div>
+          <p class="settings-note">
+            Payments, legal signatures, face/fingerprint biometrics, gov-ID/selfie steps, seed phrases, and entering secrets stay strictly human-approved. No autopilot pulling of verification codes—and nothing is marked live without a verified read-back.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NVIDIA PersonaPlex + Free Voice AI Hub Modal -->
+  <div class="modal-backdrop" id="plexModal" hidden>
+    <div class="modal-card glass-panel vault-card" role="dialog" aria-modal="true" aria-label="Free Voice AI and NVIDIA PersonaPlex Hub">
+      <div class="panel-header">
+        <span class="panel-title">VOICE AI HUB &bull; FREE + NVIDIA PERSONAPLEX</span>
+        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
+      </div>
+      <div class="vault-body">
+        <div class="plex-section">
+          <div class="plex-head-row">
+            <span class="settings-subhead">1. FREE BUILT-IN VOICE AI (WORKS NOW, NO GPU)</span>
+            <button type="button" class="mini-btn accent-mini" id="testVoiceBtn">TEST VOICE</button>
+          </div>
+          <p class="settings-note">
+            Uses your browser's free speech engine for instant full-duplex barge-in. Edge &amp; Chrome include free Neural voices.
+          </p>
+          <div class="form-group">
+            <label for="browserVoiceSelect">Active Free Browser Voice</label>
+            <select id="browserVoiceSelect">
+              <option value="">Auto-Select Best Available Voice</option>
+            </select>
+          </div>
+          <div class="plex-btn-row">
+            <button type="button" class="send-btn" id="plexStartDuplexBtn">START LIVE DUPLEX</button>
+            <button type="button" class="mini-btn" id="plexVoiceOutBtn">TOGGLE VOICE OUT</button>
+          </div>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="plex-section">
+          <div class="plex-head-row">
+            <span class="settings-subhead">2. NVIDIA PERSONAPLEX (OPEN-SOURCE FULL-DUPLEX)</span>
+            <a class="mini-btn accent-mini" href="https://github.com/NVIDIA/personaplex" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GITHUB</a>
+          </div>
+          <p class="settings-note">
+            True speech-to-speech full-duplex AI (MIT code, NVIDIA Open Model weights on Hugging Face). Requires running the local Python server with a Hugging Face token.
+          </p>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="plexServerUrl">Local Server URL</label>
+              <input type="url" id="plexServerUrl" placeholder="https://localhost:8998" />
+            </div>
+            <div class="form-group">
+              <label for="plexVoiceQuick">Voice Embedding (active agent)</label>
+              <select id="plexVoiceQuick">
+                <option value="NATM1">NATM1 (Natural Male 1)</option>
+                <option value="NATM0">NATM0 (Natural Male 0)</option>
+                <option value="NATM2">NATM2 (Natural Male 2)</option>
+                <option value="NATM3">NATM3 (Natural Male 3)</option>
+                <option value="NATF2">NATF2 (Natural Female 2)</option>
+                <option value="NATF0">NATF0 (Natural Female 0)</option>
+                <option value="NATF1">NATF1 (Natural Female 1)</option>
+                <option value="NATF3">NATF3 (Natural Female 3)</option>
+                <option value="VARM0">VARM0 (Variety Male 0)</option>
+                <option value="VARM1">VARM1 (Variety Male 1)</option>
+                <option value="VARM2">VARM2 (Variety Male 2)</option>
+                <option value="VARM3">VARM3 (Variety Male 3)</option>
+                <option value="VARM4">VARM4 (Variety Male 4)</option>
+                <option value="VARF0">VARF0 (Variety Female 0)</option>
+                <option value="VARF1">VARF1 (Variety Female 1)</option>
+                <option value="VARF2">VARF2 (Variety Female 2)</option>
+                <option value="VARF3">VARF3 (Variety Female 3)</option>
+                <option value="VARF4">VARF4 (Variety Female 4)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>Install &amp; Launch Local PersonaPlex Server</span>
+              <button type="button" class="mini-btn" data-copy-target="plexLaunchCmd">COPY</button>
+            </div>
+            <pre id="plexLaunchCmd"></pre>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>Offline Run (Active Agent Voice &amp; Role Prompt)</span>
+              <button type="button" class="mini-btn" data-copy-target="plexOfflineCmd">COPY</button>
+            </div>
+            <pre id="plexOfflineCmd"></pre>
+          </div>
+
+          <div class="plex-btn-row">
+            <button type="button" class="send-btn" id="openPlexServerBtn">OPEN LOCAL PERSONAPLEX UI</button>
+            <a class="mini-btn" href="https://huggingface.co/nvidia/personaplex-7b-v1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">ACCEPT HF LICENSE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Brain Vault Modal -->
+  <div class="modal-backdrop" id="brainModal" hidden>
+    <div class="modal-card glass-panel vault-card" role="dialog" aria-modal="true" aria-label="Second Brain Knowledge Vault">
+      <div class="panel-header">
+        <span class="panel-title">SECOND BRAIN &bull; KNOWLEDGE VAULT</span>
+        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
+      </div>
+      <div class="vault-body">
+        <p class="settings-note">
+          Every entry here is searched locally and injected into your active agent's context automatically—and included in optional live API calls.
+        </p>
+        <form class="vault-add-form" id="brainForm">
+          <div class="form-row-2">
+            <input type="text" id="brainTitle" placeholder="Entry title (e.g., Launch SOP)" required />
+            <select id="brainCategory">
+              <option value="SOP">SOP</option>
+              <option value="GOAL">Goal</option>
+              <option value="CLIENT">Client</option>
+              <option value="IDEA">Idea</option>
+              <option value="NOTE">Note</option>
+            </select>
+          </div>
+          <textarea id="brainContent" rows="3" placeholder="Write context, instructions, or memory your AI team should know..." required></textarea>
+          <div class="vault-form-actions">
+            <input type="text" id="brainTags" placeholder="Tags (comma-separated, optional)" />
+            <button type="submit" class="send-btn">+ SAVE MEMORY</button>
+          </div>
+        </form>
+        <div class="vault-filter-row">
+          <input type="text" id="brainModalSearch" placeholder="Filter vault entries..." />
+          <span class="panel-code tabular" id="vaultCountLabel">0 ENTRIES</span>
+        </div>
+        <div class="vault-list" id="vaultList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="paletteModal" hidden>
+    <div class="modal-card glass-panel palette-card" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-search-row">
+        <span class="cmd-prompt">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Search commands, agents, themes, vault..." autocomplete="off" />
+        <button type="button" class="mini-btn" data-close-modal>ESC</button>
+      </div>
+      <div class="palette-list" id="paletteList"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-card glass-panel settings-card" role="dialog" aria-modal="true" aria-label="System settings">
+      <div class="panel-header">
+        <span class="panel-title">SYSTEM CONFIGURATION</span>
+        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
+      </div>
+      <div class="settings-body">
+        <p class="settings-note">
+          Runs out-of-the-box with a local engine, browser Web Speech duplex mode, Agent Studio, and Second Brain stored in <code>localStorage</code>.
+        </p>
+
+        <div class="form-group">
+          <label for="optCallsign">Operator Callsign</label>
+          <input type="text" id="optCallsign" placeholder="Director" />
+        </div>
+
+        <div class="form-group">
+          <label for="optVoiceRate">Voice Synthesis Rate (<span id="voiceRateVal">1.05</span>x)</label>
+          <input type="range" id="optVoiceRate" min="0.8" max="1.4" step="0.05" value="1.05" />
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="optScanlines" checked />
+            <span>Enable subtle optical scanlines</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="optBootSkip" />
+            <span>Skip boot sequence on next reload</span>
+          </label>
+        </div>
+
+        <div class="settings-divider"></div>
+        <div class="settings-subhead">Command Lanes &amp; External Connectors</div>
+        <p class="settings-note">
+          Manage all 45+ Muse &amp; V.I.S.I.O.N. lanes (*Shopify, Stripe, Plaid, Gmail, WhatsApp, GitHub, Groq, ElevenLabs, Runway, Lenovo, Pixel* &amp; more) with local webhook/bridge URLs.
+        </p>
+        <button type="button" class="mini-btn accent-mini" id="settingsOpenConnectorsBtn" style="align-self:flex-start;padding:6px 12px;">OPEN CONNECTORS HUB</button>
+
+        <div class="settings-divider"></div>
+        <div class="settings-subhead">AI Brain Backend &amp; PersonaPlex Bridges</div>
+        <p class="settings-note">
+          Pick a one-click preset below. Local Ollama and LM Studio run right on your machine with no API key required.
+        </p>
+
+        <div class="plex-btn-row">
+          <button type="button" class="mini-btn accent-mini" id="presetOllamaBtn">Ollama: deepseek-v4.1-flash</button>
+          <button type="button" class="mini-btn" id="presetAbliteratedBtn">HF Abliterated API</button>
+          <button type="button" class="mini-btn" id="presetDeepSeekApiBtn">DeepSeek API</button>
+          <button type="button" class="mini-btn" id="presetLmStudioBtn">LM Studio Local</button>
+        </div>
+
+        <div class="form-group">
+          <label for="optApiUrl">Chat Completions URL</label>
+          <input type="url" id="optApiUrl" placeholder="http://localhost:11434/v1/chat/completions" />
+        </div>
+        <div class="form-group">
+          <label for="optApiModel">Model Name (any local or API model tag)</label>
+          <input type="text" id="optApiModel" placeholder="deepseek-v4.1-flash" />
+        </div>
+        <div class="form-group">
+          <label for="optApiKey">API Key (leave blank for local Ollama / LM Studio)</label>
+          <input type="password" id="optApiKey" placeholder="Optional for localhost" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="optDuplexWs">NVIDIA PersonaPlex Local Bridge URL (future/self-hosted)</label>
+          <input type="url" id="optDuplexWs" placeholder="ws://localhost:8998/ws" />
+        </div>
+
+        <div class="settings-actions">
+          <button type="button" class="mini-btn" id="resetSettingsBtn">Reset Defaults</button>
+          <a class="mini-btn accent-mini" href="https://oathbreaker.ai" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">GET API KEY</a>
+          <button type="button" class="mini-btn" id="testApiBtn">TEST LINK</button>
+          <button type="button" class="send-btn" id="saveSettingsBtn">SAVE CONFIG</button>
+        </div>
+        <div class="settings-note" id="apiTestStatus" style="min-height:18px;font-family:var(--font-mono);font-size:0.68rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="core-canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
