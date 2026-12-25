@@ -9,3 +9,5 @@
 
 /* MUSE-NETWORK-1 card */
 .vm-badge.review{background:#6b4e00;color:#ffe9a8}.vm-muse-logo{width:40px;height:40px;border-radius:10px;display:block}.vm-muse-card{border-color:#b6ff2e88}.vm-muse-form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.vm-muse-form input{flex:1;min-width:160px;padding:9px;border-radius:10px;background:#0a120c;color:#fff;border:1px solid #ffffff33}.vm-muse-task{border-top:1px solid #ffffff22;margin-top:8px;padding-top:8px}
+
+/* VISION-ORBITAL-EXACT-1 */.vm-bar,.vm-panel{background:#000!important;border-color:rgba(182,255,46,.45)!important}.vm-card,.ve-card{background:#020500!important;border-color:rgba(182,255,46,.3)!important}.vm-badge,.vm-badge.setup,.vm-badge.review{background:#0a1604!important;color:#d8ff7a!important;border:1px solid rgba(182,255,46,.6)}.vm-badge.ok{background:#b6ff2e!important;color:#000!important}

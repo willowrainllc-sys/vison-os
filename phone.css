@@ -39,3 +39,9 @@ h2{font-size:15px;margin:20px 0 8px}h2 small{color:#a8b89a;font-weight:400}
 .transcript,.activity{font-size:13px}.transcript div,.activity div{padding:7px 9px;border-bottom:1px solid rgba(182,255,46,.18)}
 .transcript .who{color:#b6ff2e;font-weight:700;text-transform:capitalize}.empty{color:#a8b89a}
 footer{color:#718065;font-size:11.5px;margin-top:20px}
+
+/* VISION-ORBITAL-EXACT-1 */body{background:#000!important;color:#fff}.call{background:radial-gradient(120% 100% at 50% 0,rgba(182,255,46,.16),#000 72%)!important;border-color:rgba(182,255,46,.5)}
+.orb{position:relative;background:radial-gradient(circle at 50% 50%,#fff 0 4%,#d8ff7a 16%,#76c90d 42%,#102a02 70%,#000 82%)!important;border:2px solid #b6ff2e;box-shadow:0 0 30px #b6ff2e,0 0 95px rgba(182,255,46,.55),inset 0 0 45px rgba(182,255,46,.75)}
+.orb::before,.orb::after{content:"";position:absolute;inset:-28px;border:2px solid rgba(182,255,46,.8);border-radius:50%;transform:rotateX(68deg) rotateZ(-16deg);box-shadow:0 0 16px rgba(182,255,46,.8)}
+.orb::after{inset:-48px;border-color:rgba(182,255,46,.4);transform:rotateX(72deg) rotateZ(22deg)}
+.chip.running,.chip.done,.chip.waiting{border-color:#b6ff2e;color:#d8ff7a}.conn.off{color:#d8ff7a}.ctl.muted{background:#263d08}

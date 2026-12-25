@@ -3,9 +3,9 @@
    ========================================================================== */
 
 :root {
-  --bg-deep: #02060b;
-  --bg-elev: rgba(6, 15, 25, 0.72);
-  --bg-elev-strong: rgba(5, 13, 22, 0.9);
+  --bg-deep: #000000;
+  --bg-elev: rgba(4,10,3,0.82);
+  --bg-elev-strong: rgba(3,8,2,0.94);
   --border-subtle: rgba(182, 255, 46, 0.16);
   --border-bright: rgba(182, 255, 46, 0.42);
 
@@ -2399,3 +2399,12 @@ body.lockdown .chip-btn.danger-chip {
     height: 290px;
   }
 }
+
+/* VISION-ORBITAL-EXACT-1 mockup: pure black, white, neon lime orbital */
+:root,[data-theme]{--bg-deep:#000;--bg-elev:rgba(4,10,3,.82);--bg-elev-strong:rgba(3,8,2,.94);--accent:#b6ff2e!important;--accent-rgb:182,255,46!important;--accent-soft:#eaffc4!important;--accent-dim:rgba(182,255,46,.14)!important;--border-subtle:rgba(182,255,46,.28)!important;--border-bright:rgba(182,255,46,.65)!important;--text-main:#fff;--text-muted:#b9c7ad;--ok:#b6ff2e}
+html,body{background:#000!important;color:#fff}
+.bg-radial{background:radial-gradient(ellipse 55% 45% at 50% 42%,rgba(182,255,46,.16),transparent 68%),radial-gradient(1px 1px at 18% 22%,#b6ff2e,transparent),radial-gradient(1px 1px at 82% 16%,#fff,transparent),radial-gradient(1.5px 1.5px at 66% 78%,#b6ff2e,transparent),linear-gradient(180deg,#000,#020500)!important}
+.glass-panel{background:linear-gradient(155deg,rgba(182,255,46,.06),rgba(0,0,0,.92) 45%,rgba(3,10,2,.95))!important;border-color:rgba(182,255,46,.32)!important;box-shadow:0 18px 50px rgba(0,0,0,.8),0 0 24px rgba(182,255,46,.08),inset 0 1px 0 rgba(255,255,255,.07)}
+.theme-dot{background:#b6ff2e!important;box-shadow:0 0 10px rgba(182,255,46,.8)}
+.theme-dot[data-theme-btn="yellow"]{background:#d8ff7a!important}.theme-dot[data-theme-btn="pink"]{background:#76c90d!important}
+button,input,select,textarea{accent-color:#b6ff2e}

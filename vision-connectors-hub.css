@@ -40,3 +40,5 @@
 /* Grid must not flex-collapse inside the modal column (phone height was 0). */
 .conn-grid{flex:0 0 auto;height:min(56vh,580px);min-height:300px}
 @media(max-width:640px){.conn-grid{height:52vh;min-height:280px}}
+
+/* VISION-ORBITAL-EXACT-1 */.vch-card,#vmConnGrid .vch-card{background:#000!important;border-color:rgba(182,255,46,.34)!important;box-shadow:0 0 18px rgba(182,255,46,.07)}.vch-card.wired{border-color:#b6ff2e!important;box-shadow:0 0 22px rgba(182,255,46,.22)}.vch-badge{background:#0a1604!important;color:#d8ff7a!important;border:1px solid rgba(182,255,46,.6)}.vch-badge.ok{background:#b6ff2e!important;color:#000!important}.vch-badge.checking{background:#111!important;color:#d8ff7a!important}.vch-btn.wired-btn{background:#b6ff2e!important;color:#000!important}.vch-detail{background:#000!important}

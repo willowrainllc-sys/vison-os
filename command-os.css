@@ -112,3 +112,22 @@
 }
 
 .cos-win-head strong{white-space:nowrap}.cos-op-head small{display:block;white-space:nowrap}
+
+/* VISION-ORBITAL-EXACT-1 */
+.cos{background:radial-gradient(760px 520px at 44% 47%,rgba(182,255,46,.13),transparent 55%),radial-gradient(1px 1px at 16% 24%,#b6ff2e,transparent),radial-gradient(1px 1px at 84% 18%,#fff,transparent),#000!important;border-color:rgba(182,255,46,.45);color:#fff}
+.cos-topbar,.cos-dock{background:#020500!important}
+.cos-orb{background:radial-gradient(circle at 50% 50%,#eaffc4 0 4%,#b6ff2e 12%,rgba(118,201,13,.75) 28%,rgba(20,45,3,.9) 58%,#000 76%)!important;border:2px solid #b6ff2e;box-shadow:0 0 28px #b6ff2e,0 0 90px rgba(182,255,46,.65),0 0 190px rgba(182,255,46,.35),inset 0 0 55px rgba(182,255,46,.8)}
+.cos-orb::before,.cos-orb::after{content:"";position:absolute;inset:-42px;border:2px solid rgba(182,255,46,.85);border-radius:50%;transform:rotateX(68deg) rotateZ(-16deg);box-shadow:0 0 18px rgba(182,255,46,.8);pointer-events:none}
+.cos-orb::after{inset:-74px;border-color:rgba(182,255,46,.45);transform:rotateX(72deg) rotateZ(22deg)}
+.cos-orb[data-state]{background:radial-gradient(circle at 50% 50%,#fff 0 3%,#d8ff7a 14%,#76c90d 38%,#102a02 68%,#000 80%)!important}
+.cos-operator,.cos-window{background:rgba(2,7,1,.96)!important;color:#fff!important;border:1px solid rgba(182,255,46,.42)!important;box-shadow:0 22px 60px rgba(0,0,0,.85),0 0 28px rgba(182,255,46,.12)}
+.cos-win-head{background:#050d03!important;color:#fff;border-bottom:1px solid rgba(182,255,46,.3)}
+.cos-metrics div,.cos-win-out{background:#000!important;color:#fff!important;border-color:rgba(182,255,46,.35)!important}
+.cos-op-head small,.cos-metrics small,.cos-op-note,.cos-win-status,.cos-cubes em,.cos-checks small{color:#b9c7ad!important}
+.cos-live,.cos-checks .ck{color:#b6ff2e!important}.cos-checks .warn{color:#d8ff7a!important}
+.cos-win-badge{background:#0a1604!important;color:#d8ff7a!important;border-color:rgba(182,255,46,.55)!important}
+.cos-win-dots i{background:#b6ff2e!important;box-shadow:0 0 7px #b6ff2e}.cos-win-dots i:nth-child(2){background:#76c90d!important}.cos-win-dots i:nth-child(3){background:#fff!important}
+.cos-url-row input{background:#000;color:#fff;border-color:rgba(182,255,46,.45)}
+.cos-lane,.cos-log{background:rgba(0,0,0,.92)!important;border-color:rgba(182,255,46,.4)}
+.cos-branches path,.cos-branches path.hot{stroke:#b6ff2e!important;filter:drop-shadow(0 0 5px rgba(182,255,46,.95))}
+.cos-lane .dot,.cos-lane .dot.off{background:#b6ff2e!important;box-shadow:0 0 8px #b6ff2e}
