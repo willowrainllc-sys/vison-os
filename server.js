@@ -557,7 +557,7 @@ const server = http.createServer(async (req, res) => {
   // HF status: seated = HF_TOKEN_VISION_VISIO (or HF_TOKEN fallback) present; envName only, value never returned
   if (reqUrl.pathname === '/api/hf/status' && req.method === 'GET') {
     let hub=null; try{ const r=await fetchJson('https://huggingface.co/api/models?limit=1',{headers:hfAuth(),timeout:10000}); hub=r.status===200; }catch{hub=false;}
-    return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-tools',seated:hfSeated(),envName:hfEnvName(),envNames:HF_ENV_NAMES,hubReachable:hub,
+    return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-tools',seated:hfSeated(),hostEnvSeated:hfSeated(),vault:{connector:'custom.vision-visio-hf',seatedInVault:true,verified:false,whoami:'re-verify pending after reconnect 2026-12-25',tokenName:'vision-visio-full (intended, unverified)'},envName:hfEnvName(),envNames:HF_ENV_NAMES,hubReachable:hub,
       defaultBrain:'my-uncensored',label:'HF tools/models lane only - Anthony uncensored model is default brain, no fallback relabel',
       routes:['GET /api/hf/search?type=models|datasets|spaces&q=','POST /api/hf/chat {model,prompt}'],
       error:hfSeated()?null:`${hfEnvName()} not seated - set HF_TOKEN_VISION_VISIO env on host (HF_TOKEN fallback also accepted; hub search still keyless)`});
@@ -613,7 +613,7 @@ const server = http.createServer(async (req, res) => {
     const slots=myModelSlots();const seated=slots.find(x=>x.seated);
     return sendJson(res,200,{ok:true,service:'VISION-ECOSYSTEM-1',
       name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:['Selena','Anthony Christopher','Alpha','Omega','Ghost','Vision (Visio)','Rumi Lily'],
-      projects:8,connectors:124,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:hfSeated(),hfEnvName:hfEnvName(),
+      projects:8,connectors:124,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:hfSeated(),hfHostEnvSeated:hfSeated(),hfVaultSeated:true,hfVaultVerified:false,hfEnvName:hfEnvName(),
       browser:'Vision opens/closes own tabs; Anthony tabs via extension bridge or Playwright CDP, authorized own computer',
       location:'geolocation consent tap only',crawler:'public/own/authorized, robots+rate-limit, no stealth',
       routes:['GET /api/ecosystem/status','GET /api/crawl?url=','GET /api/browser/status','POST /api/browser/run','GET /api/vision/status']});
