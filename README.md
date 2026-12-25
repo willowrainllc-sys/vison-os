@@ -55,3 +55,10 @@ Default brain `my-uncensored` tries Anthony's own slots in order, env-seated whe
 
 ## VISION-MERGE-1 (Dec 25, 2026)
 Everyone merged into Vision: 12 team lanes, task save/approve/deny, 124 big-three-parity connectors with logos + honest WIRED/SETUP NEEDED, real browser voice (TTS natural voice + STT continuous/wake/barge-in/auto-restart; mic tap+permission required), `GET /api/vision/status`. Default brain Anthony uncensored gen-x 9B exact, HF explicit lane. Clean-room ideas from Atlas/Jarvis/Ultron/InfiniBot research; no GPL/AGPL/FSL code copied.
+
+## VISION-ECOSYSTEM-1 (Dec 25, 2026)
+Vision ⇄ team live ecosystem: team registry (Selena, Anthony Christopher, Alpha, Omega, Ghost, V.I.S.I.O.N., Rumi Lily), projects board, team task queue approve/deny/done, content draft queue (exact approval before post), routines, Selena-parity capability board.
+- Browser: Vision opens tabs and closes tabs it opened; Anthony's existing Chrome tabs via his extension bridge (`window.VisionEcosystem.bridgeCommand` postMessage protocol) or Playwright CDP (`/api/browser/status`, `/api/browser/run`) — authorized own computer, take-wheel/hand-back.
+- Location: geolocation only after Anthony taps TURN LOCATION ON + browser consent; weather via Open-Meteo.
+- Crawler `GET /api/crawl?url=`: public/own/authorized only, private/local hosts blocked, robots.txt respected, 1 req/2s, honest Vision-OS UA, no stealth/login bypass. Returns title/summary/links.
+- `GET /api/ecosystem/status`: team/projects/connectors/brain/HF honest status.

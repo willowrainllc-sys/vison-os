@@ -602,6 +602,65 @@ const server = http.createServer(async (req, res) => {
     }catch(e){return sendJson(res,502,{ok:false,engine:'rugcheck-keyless',error:e.message});}
   }
 
+
+  // VISION-ECOSYSTEM-1: team/projects/status + authorized crawler.
+  if (reqUrl.pathname === '/api/ecosystem/status' && req.method === 'GET') {
+    const slots=myModelSlots();const seated=slots.find(x=>x.seated);
+    return sendJson(res,200,{ok:true,service:'VISION-ECOSYSTEM-1',
+      team:['Selena','Anthony Christopher','Alpha','Omega','Ghost','V.I.S.I.O.N.','Rumi Lily'],
+      projects:8,connectors:124,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,
+      browser:'Vision opens/closes own tabs; Anthony tabs via extension bridge or Playwright CDP, authorized own computer',
+      location:'geolocation consent tap only',crawler:'public/own/authorized, robots+rate-limit, no stealth',
+      routes:['GET /api/ecosystem/status','GET /api/crawl?url=','GET /api/browser/status','POST /api/browser/run','GET /api/vision/status']});
+  }
+  if (reqUrl.pathname === '/api/crawl' && req.method === 'GET') {
+    // Public/own/authorized only: block private/local hosts, respect robots.txt
+    // for * and Vision-OS, rate-limit, honest UA, no stealth/login bypass.
+    const now=Date.now();
+    if (global.__visionCrawlAt && now-global.__visionCrawlAt<2000)
+      return sendJson(res,429,{ok:false,error:'Rate limited: 1 crawl / 2s'});
+    global.__visionCrawlAt=now;
+    let target; try{target=new URL(reqUrl.searchParams.get('url')||'');}catch{return sendJson(res,400,{ok:false,error:'valid url required'});}
+    if(!/^https?:$/.test(target.protocol)) return sendJson(res,400,{ok:false,error:'http/https only'});
+    const host=target.hostname.toLowerCase();
+    if(host==='localhost'||host.endsWith('.local')||/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.|::1)/.test(host))
+      return sendJson(res,403,{ok:false,error:'Private/local hosts blocked in crawler; use authorized local bridge instead'});
+    const fetchText=(u)=>new Promise((resolve,reject)=>{
+      const lib=u.protocol==='https:'?https:http;
+      const req2=lib.request({hostname:u.hostname,port:u.port||(u.protocol==='https:'?443:80),path:u.pathname+u.search,method:'GET',timeout:15000,
+        headers:{'User-Agent':'Vision-OS/1.0 (+authorized crawler; respects robots)','Accept':'text/html,text/plain'}},(up)=>{
+        let out='';up.on('data',c=>{out+=c;if(out.length>600000)req2.destroy();});up.on('end',()=>resolve({status:up.statusCode||500,body:out,headers:up.headers}));});
+      req2.on('timeout',()=>req2.destroy(new Error('timeout')));req2.on('error',reject);req2.end();});
+    try{
+      let robots='no robots.txt (allowed)';
+      try{
+        const r=await fetchText(new URL('/robots.txt',target.origin));
+        if(r.status===200){
+          let agentApplies=false,blocked=false;
+          for(const line of r.body.split(/\r?\n/)){
+            const m=line.match(/^\s*(user-agent|disallow|allow)\s*:\s*(.*?)\s*$/i);if(!m)continue;
+            const k=m[1].toLowerCase(),v=m[2];
+            if(k==='user-agent')agentApplies=(v==='*'||/vision/i.test(v));
+            else if(agentApplies&&k==='disallow'&&v&&target.pathname.startsWith(v))blocked=true;
+            else if(agentApplies&&k==='allow'&&v&&target.pathname.startsWith(v))blocked=false;
+          }
+          robots=blocked?'disallowed for this path':'allowed';
+          if(blocked)return sendJson(res,403,{ok:false,robots,error:'robots.txt disallows this path - not crawled'});
+        }
+      }catch{robots='robots check failed (proceeding public page only)';}
+      const page=await fetchText(target);
+      if(page.status!==200)return sendJson(res,502,{ok:false,robots,error:`HTTP ${page.status}`});
+      const html=page.body;
+      const title=(html.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]?.trim()||null;
+      const text=html.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ')
+        .replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+      const links=[...html.matchAll(/href\s*=\s*["']([^"'#]+)["']/gi)].map(m=>{try{return new URL(m[1],target).href}catch{return null}}).filter(Boolean);
+      return sendJson(res,200,{ok:true,engine:'vision-crawler-authorized',url:target.href,title,robots,
+        summary:text.slice(0,1200),chars:text.length,links:[...new Set(links)].slice(0,25),
+        policy:'public/own/authorized only, robots respected, rate-limited, no stealth'});
+    }catch(e){return sendJson(res,502,{ok:false,error:e.message});}
+  }
+
   if (reqUrl.pathname === '/api/vision/status' && req.method === 'GET') {
     const slots=myModelSlots();const seated=slots.find(s=>s.seated);
     return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',team:12,connectors:124,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,voice:'browser TTS+STT wake/barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status']});
