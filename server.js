@@ -172,7 +172,7 @@ function proxyPost(targetUrl, payload, authHeader) {
         path: parsed.pathname + parsed.search,
         method: 'POST',
         headers,
-        timeout: 60000,
+        timeout: 180000,
       },
       (up) => {
         let out = '';
@@ -282,13 +282,27 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // CORS-free proxy for Oathbreaker / DeepSeek / Ollama / LM Studio
+  // Anthony's uncensored model only: own-host gateway via env, no hosted fallback.
+  if (reqUrl.pathname === '/api/my-model' && req.method === 'GET') {
+    const base = process.env.OWN_OLLAMA_BASE_URL || '';
+    return sendJson(res, 200, { ok: true, engine: 'my-uncensored-own-host', seated: !!base,
+      model: process.env.OWN_OLLAMA_MODEL || 'eriktonon/deepseek-v4.1-flash-1017:latest',
+      label: 'Anthony uncensored own-host 9B exact, not 763B 1214',
+      error: base ? null : 'MY UNCENSORED MODEL NOT SEATED - set OWN_OLLAMA_BASE_URL/MODEL/OWN_GATEWAY_TOKEN env on host' });
+  }
   if (reqUrl.pathname === '/api/chat' && req.method === 'POST') {
     try {
       const raw = await readBody(req);
-      const { targetUrl, payload, apiKey } = JSON.parse(raw || '{}');
+      let { targetUrl, payload, apiKey } = JSON.parse(raw || '{}');
       if (!targetUrl || !payload) {
         return sendJson(res, 400, { error: 'Missing targetUrl or payload' });
+      }
+      if (targetUrl === 'my-uncensored') {
+        const base = (process.env.OWN_OLLAMA_BASE_URL || '').replace(/\/$/, '');
+        if (!base) return sendJson(res, 502, { error: 'MY UNCENSORED MODEL NOT ANSWERING - own-host not seated, no fallback' });
+        targetUrl = base + '/chat/completions';
+        payload = { ...payload, model: process.env.OWN_OLLAMA_MODEL || payload.model };
+        apiKey = process.env.OWN_GATEWAY_TOKEN || '';
       }
       const auth = apiKey ? `Bearer ${apiKey}` : req.headers.authorization || '';
       const result = await proxyPost(targetUrl, payload, auth);

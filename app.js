@@ -20,8 +20,8 @@
     plexServerUrl: 'https://localhost:8998',
     scanlines: true,
     skipBoot: false,
-    apiUrl: 'https://oathbreaker.ai/v1/chat/completions',
-    apiModel: 'oathbreaker-deepseek-v4.1-flash',
+    apiUrl: 'my-uncensored',
+    apiModel: 'eriktonon/deepseek-v4.1-flash-1017:latest',
     apiKey: '',
     duplexWs: '',
     activeAgentId: 'vision',
@@ -1269,7 +1269,7 @@
       name: cleanName,
       dept: 'Co-Workers',
       role: cleanRole,
-      model: config.apiModel || 'oathbreaker-deepseek-v4.1-flash',
+      model: config.apiModel || 'eriktonon/deepseek-v4.1-flash-1017:latest',
       plexVoice: 'NATF1',
       pitch: 1.0,
       skills: cleanRole.split(/[,/&]+/).map((s) => s.trim()).filter(Boolean).slice(0, 3),
@@ -1569,7 +1569,7 @@
       ? `\n\nRelevant Second Brain Vault Context:\n${contextHits.map((b) => `- [${b.category}] ${b.title}: ${b.content}`).join('\n')}`
       : '';
     const payload = {
-      model: config.apiModel || 'oathbreaker-deepseek-v4.1-flash',
+      model: config.apiModel || 'eriktonon/deepseek-v4.1-flash-1017:latest',
       messages: [
         {
           role: 'system',
@@ -1814,7 +1814,7 @@
         thoughtSteps.push(`Action: Driving Obscura + Playwright to open ${target}.`);
         reply = await runObscuraAction('extract', target);
       } else if (!isLocalCmd && hasLiveBrain()) {
-        thoughtSteps.push(`Routing to live model: ${config.apiModel || 'oathbreaker-deepseek-v4.1-flash'}.`);
+        thoughtSteps.push(`Routing to live model: ${config.apiModel || 'eriktonon/deepseek-v4.1-flash-1017:latest'}.`);
         reply = await callLiveApi(clean, contextHits);
       } else {
         thoughtSteps.push('Executed locally via built-in V.I.S.I.O.N. engine.');
@@ -2148,7 +2148,7 @@
 
     els.testApiBtn.addEventListener('click', async () => {
       const url = els.optApiUrl.value.trim();
-      const model = els.optApiModel.value.trim() || 'oathbreaker-deepseek-v4.1-flash';
+      const model = els.optApiModel.value.trim() || 'eriktonon/deepseek-v4.1-flash-1017:latest';
       const key = els.optApiKey.value.trim();
       if (!url) {
         els.apiTestStatus.style.color = 'var(--warn)';
@@ -2269,8 +2269,9 @@
       audio.click();
     });
     els.presetAbliteratedBtn.addEventListener('click', () => {
-      els.optApiUrl.value = 'https://oathbreaker.ai/v1/chat/completions';
-      els.optApiModel.value = 'oathbreaker-deepseek-v4.1-flash';
+      els.optApiUrl.value = 'my-uncensored';
+      els.optApiModel.value = 'eriktonon/deepseek-v4.1-flash-1017:latest';
+      els.optApiKey.value = '';
       audio.click();
     });
     els.presetDeepSeekApiBtn.addEventListener('click', () => {
