@@ -338,7 +338,8 @@ function chatCompletionsUrl(baseUrl) {
 
 // --- Hugging Face + free/keyless tools lane (VISION-OS-HF-1) ---
 // Anthony uncensored model stays default brain. HF is explicit tools/models lane only,
-// never a silent/commercial fallback. HF_TOKEN env only, never in code/chat/UI.
+// never a silent/commercial fallback. App-labeled env first: HF_TOKEN_VISION_VISIO,
+// plain HF_TOKEN fallback. Value never in code/chat/UI/status (envName only).
 function fetchJson(url, {method='GET', body=null, headers={}, timeout=30000}={}) {
   return new Promise((resolve,reject)=>{
     let parsed; try{parsed=new URL(url);}catch{return reject(new Error('Invalid URL'));}
@@ -352,7 +353,11 @@ function fetchJson(url, {method='GET', body=null, headers={}, timeout=30000}={})
     if(data)req.write(data); req.end();
   });
 }
-const hfAuth=()=>process.env.HF_TOKEN?{Authorization:`Bearer ${process.env.HF_TOKEN}`}:{};
+const HF_ENV_NAMES=['HF_TOKEN_VISION_VISIO','HF_TOKEN'];
+const hfEnvName=()=>HF_ENV_NAMES.find(n=>String(process.env[n]||'').trim().length>0)||HF_ENV_NAMES[0];
+const hfToken=()=>String(process.env[hfEnvName()]||'').trim();
+const hfSeated=()=>hfToken().length>0;
+const hfAuth=()=>hfSeated()?{Authorization:`Bearer ${hfToken()}`}:{};
 
 const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url || '/', `http://localhost:${PORT}`);
@@ -549,13 +554,13 @@ const server = http.createServer(async (req, res) => {
   }
 
 
-  // HF status: seated = HF_TOKEN env present (value never returned)
+  // HF status: seated = HF_TOKEN_VISION_VISIO (or HF_TOKEN fallback) present; envName only, value never returned
   if (reqUrl.pathname === '/api/hf/status' && req.method === 'GET') {
     let hub=null; try{ const r=await fetchJson('https://huggingface.co/api/models?limit=1',{headers:hfAuth(),timeout:10000}); hub=r.status===200; }catch{hub=false;}
-    return sendJson(res,200,{ok:true,engine:'huggingface-tools',seated:!!process.env.HF_TOKEN,hubReachable:hub,
+    return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-tools',seated:hfSeated(),envName:hfEnvName(),envNames:HF_ENV_NAMES,hubReachable:hub,
       defaultBrain:'my-uncensored',label:'HF tools/models lane only - Anthony uncensored model is default brain, no fallback relabel',
       routes:['GET /api/hf/search?type=models|datasets|spaces&q=','POST /api/hf/chat {model,prompt}'],
-      error:process.env.HF_TOKEN?null:'HF_TOKEN not seated - set HF_TOKEN env on host (hub search still keyless)'});
+      error:hfSeated()?null:`${hfEnvName()} not seated - set HF_TOKEN_VISION_VISIO env on host (HF_TOKEN fallback also accepted; hub search still keyless)`});
   }
   if (reqUrl.pathname === '/api/hf/search' && req.method === 'GET') {
     const type=['models','datasets','spaces'].includes(reqUrl.searchParams.get('type'))?reqUrl.searchParams.get('type'):'models';
@@ -564,19 +569,19 @@ const server = http.createServer(async (req, res) => {
     try{
       const r=await fetchJson(`https://huggingface.co/api/${type}?search=${encodeURIComponent(q)}&limit=${limit}&sort=downloads&direction=-1`,{headers:hfAuth()});
       if(r.status!==200||!Array.isArray(r.json)) return sendJson(res,502,{ok:false,engine:'huggingface-hub',error:`HF hub HTTP ${r.status}`});
-      return sendJson(res,200,{ok:true,engine:'huggingface-hub',type,q,seated:!!process.env.HF_TOKEN,
+      return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-hub',type,q,seated:hfSeated(),envName:hfEnvName(),
         results:r.json.map(x=>({id:x.id||x.modelId,downloads:x.downloads??null,likes:x.likes??null,pipeline:x.pipeline_tag||null,url:`https://huggingface.co/${type==='models'?'':type+'/' }${x.id||x.modelId}`}))});
     }catch(e){return sendJson(res,502,{ok:false,engine:'huggingface-hub',error:e.message});}
   }
   if (reqUrl.pathname === '/api/hf/chat' && req.method === 'POST') {
     try{
       const {model,prompt,messages}=JSON.parse((await readBody(req))||'{}');
-      if(!process.env.HF_TOKEN) return sendJson(res,502,{ok:false,engine:'huggingface-router',seated:false,error:'HF NOT SEATED - set HF_TOKEN env on host, no fallback'});
+      if(!hfSeated()) return sendJson(res,502,{ok:false,marker:'HF-LABELS-1',engine:'huggingface-router',seated:false,envName:hfEnvName(),error:`HF NOT SEATED - set ${hfEnvName()} env on host (HF_TOKEN fallback also accepted), no fallback`});
       if(!model||(!prompt&&!messages)) return sendJson(res,400,{ok:false,error:'model + prompt/messages required'});
       const r=await fetchJson('https://router.huggingface.co/v1/chat/completions',{method:'POST',headers:hfAuth(),timeout:120000,
         body:{model:String(model).slice(0,200),messages:messages||[{role:'user',content:String(prompt).slice(0,4000)}],max_tokens:512}});
       if(r.status!==200) return sendJson(res,r.status>=400&&r.status<600?r.status:502,{ok:false,engine:'huggingface-router',model,error:r.json?.error?.message||r.body});
-      return sendJson(res,200,{ok:true,engine:'huggingface-router',model:r.json?.model||model,content:r.json?.choices?.[0]?.message?.content||'',usage:r.json?.usage||null,
+      return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-router',seated:true,envName:hfEnvName(),model:r.json?.model||model,content:r.json?.choices?.[0]?.message?.content||'',usage:r.json?.usage||null,
         label:'Explicit HF lane - not Anthony uncensored default brain'});
     }catch(e){return sendJson(res,502,{ok:false,engine:'huggingface-router',error:e.message});}
   }
@@ -608,7 +613,7 @@ const server = http.createServer(async (req, res) => {
     const slots=myModelSlots();const seated=slots.find(x=>x.seated);
     return sendJson(res,200,{ok:true,service:'VISION-ECOSYSTEM-1',
       name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:['Selena','Anthony Christopher','Alpha','Omega','Ghost','Vision (Visio)','Rumi Lily'],
-      projects:8,connectors:124,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,
+      projects:8,connectors:124,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:hfSeated(),hfEnvName:hfEnvName(),
       browser:'Vision opens/closes own tabs; Anthony tabs via extension bridge or Playwright CDP, authorized own computer',
       location:'geolocation consent tap only',crawler:'public/own/authorized, robots+rate-limit, no stealth',
       routes:['GET /api/ecosystem/status','GET /api/crawl?url=','GET /api/browser/status','POST /api/browser/run','GET /api/vision/status']});
@@ -663,7 +668,7 @@ const server = http.createServer(async (req, res) => {
 
   if (reqUrl.pathname === '/api/vision/status' && req.method === 'GET') {
     const slots=myModelSlots();const seated=slots.find(s=>s.seated);
-    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:12,connectors:124,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:!!process.env.HF_TOKEN,voice:'browser TTS+STT wake Hello Vision/Hello Visio + barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status']});
+    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:12,connectors:124,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:hfSeated(),hfEnvName:hfEnvName(),voice:'browser TTS+STT wake Hello Vision/Hello Visio + barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status']});
   }
   // Safe static file serving inside ROOT only
   let filePath = reqUrl.pathname === '/' ? '/index.html' : reqUrl.pathname;
