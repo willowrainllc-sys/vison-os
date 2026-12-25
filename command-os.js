@@ -121,15 +121,15 @@
       t += 0.045; ctx.clearRect(0, 0, 360, 360);
       var amp = { idle: 16, listening: 52, thinking: 34, speaking: 74, alert: 44 }[orbState] || 16;
       var speed = orbState === 'speaking' ? 2.4 : orbState === 'thinking' ? 1.7 : 1;
-      ctx.strokeStyle = 'rgba(220,240,255,.95)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(150,210,255,.95)'; ctx.shadowBlur = 13;
+      ctx.strokeStyle = 'rgba(251,255,242,.96)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(182,255,46,.95)'; ctx.shadowBlur = 13;
       for (var i = 0; i < 25; i++) {
         var x = 78 + i * 8.5, env = Math.sin(Math.PI * i / 24);
         var h = 7 + env * amp * Math.abs(Math.sin(t * speed + i * 0.55)) *
                 (0.65 + 0.35 * Math.sin(t * 0.7 + i * 1.7));
         ctx.beginPath(); ctx.moveTo(x, 168 - h); ctx.lineTo(x, 168 + h); ctx.stroke();
       }
-      ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(190,225,255,.4)'; ctx.lineWidth = 2;
+      ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(228,255,176,.45)'; ctx.lineWidth = 2;
       [128, 148].forEach(function (r, k) {
         ctx.beginPath();
         ctx.arc(180, 180, r, t * (k ? -0.35 : 0.5), t * (k ? -0.35 : 0.5) + Math.PI * 1.35);

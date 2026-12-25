@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vision (Visio)">
+  <rect width="512" height="512" fill="#040604"/>
+  <g fill="none" stroke="#35551a" stroke-width="7">
+    <circle cx="256" cy="256" r="205"/>
+    <circle cx="256" cy="256" r="158"/>
+    <circle cx="256" cy="256" r="112"/>
+    <path d="M51 256h410M256 51v410M111 111l290 290M401 111L111 401"/>
+  </g>
+  <circle cx="256" cy="256" r="91" fill="#2d5703"/>
+  <circle cx="256" cy="256" r="67" fill="#76c90d"/>
+  <circle cx="256" cy="256" r="42" fill="#b6ff2e"/>
+  <circle cx="256" cy="256" r="19" fill="#fbfff2"/>
+  <g fill="#d8ff7a">
+    <circle cx="256" cy="51" r="15"/><circle cx="401" cy="111" r="15"/>
+    <circle cx="461" cy="256" r="15"/><circle cx="401" cy="401" r="15"/>
+    <circle cx="256" cy="461" r="15"/><circle cx="111" cy="401" r="15"/>
+    <circle cx="51" cy="256" r="15"/><circle cx="111" cy="111" r="15"/>
+  </g>
+</svg>
