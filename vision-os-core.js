@@ -21,7 +21,7 @@ const crypto = require('crypto');
 const { execFile } = require('child_process');
 
 const UA = 'Vision-OS/1.0 (+authorized crawler; respects robots)';
-const STORE_FILE = path.join(__dirname, '.vision-os-state.json');
+const STORE_FILE = process.env.VISION_OS_STATE_FILE || path.join(__dirname, '.vision-os-state.json');
 const id = (p) => p + '_' + crypto.randomBytes(6).toString('hex');
 const nowIso = () => new Date().toISOString();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -84,7 +84,7 @@ function classifyGate(text) {
 function isPrivateIp(ip) {
   if (!ip) return true;
   const v = String(ip).toLowerCase();
-  if (v === '::1' || v.startsWith('fe80:') || v.startsWith('fc') || v.startsWith('fd')) return true;
+  if (v === '::1' || v === '::' || v.startsWith('fe80:') || v.startsWith('fc') || v.startsWith('fd') || v.startsWith('::ffff:127.') || v.startsWith('::ffff:10.') || v.startsWith('::ffff:192.168.')) return true;
   const m = v.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
   if (!m) return false;
   const [a, b] = [Number(m[1]), Number(m[2])];
@@ -117,7 +117,7 @@ async function validatePublicUrl(raw) {
     if (ips.some(isPrivateIp)) return { ok: false, status: 403, error: `Host resolves to a private address (${host}) — blocked` };
     return { ok: true, url: u, dnsCheck: 'public' };
   } catch {
-    return { ok: true, url: u, dnsCheck: 'dns-lookup-failed (fetch will decide)' };
+    return { ok: false, status: 502, error: `DNS lookup failed for ${host} - not crawled (fail closed)` };
   }
 }
 
@@ -598,6 +598,8 @@ async function handleOsApi(req, res, reqUrl, { readBody, sendJson }) {
   if (p === '/api/os/browser/tabs' && req.method === 'POST') {
     const b = await body();
     if (!b.url || !/^https?:\/\//i.test(b.url)) { sendJson(res, 400, { ok: false, error: 'http/https url required' }); return true; }
+    const v = await validatePublicUrl(b.url);
+    if (!v.ok) { sendJson(res, v.status || 403, { ok: false, error: v.error }); return true; }
     const r = await browserHooks.openTab(b.url);
     sendJson(res, r.ok ? 201 : 503, r.ok ? { ok: true, tab: r } : { ok: false, ...r,
       fallback: 'Use OPEN TAB in the Vision UI (window.open own tab) until CDP/extension bridge is seated.' });

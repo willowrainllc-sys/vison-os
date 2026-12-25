@@ -6,7 +6,7 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const BASE = 'http://127.0.0.1:18794';
-const STATE = path.join(__dirname, '.vision-os-state.json');
+const STATE = path.join(require('os').tmpdir(), 'vision-os-test-state.json');
 let pass = 0, fail = 0;
 const check = (name, cond, extra = '') => {
   console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra ? ' — ' + extra : ''}`);
@@ -34,7 +34,7 @@ async function waitTask(id, want, timeoutMs = 90000) {
 (async () => {
   try { fs.unlinkSync(STATE); } catch {}
   const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname,
-    env: { ...process.env, PORT: '18794' }, stdio: ['ignore', 'pipe', 'pipe'] });
+    env: { ...process.env, PORT: '18794', VISION_OS_STATE_FILE: STATE }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   srv.stdout.on('data', (d) => log += d); srv.stderr.on('data', (d) => log += d);
   try {

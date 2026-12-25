@@ -7,6 +7,7 @@
    HTTPS or localhost. No secrets, model untouched. */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let pendingVoiceApprove = null;
 let inCall = false, muted = false, callStarted = 0, timerInt = null, recog = null;
 let lastReceiptId = null, pendingSpeech = null, state = null;
 
@@ -168,8 +169,12 @@ async function handleCommand(raw, spoken) {
     const waiting = state ? state.tasks.filter((t) => t.status === 'awaiting-approval').length : 0;
     const msg = 'OS status: ' + running + ' task running, ' + waiting + ' waiting for your approval.';
     await postLine('vision', msg); if (inCall) speak(msg);
-  } else if (/^approve\b/i.test(text)) {
+  } else if (/^approve\b/i.test(text) && !/\bconfirm\b/i.test(text)) {
     const t = state && state.tasks.find((x) => x.status === 'awaiting-approval');
+    if (t) { pendingVoiceApprove = t.id; const m = 'Say "approve confirm" to approve: ' + t.title; await postLine('vision', m); if (inCall) speak(m); }
+  } else if (/^approve\s+confirm\b/i.test(text)) {
+    const t = state && state.tasks.find((x) => x.id === pendingVoiceApprove && x.status === 'awaiting-approval');
+    pendingVoiceApprove = null;
     if (t) { await api('/api/phone/tasks/' + t.id + '/approve', { method: 'POST', body: JSON.stringify({ source: 'phone' }) }); const m = 'Approved: ' + t.title; await postLine('vision', m); if (inCall) speak(m); }
   } else {
     const title = text.replace(/^(run\s+)?task[:\s]+/i, '');
@@ -184,7 +189,9 @@ $('endBtn').onclick = endCall;
 $('muteBtn').onclick = () => {
   muted = !muted;
   $('muteBtn').textContent = muted ? 'Unmute' : 'Mute'; $('muteBtn').className = 'ctl' + (muted ? ' muted' : '');
-  if (muted && window.speechSynthesis) speechSynthesis.cancel();
+  if (muted) { if (window.speechSynthesis) speechSynthesis.cancel();
+    if (recog) { try { recog.stop(); } catch {} recog = null; } // mic actually off
+  } else if (inCall) startListening();
   $('callState').textContent = muted ? 'Muted' : 'On call with Vision (Visio)';
 };
 $('cmdForm').onsubmit = (e) => { e.preventDefault(); const v = $('cmdInput').value; $('cmdInput').value = ''; if (v.trim()) handleCommand(v, false); };

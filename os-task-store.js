@@ -57,13 +57,14 @@ function createTask(body) {
   const title = clean(body.title, 160);
   if (!title) return { status: 400, json: { ok: false, error: 'title required' } };
   const lane = LANES.includes(body.lane) ? body.lane : 'agents';
-  const needsApproval = body.needsApproval !== false; // default: Anthony approves
+  const needsApproval = true; // server-enforced: creator cannot bypass Anthony approval
   const t = {
     id: id('task'), title, lane, detail: clean(body.detail, 500),
     source: body.source === 'phone' ? 'phone' : 'desktop',
-    status: needsApproval ? 'awaiting-approval' : 'queued',
+    status: 'awaiting-approval', history: [{ action: 'created', at: now(), from: body.source === 'phone' ? 'phone' : 'desktop' }],
     createdAt: now(), updatedAt: now(), startedAt: null, completedAt: null, result: null,
   };
+  if (tasks.size >= 500) return { status: 429, json: { ok: false, error: 'task store full (500) - complete/deny tasks first' } };
   tasks.set(t.id, t);
   log('task.created', 'Task ' + t.status + ' [' + lane + '] ' + title + ' (from ' + t.source + ')', t.id);
   emit('task.created', { task: publicTask(t) });
@@ -81,10 +82,10 @@ function transition(taskId, action, body) {
     if (['done', 'denied'].includes(t.status)) return { status: 409, json: { ok: false, error: 'already ' + t.status } };
     t.status = 'denied'; t.result = clean(body && body.reason, 300) || 'Denied by Anthony';
   } else if (action === 'start') {
-    if (!['queued', 'awaiting-approval'].includes(t.status)) return { status: 409, json: { ok: false, error: 'cannot start from ' + t.status } };
+    if (t.status !== 'queued') return { status: 409, json: { ok: false, error: 'cannot start from ' + t.status + ' (approve first)' } };
     t.status = 'running'; t.startedAt = now();
   } else if (action === 'complete') {
-    if (['done', 'denied'].includes(t.status)) return { status: 409, json: { ok: false, error: 'already ' + t.status } };
+    if (t.status !== 'running') return { status: 409, json: { ok: false, error: 'cannot complete from ' + t.status + ' (approve + start first)' } };
     if (!t.startedAt) t.startedAt = t.createdAt;
     t.status = 'done'; t.completedAt = now();
     t.result = clean(body && body.result, 500) || 'Completed by Vision OS pipeline';
@@ -98,7 +99,7 @@ function transition(taskId, action, body) {
       result: t.result, spokenText, activityId: entry.id, source: t.source, completedFrom: from,
       checklist: [
         { step: 'Task received by Vision OS', ok: true },
-        { step: 'Approved / queued', ok: true },
+        { step: 'Approved by Anthony', ok: (t.history || []).some((h) => h.action === 'approve') },
         { step: 'Pipeline lane: ' + t.lane, ok: true },
         { step: 'Result recorded', ok: true },
         { step: 'Receipt sent to phone + activity log', ok: true },
@@ -109,6 +110,7 @@ function transition(taskId, action, body) {
     emit('task.completed', { task: publicTask(t), receipt });
     return { status: 200, json: { ok: true, task: publicTask(t), receipt } };
   } else return { status: 400, json: { ok: false, error: 'unknown action' } };
+  (t.history = t.history || []).push({ action, at: now(), from });
   t.updatedAt = now();
   log('task.' + action, 'Task ' + action + ' [' + t.lane + '] ' + t.title + ' (via ' + from + ')', t.id);
   emit('task.updated', { task: publicTask(t) });
@@ -157,6 +159,7 @@ async function handle(req, res, reqUrl) {
   if (p === '/api/phone/events' && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive', 'Access-Control-Allow-Origin': (req.headers.origin && (()=>{try{return new URL(req.headers.origin).host===String(req.headers.host||'')}catch{return false}})() ? req.headers.origin : 'null') });
     res.write('event: hello\ndata: ' + JSON.stringify({ type: 'hello', at: now(), state: state() }) + '\n\n');
+    if (sseClients.size >= 50) { res.writeHead(429); res.end('too many event clients'); return true; }
     sseClients.add(res);
     const beat = setInterval(() => { try { res.write(': ping\n\n'); } catch { clearInterval(beat); } }, 25000);
     req.on('close', () => { clearInterval(beat); sseClients.delete(res); });

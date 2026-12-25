@@ -725,7 +725,16 @@ const server = http.createServer(async (req, res) => {
           elapsedMs: Date.now() - startedAll,
         });
       }
-      const auth = apiKey ? `Bearer ${apiKey}` : req.headers.authorization || '';
+      // SSRF guard: https public providers, or loopback http (own Ollama).
+      // Never forward the caller's Authorization header to an arbitrary URL.
+      let tu; try { tu = new URL(targetUrl); } catch { return sendJson(res, 400, { error: 'targetUrl must be a valid URL' }); }
+      const th = tu.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+      const loop = ['127.0.0.1', 'localhost', '::1'].includes(th);
+      const priv = !loop && (th.endsWith('.local') || th.endsWith('.internal') || th.endsWith('.lan') ||
+        /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.)/.test(th) || th.includes(':'));
+      if (priv || !(tu.protocol === 'https:' || (loop && tu.protocol === 'http:')) || tu.username || tu.password)
+        return sendJson(res, 403, { error: 'targetUrl blocked: https public provider or loopback http only' });
+      const auth = apiKey ? `Bearer ${apiKey}` : '';
       const result = await proxyPost(targetUrl, payload, auth);
       res.writeHead(result.status, {
         'Content-Type': 'application/json; charset=utf-8',
@@ -882,6 +891,10 @@ const server = http.createServer(async (req, res) => {
       routes: ['GET /api/voice/status', 'POST /api/voice/tts {text}'] });
   }
   if (reqUrl.pathname === '/api/voice/tts' && req.method === 'POST') {
+    const nowMs = Date.now();
+    global.__visionTtsHits = (global.__visionTtsHits || []).filter((t) => nowMs - t < 60000);
+    if (global.__visionTtsHits.length >= 20) return sendJson(res, 429, { ok: false, engine: 'browser-fallback', error: 'Voice rate limit (20/min) - premium browser voice fallback.' });
+    global.__visionTtsHits.push(nowMs);
     if (!elevenSeated()) {
       return sendJson(res, 503, { ok: false, engine: 'browser-fallback',
         error: 'ELEVENLABS_API_KEY not seated on host - use premium browser voice.' });
@@ -909,6 +922,7 @@ const server = http.createServer(async (req, res) => {
           error: 'ElevenLabs TTS failed (HTTP ' + up.status + ') - check key, payment and credits; premium browser voice fallback.' });
       }
       const audio = Buffer.from(await up.arrayBuffer());
+      if (audio.length > 2_000_000) return sendJson(res, 502, { ok: false, engine: 'browser-fallback', error: 'ElevenLabs audio oversize - browser voice fallback.' });
       res.writeHead(200, { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store',
         'X-Voice-Engine': 'elevenlabs', 'X-Voice-Model': body.model_id });
       return res.end(audio);

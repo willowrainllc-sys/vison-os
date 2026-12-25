@@ -17,7 +17,7 @@
     return new Promise((resolve) => {
       const id = 'ping_' + Math.random().toString(36).slice(2, 9);
       const onMsg = (e) => {
-        if (e.data && e.data.source === 'vision-extension' && e.data.id === id) {
+        if (e.origin === window.location.origin && e.data && e.data.source === 'vision-extension' && e.data.id === id) {
           window.removeEventListener('message', onMsg);
           resolve({ online: true, tabs: e.data.tabs || [] });
         }
@@ -29,7 +29,7 @@
   }
   window.VisionOS = {
     openTab(url) {
-      const w = window.open(url, '_blank');
+      const w = window.open(url, '_blank', 'noopener');
       if (w) ownTabs.push({ w, url });
       return !!w;
     },

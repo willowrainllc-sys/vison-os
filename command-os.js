@@ -13,7 +13,7 @@
     { id: 'code',    name: 'Code & App Builder',  sub: 'Editor · build · deploy',     x: 30, y: 8,  open: 'code', check: 'deploy3000' },
     { id: 'voice',   name: 'Voice · PersonaPlex', sub: 'Wake word · duplex talk',     x: 45, y: 8,  check: 'voice' },
     { id: 'browser', name: 'Browser · Playwright',sub: 'Automated browser window',    x: 60, y: 13, open: 'browser', check: 'obscura' },
-    { id: 'connectors', name: 'Connectors',       sub: '124-lane hub · grants',       x: 69, y: 30, check: 'hf' },
+    { id: 'connectors', name: 'Connectors',       sub: '125-lane hub · grants',       x: 69, y: 30, check: 'hf' },
     { id: 'team',    name: 'Team · Muses',        sub: 'Selena · Alpha · Omega · Ghost', x: 69, y: 52 },
     { id: 'finance', name: 'Finance & Coins',     sub: 'Money guard · wallets',       x: 63, y: 75 },
     { id: 'docker',  name: 'Docker · Deploy',     sub: 'Containers · pipelines',      x: 52, y: 89, open: 'pipeline', check: 'docker' },
@@ -36,7 +36,7 @@
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'cos-lane'; btn.dataset.lane = lane.id;
     btn.style.left = lane.x + '%'; btn.style.top = lane.y + '%';
-    btn.innerHTML = '<b><span class="dot"></span></b><small></small>';
+    btn.innerHTML = '<b><span class="dot off"></span></b><small></small>'; // amber until a real check backs it
     btn.querySelector('b').appendChild(document.createTextNode(lane.name));
     btn.querySelector('small').textContent = lane.sub;
     btn.addEventListener('click', function () { activateLane(lane, btn); });
