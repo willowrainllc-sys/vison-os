@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision Visio — Master Command OS</title><meta name="theme-color" content="#b6ff2e"><link rel="icon" href="icons/vision-visio.svg">
+<style>
+:root{--lime:#b6ff2e;--lime2:#d8ff7a;--dim:#8a9a7b;--panel:rgba(4,10,2,.92);--line:rgba(182,255,46,.28);--line2:rgba(182,255,46,.14)}
+*{box-sizing:border-box;margin:0}body{background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(900px 520px at 52% 34%,rgba(182,255,46,.13),transparent 62%),radial-gradient(500px 300px at 90% 0,rgba(182,255,46,.06),transparent 60%);pointer-events:none}
+a{color:var(--lime);text-decoration:none}button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:168px 1fr;min-height:100vh;position:relative}
+/* sidebar */
+.side{border-right:1px solid var(--line2);padding:14px 10px;display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.72);position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:8px;align-items:center;padding:2px 6px 12px}.logo .v{font-size:30px;font-weight:900;color:var(--lime);text-shadow:0 0 18px rgba(182,255,46,.8);line-height:1}
+.logo b{letter-spacing:.14em;font-size:15px;display:block}.logo span{color:var(--lime);letter-spacing:.42em;font-size:10px}.logo small{display:block;color:var(--dim);font-size:8px;letter-spacing:.18em;margin-top:2px}
+.ver{color:var(--dim);font-size:9px;border:1px solid var(--line2);border-radius:6px;padding:3px 6px;margin:0 4px 10px}
+.nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;color:#dfe8d2;padding:7px 9px;border-radius:8px;font-size:12.5px}
+.nav i{font-style:normal;color:var(--lime);width:16px;text-align:center}.nav:hover{background:rgba(182,255,46,.08)}
+.nav.on{background:linear-gradient(90deg,rgba(182,255,46,.32),rgba(182,255,46,.05));color:#fff;box-shadow:inset 2px 0 var(--lime)}
+.nav em{margin-left:auto;font-style:normal;background:rgba(182,255,46,.16);color:var(--lime2);border-radius:8px;font-size:9px;padding:1px 6px}
+.side .sp{flex:1}.lvl{border-top:1px solid var(--line2);padding:10px 6px;font-size:10px;color:var(--dim)}
+.lvl .bar{height:4px;background:#16240c;border-radius:3px;margin-top:6px}.lvl .bar i{display:block;height:100%;width:92%;background:var(--lime);border-radius:3px;box-shadow:0 0 10px var(--lime)}
+/* main */
+main{padding:12px 14px 18px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.crumb{font-size:11px;letter-spacing:.14em;color:#cfe0b8}.crumb b{color:#fff}
+.search{flex:1;min-width:220px;max-width:560px;margin:0 auto;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:8px 12px}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:12.5px}.search kbd{color:var(--dim);font-size:10px}
+.pill{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:10.5px;letter-spacing:.1em;color:var(--lime2);background:var(--panel)}
+.pill b{color:#fff}.clock{text-align:right;font-size:11px}.clock small{display:block;color:var(--dim);font-size:9px;letter-spacing:.12em}
+.cmdr{display:flex;gap:8px;align-items:center;font-size:11px}.avatar{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eaffb0,#5d8f12 65%,#16240c);display:grid;place-items:center;font-weight:900;color:#071a00;border:2px solid var(--lime)}
+.grid{display:grid;grid-template-columns:300px 1fr 400px;gap:12px;align-items:start}
+.col{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:13px 14px;box-shadow:0 0 24px rgba(182,255,46,.05)}
+.card.flash{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 34px rgba(182,255,46,.35)}
+.ch{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.16em;color:#e6f2d2;margin-bottom:10px}
+.ch a,.ch span.r{font-size:9.5px;color:var(--dim);letter-spacing:.1em}.dot{color:var(--lime)}
+.row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid rgba(182,255,46,.07);font-size:12px}
+.row:last-child{border:0}.row .ic{color:var(--lime);width:16px;text-align:center}.row small{display:block;color:var(--dim);font-size:10px}
+.row .st{margin-left:auto;font-size:10px;color:var(--lime2);letter-spacing:.06em;text-align:right}.row .st.warn{color:#e8d44d}.row canvas{margin-left:auto}
+.faces{display:flex;margin:2px 0 8px}.faces span{width:38px;height:38px;border-radius:50%;border:2px solid var(--lime);margin-right:-8px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#071a00;background:radial-gradient(circle at 35% 30%,#f4ffd6,#8fce2e 70%)}
+.faces span.more{background:#101c07;color:var(--lime)}
+.studio-art{height:92px;border-radius:10px;background:radial-gradient(180px 80px at 70% 60%,rgba(182,255,46,.55),transparent 60%),linear-gradient(135deg,#0a1604,#000);border:1px solid var(--line2);display:grid;place-items:center}
+.play{width:42px;height:42px;border-radius:50%;border:1px solid var(--lime);display:grid;place-items:center;color:var(--lime);background:rgba(0,0,0,.55);font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.thumbs i{height:30px;border-radius:6px;background:linear-gradient(135deg,rgba(182,255,46,.35),#050a02);border:1px solid var(--line2)}
+/* center orb */
+.stage{position:relative;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px}
+#globe{width:min(620px,92%);aspect-ratio:1;display:block}
+.orb-title{text-align:center;margin-top:-152px;position:relative;z-index:2}.orb-title small{letter-spacing:.5em;color:var(--lime);font-size:10px}
+.orb-title h1{font-size:44px;letter-spacing:.22em;font-weight:300;text-shadow:0 0 30px rgba(182,255,46,.45)}
+.orb-title p{letter-spacing:.42em;color:#cfe0b8;font-size:10px;margin-top:4px}
+.tag{position:absolute;font-size:9px;letter-spacing:.14em;color:#cfe0b8;background:rgba(0,0,0,.55);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;line-height:1.7}
+.tag b{color:var(--lime2)}
+.stats{display:flex;gap:0;margin-top:16px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}
+.stats div{padding:8px 16px;border-right:1px solid var(--line2);text-align:center}.stats div:last-child{border:0}
+.stats small{display:block;color:var(--dim);font-size:8.5px;letter-spacing:.18em}.stats b{color:var(--lime);font-size:16px}
+.gauge{margin-top:12px;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) 0 87%,#16240c 87% 100%);box-shadow:0 0 34px rgba(182,255,46,.35)}
+.gauge div{width:86px;height:86px;border-radius:50%;background:#020602;display:grid;place-items:center;text-align:center}
+.gauge b{font-size:19px;color:var(--lime2)}.gauge small{display:block;font-size:7.5px;letter-spacing:.14em;color:var(--dim)}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.btn{background:var(--lime);color:#071a00;border:0;border-radius:9px;padding:10px 20px;font-weight:800;font-size:12px;letter-spacing:.08em;box-shadow:0 0 22px rgba(182,255,46,.4)}
+.btn.ghost{background:rgba(0,0,0,.6);color:#fff;border:1px solid var(--line);box-shadow:none}
+.cmdbar{display:flex;gap:8px;width:min(680px,96%);margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px}
+.cmdbar input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:13px;padding:0 8px}
+/* right */
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#0a1405;border-radius:8px;padding:3px;margin-bottom:8px}
+.tabs button{background:none;border:0;color:var(--dim);padding:6px;border-radius:6px;font-size:10.5px;letter-spacing:.14em}
+.tabs button.on{background:rgba(182,255,46,.28);color:#fff}
+.meter{height:5px;background:#16240c;border-radius:3px;flex:1;margin:0 10px}.meter i{display:block;height:100%;background:var(--lime);border-radius:3px;box-shadow:0 0 8px var(--lime)}
+.browser-art{border:1px solid var(--line2);border-radius:10px;overflow:hidden}.browser-art .bar{background:#0a1405;padding:6px 9px;font-size:10px;color:var(--dim);display:flex;gap:6px;align-items:center}
+.browser-art .view{height:104px;background:radial-gradient(220px 90px at 75% 70%,rgba(182,255,46,.4),transparent 60%),linear-gradient(135deg,#071207,#000);padding:12px}
+.browser-art .view b{font-size:14px;display:block;max-width:170px;line-height:1.35}
+.chips{display:flex;gap:7px;margin-top:8px}.chips span{border:1px solid var(--line2);border-radius:8px;padding:6px 12px;font-size:11px;background:#050a02}
+pre.code{font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.65;color:#cfe0b8;white-space:pre-wrap}
+pre.code .k{color:var(--lime)}pre.code .s{color:#eaffb0}
+.conn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.conn div{border:1px solid var(--line2);border-radius:10px;padding:10px 6px;text-align:center;font-size:10px;background:#050a02;position:relative}
+.conn b{display:block;font-size:17px;color:var(--lime);margin-bottom:4px}.conn i{position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px var(--lime)}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+/* bottom */
+.bottom{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:12px}
+.bottom .card{min-height:196px}.mini{font-size:11px;color:#dfe8d2;line-height:1.9}.mini small{color:var(--dim)}
+.task{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;padding:5px 0}.task input{accent-color:var(--lime);margin-top:2px}
+.task small{display:block;color:var(--dim);font-size:9.5px}.task.done label{color:var(--dim);text-decoration:line-through}
+.prog{height:5px;background:#16240c;border-radius:3px;margin-top:9px}.prog i{display:block;height:100%;background:var(--lime);border-radius:3px}
+.big{font-size:21px;font-weight:800}.up{color:var(--lime);font-size:11px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tiles div{height:74px;border-radius:8px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(182,255,46,.3),#050a02);display:grid;place-items:center;font-size:9px;text-align:center;padding:4px}
+.map{height:96px;border-radius:9px;border:1px solid var(--line2);background:radial-gradient(6px 6px at 30% 40%,var(--lime),transparent 70%),radial-gradient(6px 6px at 55% 30%,var(--lime),transparent 70%),radial-gradient(6px 6px at 72% 55%,var(--lime),transparent 70%),radial-gradient(6px 6px at 45% 68%,var(--lime),transparent 70%),linear-gradient(135deg,#081204,#000)}
+.wave{display:flex;gap:2px;align-items:center;height:30px;margin:8px 0}.wave i{flex:1;background:var(--lime);border-radius:2px;opacity:.85}
+.call{display:flex;gap:8px}.call button{flex:1;border:0;border-radius:9px;padding:8px;font-weight:800}.call .go{background:#2e5c10;color:#eaffb0}.call .end{background:#7a1d16;color:#ffd9d4}
+.radar{height:104px;border-radius:50%;border:1px solid var(--line);margin:4px auto;width:104px;position:relative;background:repeating-radial-gradient(circle,transparent 0 17px,rgba(182,255,46,.18) 17px 18px)}
+.radar:after{content:"◆";position:absolute;left:56%;top:38%;color:var(--lime);text-shadow:0 0 12px var(--lime)}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.log{font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.95;color:#cfe0b8;max-height:150px;overflow:auto}
+.log b{color:var(--lime);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;gap:14px;align-items:end}
+.metrics small{display:block;color:var(--dim);font-size:8.5px;letter-spacing:.16em}.metrics b{font-size:21px;color:#fff}.metrics .up{display:block}
+@media(max-width:1500px){.grid{grid-template-columns:270px 1fr 350px}.bottom{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1100px){.app{grid-template-columns:60px 1fr}.nav span,.nav em,.logo div,.ver,.lvl{display:none}.grid{grid-template-columns:1fr}.stage{min-height:520px}.bottom{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="app">
+<aside class="side">
+ <div class="logo"><span class="v">V</span><div><b>VISION</b><span>VISIO</span><small>MASTER COMMAND OS</small></div></div>
+ <div class="ver">v2.1.0 &nbsp;//&nbsp; ORBITAL</div>
+ <nav id="nav"></nav><div class="sp"></div>
+ <button class="nav" data-go="metrics"><i>⚙</i><span>Settings</span></button>
+ <div class="lvl">ANTHONY · COMMANDER<div class="bar"><i></i></div></div>
+</aside>
+<main>
+ <div class="top">
+  <div class="crumb">◎ OVERVIEW &nbsp;/&nbsp; <b>COMMAND DECK</b></div>
+  <label class="search">⌕<input id="globalSearch" placeholder="Search anything… agents, files, markets, people"><kbd>⌘K</kbd></label>
+  <div class="pill" id="sysPill"><span class="dot">●</span> <b>ALL SYSTEMS</b> CHECKING…</div>
+  <div class="clock"><b id="clock">--:--:--</b><small id="dateLine">AMERICA/CHICAGO</small></div>
+  <div class="cmdr"><div class="avatar">A</div><div><b>ANTHONY</b><br><small style="color:var(--dim)">COMMANDER</small></div></div>
+ </div>
+
+ <div class="grid">
+  <div class="col">
+   <section class="card" id="w-systems"><div class="ch">ALL SYSTEMS <a href="#w-systems">VIEW ALL →</a></div><div id="sysRows"></div>
+    <div class="row"><span class="ic">↗</span>Uptime<small>hosted connector</small><span class="st" id="uptimeSt">CHECKING</span></div></section>
+
+   <section class="card" id="w-team"><div class="ch">TEAM <span class="r"><span class="dot">●</span> 8 LANES</span> <a href="#w-team">MANAGE →</a></div>
+    <div class="faces"><span>A</span><span>S</span><span>AC</span><span>Ω</span><span class="more">+4</span></div><div id="teamRows"></div>
+    <div class="row"><small>STUDIO SYNC</small><span class="st">● LIVE</span></div></section>
+
+   <section class="card" id="w-studio"><div class="ch">STUDIO <a href="#w-studio">OPEN STUDIO →</a></div>
+    <div class="studio-art"><div class="play">▶</div></div>
+    <div class="row"><div>Brand OS<small>Vision / Willow Rain renders</small></div><span class="st">QUEUE</span></div>
+    <div class="thumbs"><i></i><i></i><i></i></div></section>
+  </div>
+
+  <section class="stage" id="w-overview">
+   <div class="tag" style="left:2%;top:6%">ST. CHARLES, MO<br>AMERICA/CHICAGO<br><b>HQ · HOME HOST</b></div>
+   <div class="tag" style="right:2%;top:6%">SYNC<br><b id="syncTag">CHECKING</b><br>ORBITAL LOCK ◎</div>
+   <div class="tag" style="left:0;top:46%"><b>●</b> DATA<br>STREAM</div>
+   <div class="tag" style="right:0;top:46%">SECURE<br>LINK <b>●</b></div>
+   <canvas id="globe" width="760" height="760" aria-label="Vision orbital core"></canvas>
+   <div class="orb-title"><small>CORE ORBITAL</small><h1>VISION VISIO</h1><p>CENTRAL INTELLIGENCE ORB</p></div>
+   <div class="stats"><div><small>LANES</small><b>12</b></div><div><small>CONNECTORS</small><b>125</b></div><div><small>MCP TOOLS</small><b id="toolCount">19</b></div><div><small>ENGINE</small><b>9B</b></div></div>
+   <div class="gauge"><div><span><b id="integrity">—</b><small>SYSTEM<br>INTEGRITY</small></span></div></div>
+   <div class="actions">
+    <button class="btn" onclick="document.getElementById('cmdInput').focus()">◇ COMMAND</button>
+    <button class="btn ghost" data-cmd="Deploy agent: ">+ DEPLOY AGENT</button>
+    <button class="btn ghost" data-go="w-brain">◎ SECOND BRAIN</button>
+    <button class="btn ghost" data-go="w-browser">↗ OPEN BROWSER</button>
+   </div>
+   <form class="cmdbar" id="cmdForm"><span style="color:var(--lime);padding:8px 2px">𝄜</span>
+    <input id="cmdInput" placeholder="Ask Vision to do anything…" autocomplete="off">
+    <button class="btn ghost" type="button" id="micBtn" title="Voice">🎙</button>
+    <button class="btn" type="submit">↑</button></form>
+   <small style="color:var(--dim);margin-top:8px">Say “Hello Vision” / “Hello Visio” · writes approval-gated · body gates human-only</small>
+  </section>
+
+  <div class="col">
+   <section class="card" id="w-bots"><div class="ch">BOTS / AGENTS <span class="r">ALL 14 →</span></div>
+    <div class="tabs"><button class="on" data-tab="bots">BOTS · 6</button><button data-tab="agents">AGENTS · 8</button></div>
+    <div id="botRows"></div></section>
+
+   <section class="card" id="w-browser"><div class="ch">BROWSER <a href="#w-browser">OPEN →</a></div>
+    <div class="browser-art"><div class="bar">● ● ● &nbsp;🔒 vision.anthonyasi.com/command</div>
+     <div class="view"><b>Vision Visio — Command Deck</b><small style="color:var(--dim)">Real browsing. Real actions.<br>Authorized / public / own pages.</small></div></div>
+    <div class="chips"><span>X</span><span>YT</span><span>GH</span><span style="margin-left:auto;color:var(--dim)">OWN TABS ONLY</span></div></section>
+
+   <div class="split">
+    <section class="card" id="w-code"><div class="ch">CODE <span class="r">REPO →</span></div>
+     <pre class="code"><span class="k">const</span> orbit = <span class="k">await</span> vision.spawn({
+  agent: <span class="s">'core'</span>,
+  mode: <span class="s">'autonomous'</span>,
+  secure: <span class="k">true</span>
+})</pre>
+     <div class="row"><small>vison-os · main</small><span class="st">PRIVATE</span></div></section>
+    <section class="card" id="w-connectors"><div class="ch">CONNECTORS <a href="#w-connectors">125 →</a></div>
+     <div class="conn" id="connGrid"></div>
+     <div class="row"><small>+119 more · full scope</small><span class="st warn">SETUP</span></div></section>
+   </div>
+  </div>
+ </div>
+
+ <div class="bottom">
+  <section class="card" id="w-brain"><div class="ch">SECOND BRAIN <a href="#w-brain">VAULT →</a></div>
+   <div class="search" style="max-width:none;margin:0 0 8px;padding:6px 10px">⌕<input placeholder="Search knowledge…"></div>
+   <div class="mini">▣ Memory + topic files<br>▣ Strategy OS<br>▣ Client Vault<br>▣ Ideas / Sparks<br><small>Knowledge graph · team-synced</small></div></section>
+
+  <section class="card" id="w-tasks"><div class="ch">TASKS <span class="r" id="taskPct">—</span></div><div id="taskList"></div>
+   <div class="prog"><i id="taskProg" style="width:0%"></i></div></section>
+
+  <section class="card" id="w-trading"><div class="ch">TRADING <span class="r">PAPER · LOCKED</span></div>
+   <div class="mini">SOL / MEME SCANNER</div><div class="big">$100 <span class="up">SIM</span></div>
+   <canvas class="spark" width="150" height="44"></canvas>
+   <div class="mini"><small>Real executor LOCKED until funded wallet + exact approval. Rug-check + kill switch on.</small></div></section>
+
+  <section class="card" id="w-stores"><div class="ch">STORES <a href="#w-stores">ALL →</a></div>
+   <div class="tiles"><div>CRAZY<br>TOWN</div><div>ANT<br>BOOKS</div><div>PANTERA<br>DEMO</div></div>
+   <div class="mini" style="margin-top:8px">Revenue <b>$0 verified</b><br><small>Ads Getting ready · $0 earning</small></div></section>
+
+  <section class="card" id="w-content"><div class="ch">CONTENT <a href="#w-content">OPEN →</a></div>
+   <div class="tiles"><div>ORBITAL<br>REEL</div><div>SYSTEM<br>POST</div><div>POD<br>EP.24</div></div>
+   <div class="mini" style="margin-top:8px">10 drafts queued<br><small>0 posted · exact approval each</small></div></section>
+
+  <section class="card" id="w-towers"><div class="ch">TOWERS <span class="r">MAP</span></div><div class="map"></div>
+   <div class="mini" style="margin-top:8px">gen-x <span class="up">● 9B LIVE</span><br>AWS t3.small <span class="up">●</span> · Oracle <small>no VM</small></div></section>
+
+  <section class="card" id="w-phone"><div class="ch">PHONE · VOICE</div>
+   <div class="row"><div class="avatar" style="width:28px;height:28px">A</div><div>Anthony<small>St. Charles, MO</small></div><span class="st">READY</span></div>
+   <div class="call"><button class="go" data-cmd="Call: ">＋ CALL</button><button class="end" id="endBtn">✕ END</button></div>
+   <div class="wave" id="wave"></div><div class="mini"><small>ORBIT VOICE · wake Vision/Visio · mic needs tap + permission</small></div></section>
+
+  <section class="card" id="w-location"><div class="ch">LOCATION <span class="r">CONSENT</span></div><div class="radar"></div>
+   <div class="mini" style="text-align:center">HQ · ST. CHARLES<br><small>Exact GPS only after your tap</small></div></section>
+ </div>
+
+ <div class="foot">
+  <section class="card" id="w-log"><div class="ch">LIVE LOG <span class="r"><span class="dot">●</span> LIVE</span></div><div class="log" id="log"></div></section>
+  <section class="card" id="metrics"><div class="ch">METRICS <span class="r">HONEST · TODAY</span></div>
+   <div class="metrics">
+    <div><small>AGENT LANES</small><b>12</b><span class="up">team + big three</span></div>
+    <div><small>CONNECTORS</small><b>125</b><span class="up">10 wired · setup rest</span></div>
+    <div><small>MCP TOOLS</small><b id="toolCount2">19</b><span class="up">full scope gated</span></div>
+    <div><small>REVENUE</small><b>$0</b><span class="up">not earning yet</span></div>
+    <canvas class="spark" width="260" height="64"></canvas>
+   </div></section>
+ </div>
+</main></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NAV=[["Overview","◎","w-overview"],["All Systems","▦","w-systems",6],["Team","♟","w-team",8],["Studio","✎","w-studio"],["Second Brain","◍","w-brain"],["Bots","⬢","w-bots",6],["Agents","⬣","w-bots"],["Browser","◎","w-browser"],["Code","</>","w-code"],["Connectors","⚿","w-connectors",125],["Tasks","☑","w-tasks"],["Trading","↗","w-trading"],["Stores","▤","w-stores"],["Content","▦","w-content"],["Towers","♜","w-towers"],["Phone","▯","w-phone"],["Voice","𝄜","w-phone"],["Location","◎","w-location"],["Live Log","≡","w-log"],["Metrics","▥","metrics"]];
+$("#nav").innerHTML=NAV.map((n,i)=>`<button class="nav${i==0?" on":""}" data-go="${n[2]}"><i>${n[1]}</i><span>${n[0]}</span>${n[3]?`<em>${n[3]}</em>`:""}</button>`).join("");
+function go(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){$$(".nav").forEach(n=>n.classList.toggle("on",n===g));go(g.dataset.go)}
+ const c=e.target.closest("[data-cmd]");if(c){$("#cmdInput").value=c.dataset.cmd;$("#cmdInput").focus()}});
+const SYS=[["Core OS","Vision shell · localhost:8787","LIVE"],["AI Engine","gen-x 9B exact · not 1214","LIVE"],["Cloud Mesh","Vercel + AWS tower","LIVE"],["Security","approval + body gates","ON"],["Storage","memory · vault · tasks","LIVE"],["API Gateway","MCP 19 tools · review pending","REVIEW"]];
+$("#sysRows").innerHTML=SYS.map(s=>`<div class="row"><span class="ic">⬢</span><div>${s[0]}<small>${s[1]}</small></div><canvas class="spark" width="64" height="18"></canvas><span class="st${s[2]=="REVIEW"?" warn":""}">${s[2]}</span></div>`).join("");
+const TEAM=[["ANTHONY","Commander","Active"],["SELENA","Co-lead","Active"],["ANTHONY CHRISTOPHER","Co-lead","Active"],["ALPHA · OMEGA · GHOST","Team lanes","Sync"]];
+$("#teamRows").innerHTML=TEAM.map(t=>`<div class="row"><div class="avatar" style="width:24px;height:24px;font-size:10px">${t[0][0]}</div><div>${t[0]}<small>${t[1]}</small></div><span class="st">● ${t[2]}</span></div>`).join("");
+const BOTS={bots:[["ORBIT BOT","Research · Running",92],["CODE AGENT","Build · Running",84],["TRADE AGENT","Paper · Monitoring",46],["CONTENT AGENT","Queue · 10 drafts",68]],
+agents:[["SELENA","Co-lead lane",96],["VISION","Master harness",98],["ASI","Anthony ASI",88],["ANTHONY / FREECHAT","Uncensored lanes",82]]};
+function bots(k){$("#botRows").innerHTML=BOTS[k].map(b=>`<div class="row"><span class="ic">⬢</span><div>${b[0]}<small>${b[1]}</small></div><div class="meter"><i style="width:${b[2]}%"></i></div><span class="st">${b[2]}%</span></div>`).join("")}
+bots("bots");$$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.classList.toggle("on",x===b));bots(b.dataset.tab)});
+$("#connGrid").innerHTML=[["◍","Muse"],["GH","GitHub"],["G","Gmail"],["◆","Slack"],["N","Notion"],["F","Figma"],["S","Stripe"],["HF","HuggingFace"],["▶","YouTube"]].map(c=>`<div><i></i><b>${c[0]}</b>${c[1]}</div>`).join("");
+let tasks=JSON.parse(localStorage.getItem("vision-deck-tasks")||"null")||[["Vision connector in review",1],["Gateway bridges seated",0],["Persona keys seat",0],["ASI TV phone check",0]];
+function renderTasks(){$("#taskList").innerHTML=tasks.map((t,i)=>`<div class="task${t[1]?" done":""}"><input type="checkbox" data-i="${i}" ${t[1]?"checked":""}><label>${t[0]}<small>${t[1]?"Done":"Approval-gated"}</small></label></div>`).join("");
+ const p=Math.round(tasks.filter(t=>t[1]).length/tasks.length*100);$("#taskProg").style.width=p+"%";$("#taskPct").textContent=p+"% · "+tasks.filter(t=>t[1]).length+"/"+tasks.length;
+ $$("#taskList input").forEach(c=>c.onchange=()=>{tasks[c.dataset.i][1]=c.checked?1:0;localStorage.setItem("vision-deck-tasks",JSON.stringify(tasks));renderTasks()})}
+renderTasks();
+$("#wave").innerHTML=Array.from({length:36},(_,i)=>`<i style="height:${6+Math.abs(Math.sin(i*.7))*22}px"></i>`).join("");
+function log(tag,msg){const t=new Date().toLocaleTimeString("en-US",{hour12:false,timeZone:"America/Chicago"});
+ $("#log").insertAdjacentHTML("afterbegin",`<div>${t} <b>[${tag}]</b> ${msg}</div>`)}
+log("CORE","Command deck online — 12 lanes, 125 connectors, 19 MCP tools");
+log("TEAM","Selena + Anthony Christopher co-leads synced");
+log("VISION","Muse connector submitted · in review · challenge verified");
+log("TRADE","Paper executor locked · rug-check armed");
+$("#cmdForm").onsubmit=e=>{e.preventDefault();const v=$("#cmdInput").value.trim();if(!v)return;
+ tasks.unshift([v,0]);localStorage.setItem("vision-deck-tasks",JSON.stringify(tasks));renderTasks();
+ log("COMMAND","Queued for approval: "+v.replace(/</g,"&lt;"));$("#cmdInput").value="";go("w-tasks")};
+$("#micBtn").onclick=()=>log("VOICE","Mic needs your tap + browser permission — say Hello Vision");
+$("#endBtn").onclick=()=>log("PHONE","Call lane idle");
+$("#globalSearch").addEventListener("keydown",e=>{if(e.key=="Enter"){log("SEARCH",e.target.value.replace(/</g,"&lt;"));go("w-brain")}});
+function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString("en-US",{hour12:false,timeZone:"America/Chicago"});
+ $("#dateLine").textContent=d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"America/Chicago"}).toUpperCase()+" · CHICAGO"}
+tick();setInterval(tick,1000);
+/* sparklines */
+$$("canvas.spark").forEach((c,ci)=>{const x=c.getContext("2d");x.strokeStyle="#b6ff2e";x.lineWidth=1.6;x.shadowColor="#b6ff2e";x.shadowBlur=5;x.beginPath();
+ for(let i=0;i<=24;i++){const px=i/24*c.width,py=c.height*.72-Math.sin(i*.55+ci*2)*c.height*.2-i*c.height*.008;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});
+/* orbital globe */
+const cv=$("#globe"),ctx=cv.getContext("2d");let rot=0;
+function draw(){rot+=.0035;const W=cv.width,C=W/2,R=W*.30;ctx.clearRect(0,0,W,W);
+ for(let r=0;r<4;r++){ctx.save();ctx.translate(C,C);ctx.rotate(-.42+r*.28);ctx.scale(1,.34+r*.05);
+  ctx.beginPath();ctx.arc(0,0,R*1.28+r*22,0,7);ctx.strokeStyle=`rgba(182,255,46,${.5-r*.1})`;ctx.lineWidth=1.2;ctx.shadowColor="#b6ff2e";ctx.shadowBlur=8;ctx.stroke();ctx.restore()}
+ const g=ctx.createRadialGradient(C-R*.3,C-R*.35,10,C,C,R);g.addColorStop(0,"rgba(216,255,122,.55)");g.addColorStop(.55,"rgba(120,200,30,.30)");g.addColorStop(.85,"rgba(60,110,10,.22)");g.addColorStop(1,"rgba(0,0,0,.1)");
+ ctx.beginPath();ctx.arc(C,C,R,0,7);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="#b6ff2e";ctx.lineWidth=2.4;ctx.shadowColor="#b6ff2e";ctx.shadowBlur=26;ctx.stroke();ctx.shadowBlur=0;
+ for(let lat=-75;lat<=75;lat+=15){ctx.beginPath();const y=C+Math.sin(lat*Math.PI/180)*R,rx=Math.cos(lat*Math.PI/180)*R;
+  ctx.ellipse(C,y,rx,rx*.16,0,0,7);ctx.strokeStyle="rgba(182,255,46,.28)";ctx.lineWidth=.8;ctx.stroke()}
+ for(let lon=0;lon<12;lon++){const a=rot+lon*Math.PI/6;ctx.beginPath();
+  ctx.ellipse(C,C,Math.abs(Math.cos(a))*R,R,0,0,7);ctx.strokeStyle="rgba(182,255,46,.30)";ctx.lineWidth=.8;ctx.stroke()}
+ for(let i=0;i<260;i++){const a=i*2.399+rot*.4,rr=R*Math.sqrt((i%97)/97),x=C+Math.cos(a)*rr,y=C+Math.sin(a)*rr*.96;
+  ctx.fillStyle=`rgba(216,255,122,${.25+((i*7)%10)/14})`;ctx.fillRect(x,y,1.7,1.7)}
+ ctx.beginPath();for(let i=0;i<=90;i++){const x=C-R+i/90*R*2,y=C+Math.sin(i*.9+rot*6)*14*Math.sin(i/90*Math.PI);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='rgba(216,255,122,.85)';ctx.lineWidth=1.6;ctx.shadowColor='#b6ff2e';ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+ for(let i=0;i<7;i++){const a=rot*2+i*.9,x=C+Math.cos(a)*R*1.42,y=C+Math.sin(a)*R*.52;
+  ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle="#b6ff2e";ctx.shadowColor="#b6ff2e";ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0}
+ requestAnimationFrame(draw)}draw();
+/* honest live status */
+(async()=>{let ok=0,total=2;
+ try{const r=await fetch("/api/connector/mcp",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/list",params:{}})});
+  const j=await r.json();const n=j.result?.tools?.length;if(n){ok++;$("#toolCount").textContent=n;$("#toolCount2").textContent=n;log("MCP","tools/list live · "+n+" tools")}}catch(e){}
+ try{const r=await fetch("/api/ecosystem/status");if(r.ok){ok++;log("HOST","Vision OS ecosystem status live")}}catch(e){}
+ $("#integrity").textContent=ok==2?"100%":ok==1?"87%":"—";
+ $("#syncTag").textContent=ok?"LIVE SYNC":"HOSTED VIEW";
+ $("#uptimeSt").textContent=ok?"LIVE":"HOSTED";
+ $("#sysPill").innerHTML=`<span class="dot">●</span> <b>ALL SYSTEMS</b> ${ok?"OPERATIONAL":"HOSTED VIEW"}`})();
+</script></body></html>
