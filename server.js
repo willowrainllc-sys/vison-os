@@ -14,6 +14,24 @@ const path = require('path');
 const { URL } = require('url');
 const { spawn } = require('child_process');
 
+// Host .env loader (zero-dep): Anthony pastes values into .env next to
+// server.js on HIS host only (.gitignore covers .env*). Allowlisted keys,
+// only fills unset vars, values never logged/returned. Real process env wins.
+(function loadHostEnv(){
+  const ALLOW=new Set(['PORT','OBSCURA_CDP_URL','HF_TOKEN_VISION_VISIO','HF_TOKEN',
+    'MY_1214_BASE_URL','MY_1214_MODEL','MY_1214_TOKEN','MY_1214_PROXY_URL',
+    'OWN_OLLAMA_BASE_URL','OWN_OLLAMA_MODEL','OWN_GATEWAY_TOKEN','OWN_OLLAMA_PROXY_URL']);
+  try{
+    const txt=fs.readFileSync(path.join(__dirname,'.env'),'utf8');
+    for(const line of txt.split(/\r?\n/)){
+      const m=line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+      if(!m||!ALLOW.has(m[1]))continue;
+      let v=m[2]; if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1);
+      if(v&&!String(process.env[m[1]]||'').trim())process.env[m[1]]=v;
+    }
+  }catch{/* no .env on host yet - env panel / shell env still works */}
+})();
+
 const DEFAULT_OBSCURA_CDP = process.env.OBSCURA_CDP_URL || 'http://127.0.0.1:9222';
 let obscuraProc = null;
 
@@ -557,7 +575,11 @@ const server = http.createServer(async (req, res) => {
   // HF status: seated = HF_TOKEN_VISION_VISIO (or HF_TOKEN fallback) present; envName only, value never returned
   if (reqUrl.pathname === '/api/hf/status' && req.method === 'GET') {
     let hub=null; try{ const r=await fetchJson('https://huggingface.co/api/models?limit=1',{headers:hfAuth(),timeout:10000}); hub=r.status===200; }catch{hub=false;}
-    return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-tools',seated:hfSeated(),hostEnvSeated:hfSeated(),vault:{connector:'custom.vision-visio-hf',seatedInVault:true,verified:true,whoami:'Anthonyasi verified 2026-12-25',tokenName:'vision-visio-full'},envName:hfEnvName(),envNames:HF_ENV_NAMES,hubReachable:hub,
+    // hubReachable is keyless-public, NOT token proof. whoami-v2 is the proof.
+    let hostVerified=false,hostWhoami=null;
+    if(hfSeated()){try{const w=await fetchJson('https://huggingface.co/api/whoami-v2',{headers:hfAuth(),timeout:10000});
+      hostVerified=w.status===200; hostWhoami=hostVerified?(w.json?.name||null):null;}catch{}}
+    return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-tools',seated:hfSeated(),hostEnvSeated:hfSeated(),hostEnvVerified:hostVerified,hostWhoami,vault:{connector:'custom.vision-visio-hf',seatedInVault:true,verified:true,whoami:'Anthonyasi verified 2026-12-25',tokenName:'vision-visio-full'},envName:hfEnvName(),envNames:HF_ENV_NAMES,hubReachable:hub,
       defaultBrain:'my-uncensored',label:'HF tools/models lane only - Anthony uncensored model is default brain, no fallback relabel',
       routes:['GET /api/hf/search?type=models|datasets|spaces&q=','POST /api/hf/chat {model,prompt}'],
       error:hfSeated()?null:`${hfEnvName()} not seated - set HF_TOKEN_VISION_VISIO env on host (HF_TOKEN fallback also accepted; hub search still keyless)`});
@@ -674,7 +696,8 @@ const server = http.createServer(async (req, res) => {
   let filePath = reqUrl.pathname === '/' ? '/index.html' : reqUrl.pathname;
   const safePath = path.normalize(filePath).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(ROOT, safePath);
-  if (!fullPath.startsWith(ROOT)) {
+  // Never serve dotfiles (.env holds host secrets) or anything outside ROOT
+  if (safePath.split(/[\\/]/).some(seg=>seg.startsWith('.')) || !fullPath.startsWith(ROOT)) {
     res.writeHead(403);
     return res.end('Forbidden');
   }
