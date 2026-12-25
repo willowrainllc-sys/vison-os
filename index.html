@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="vision-merge.css" />
   <link rel="stylesheet" href="vision-ecosystem.css" />
+  <link rel="stylesheet" href="command-os.css" />
+  <link rel="stylesheet" href="vision-connectors-hub.css" />
 </head>
 <body>
   <!-- Optical atmosphere & depth layers -->
@@ -129,8 +131,130 @@
       </div>
     </header>
 
+    <!-- LANE5: Vision Command OS home — the OS shell. Orb, agent branches and
+         windows are control surfaces for desktop/browser/code/agents; the
+         chat console below is secondary. -->
+    <section class="cos" id="commandOs" aria-label="Vision Command OS home">
+      <div class="cos-topbar">
+        <div class="cos-brand">ANT CORE <span>Vision Command OS</span></div>
+        <nav class="cos-menu" aria-label="OS menu">
+          <button type="button" data-cos-open="browser">Browser</button>
+          <button type="button" data-cos-open="code">Code Editor</button>
+          <button type="button" data-cos-open="pipeline">Automation</button>
+          <button type="button" id="cosConnectorsBtn">Connectors</button>
+          <button type="button" id="cosConsoleBtn">Console</button>
+        </nav>
+        <div class="cos-pills">
+          <span class="cos-pill" id="cosPillLanes">12 AGENT LANES</span>
+          <span class="cos-pill" id="cosPillNodes">NODES —/—</span>
+          <span class="cos-pill" id="cosPillApis">APIS —</span>
+          <span class="cos-pill cos-clock" id="cosClock">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="cos-stage" id="cosStage">
+        <svg class="cos-branches" id="cosBranches" aria-hidden="true"></svg>
+        <div class="cos-lanes" id="cosLanes" role="group" aria-label="Agent branch map"></div>
+
+        <div class="cos-orb-wrap">
+          <button type="button" class="cos-orb" id="cosOrb" data-state="idle"
+                  aria-label="Vision voice orb. Tap to talk." title="Tap to talk (mic permission required)">
+            <canvas id="cosOrbCanvas" width="360" height="360"></canvas>
+            <span class="cos-orb-state" id="cosOrbState">STANDBY</span>
+          </button>
+          <div class="cos-orb-sub">Vision · Visio — say “Hello Vision” or tap the orb</div>
+          <div class="cos-state-test" role="group" aria-label="Orb state preview">
+            <button type="button" data-cos-state="idle">Idle</button>
+            <button type="button" data-cos-state="listening">Listening</button>
+            <button type="button" data-cos-state="thinking">Thinking</button>
+            <button type="button" data-cos-state="speaking">Speaking</button>
+          </div>
+        </div>
+
+        <!-- Playwright Automated Browser window -->
+        <div class="cos-window" id="cosWinBrowser" hidden role="dialog" aria-label="Playwright Automated Browser">
+          <div class="cos-win-head"><span class="cos-win-dots"><i></i><i></i><i></i></span>
+            <strong>Playwright Automated Browser</strong>
+            <span class="cos-win-badge" id="cosBrowserBadge">CHECKING…</span>
+            <button type="button" class="cos-win-x" data-cos-close="browser" aria-label="Close browser window">×</button></div>
+          <div class="cos-win-body">
+            <div class="cos-url-row">
+              <input type="url" id="cosBrowserUrl" value="https://example.com" aria-label="URL to open and read" />
+              <button type="button" id="cosBrowserGo">Open &amp; Read</button>
+            </div>
+            <div class="cos-win-status" id="cosBrowserStatus">Status from /api/browser/status — nothing runs until you press Open &amp; Read. Authorized/public/own pages only, no stealth.</div>
+            <pre class="cos-win-out" id="cosBrowserOut"></pre>
+          </div>
+        </div>
+
+        <!-- Code Editor / App Builder window -->
+        <div class="cos-window cos-win-code" id="cosWinCode" hidden role="dialog" aria-label="Code Editor App Builder">
+          <div class="cos-win-head"><span class="cos-win-dots"><i></i><i></i><i></i></span>
+            <strong>Code Editor · App Builder</strong>
+            <span class="cos-win-badge" id="cosCodeBadge">CHECKING…</span>
+            <button type="button" class="cos-win-x" data-cos-close="code" aria-label="Close code window">×</button></div>
+          <div class="cos-win-body">
+            <textarea id="cosCodeText" spellcheck="false" aria-label="Code scratchpad">// Vision app scratchpad — syntax-checked in your browser.
+// No build/deploy is claimed unless a port check proves it.
+function deployTarget(status) {
+  return status.ports.app3000 ? 'localhost:3000 listening'
+                              : 'localhost:3000 not listening';
+}</textarea>
+            <div class="cos-url-row">
+              <button type="button" id="cosCodeCheck">Check syntax</button>
+              <span class="cos-win-status" id="cosCodeStatus">Deploy status from real port checks…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automation Pipeline window -->
+        <div class="cos-window cos-win-pipe" id="cosWinPipeline" hidden role="dialog" aria-label="Automation Pipeline">
+          <div class="cos-win-head"><span class="cos-win-dots"><i></i><i></i><i></i></span>
+            <strong>Automation Pipeline</strong>
+            <span class="cos-win-badge" id="cosPipeBadge">CHECKING…</span>
+            <button type="button" class="cos-win-x" data-cos-close="pipeline" aria-label="Close pipeline window">×</button></div>
+          <div class="cos-win-body">
+            <div class="cos-cubes" aria-hidden="true"><span class="cos-cube"></span><span class="cos-cube"></span><span class="cos-cube"></span><em id="cosDockerLabel">Docker: checking…</em></div>
+            <ul class="cos-checks" id="cosChecks"></ul>
+          </div>
+        </div>
+
+        <!-- Right operator panel (video: Anthony Asi metrics) -->
+        <aside class="cos-operator" aria-label="Operator panel">
+          <div class="cos-op-head">
+            <span class="cos-avatar" aria-hidden="true">AM</span>
+            <div><strong>Anthony Asi</strong><small>Operator · Anthony Maestas</small></div>
+            <span class="cos-live" id="cosLiveBadge">● LIVE</span>
+          </div>
+          <div class="cos-metrics">
+            <div><b id="cosMetricTasks">—</b><small>Tasks done / total (this browser)</small></div>
+            <div><b id="cosMetricNodes">—</b><small>Nodes online / checks</small></div>
+            <div><b id="cosMetricEvents">—</b><small>Server events logged</small></div>
+            <div><b id="cosMetricUptime">—</b><small>Server uptime</small></div>
+          </div>
+          <div class="cos-op-note" id="cosModelNote">Model: checking seat…</div>
+          <div class="cos-op-note">Counts are measured on this host — no demo numbers. Offline pieces say so.</div>
+        </aside>
+
+        <!-- Live Activity Log -->
+        <aside class="cos-log" aria-label="Live Activity Log">
+          <div class="cos-log-head"><strong>Live Activity Log</strong><span id="cosLogSrc">/api/command-os/log</span></div>
+          <div class="cos-log-feed" id="cosLogFeed" role="log" aria-live="polite"></div>
+          <div class="cos-log-foot" id="cosLogFoot">Central Kernel: standing by for user command…</div>
+        </aside>
+      </div>
+
+      <div class="cos-dock" role="navigation" aria-label="Command OS dock">
+        <button type="button" data-cos-open="browser">Browser</button>
+        <button type="button" data-cos-open="code">Code</button>
+        <button type="button" data-cos-open="pipeline">Pipeline</button>
+        <button type="button" id="cosDockVoice">Voice</button>
+        <button type="button" id="cosDockConsole">Console ↓</button>
+      </div>
+    </section>
+
     <!-- Primary 3-Column Tactical Grid -->
-    <main class="hud-grid">
+    <main class="hud-grid" id="consoleGrid">
       <!-- LEFT RAIL: Telemetry, Sub-Systems, Second Brain -->
       <aside class="rail rail-left">
         <section class="glass-panel panel-telemetry">
@@ -441,16 +565,17 @@
   <div class="modal-backdrop" id="connectorsModal" hidden>
     <div class="modal-card glass-panel connectors-card" role="dialog" aria-modal="true" aria-label="Command Lanes and Connectors Hub">
       <div class="panel-header">
-        <span class="panel-title">COMMAND LANES &amp; CONNECTORS HUB</span>
+        <span class="panel-title">VISION OS &mdash; CONTROL PANEL</span>
         <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
       </div>
       <div class="vault-body">
         <div class="conn-toolbar">
-          <input type="text" id="connSearch" class="brain-quick-input" placeholder="Search 45+ connectors (Shopify, Stripe, Plaid, Gmail, Twilio, Pixel...)" />
+          <input type="text" id="connSearch" class="brain-quick-input" placeholder="Search 125 connectors (Muse Network, Gmail, Stripe, Shopify, Hugging Face...)" />
           <div class="conn-cat-pills" id="connCatPills"></div>
         </div>
+        <p class="vch-sub">Vision is the <b>OS layer</b> controlling desktop, browser, code, agents &amp; services &mdash; this is its control panel. <b>WIRED</b> = working lane in Vision OS. <b>SETUP NEEDED</b> = Vision&rsquo;s own official grant/env not seated yet, never fake-connected. Muse Network = REVIEW PENDING / SETUP NEEDED.</p>
         <div class="conn-summary-row">
-          <span class="panel-code tabular" id="connStatsLabel">0 READY • 0 TOTAL</span>
+          <span class="panel-code tabular" id="connStatsLabel">CHECKING WIRED LANES&hellip;</span>
           <span class="panel-code" id="proxyHealthLabel">BRIDGE: CHECKING...</span>
         </div>
         <div class="conn-grid" id="connGrid"></div>
@@ -491,7 +616,19 @@
           </div>
           <div class="settings-note" id="hfOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;white-space:pre-wrap;"></div>
         </div>
-        <div class="body-gates-box">
+                <div class="body-gates-box" id="bridgePanel">
+          <div class="conn-top"><span class="gates-title">BIG-THREE BRIDGE &bull; ASI / ANTHONY / FREECHAT</span><span class="conn-badge" id="bridgeStatusBadge">CHECKING...</span></div>
+          <p class="settings-note">Task/message/status both ways (<code>/api/bridge/bigthree</code> &#8646; <code>/api/bridge/vision</code>). Shared <code>BRIDGE_TOKEN</code> seats env-only on this host and in each Vercel project; honest not-seated until then, nothing faked live. Phone terminal: <a href="/phone" style="color:#d8ff7a">/phone</a></p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+            <select id="bridgeTarget" class="conn-url-input" style="max-width:190px;"><option value="asi">Anthony ASI</option><option value="anthony">Anthony Uncensored</option><option value="freechat">FreeChat Uncensored</option></select>
+            <select id="bridgeKind" class="conn-url-input" style="max-width:120px;"><option value="task">Task</option><option value="message">Message</option></select>
+            <input type="text" id="bridgeText" class="conn-url-input" style="flex:1;min-width:160px;" placeholder="Task or message for the big three..." />
+            <button type="button" class="mini-btn accent-mini" id="bridgeSendBtn">SEND</button>
+            <button type="button" class="mini-btn" id="bridgeStatusBtn">STATUS</button>
+          </div>
+          <div class="settings-note" id="bridgeOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;white-space:pre-wrap;"></div>
+        </div>
+<div class="body-gates-box">
           <div class="gates-title">HONEST LIMITS &bull; BODY GATES (ALWAYS YOURS)</div>
           <p class="settings-note">
             Payments, legal signatures, face/fingerprint biometrics, gov-ID/selfie steps, seed phrases, and entering secrets stay strictly human-approved. No autopilot pulling of verification codes—and nothing is marked live without a verified read-back.
@@ -511,16 +648,19 @@
       <div class="vault-body">
         <div class="plex-section">
           <div class="plex-head-row">
-            <span class="settings-subhead">1. FREE BUILT-IN VOICE AI (WORKS NOW, NO GPU)</span>
+            <span class="settings-subhead">1. SMOOTH HUMAN VOICE (ELEVENLABS FIRST, PREMIUM BROWSER FALLBACK)</span>
             <button type="button" class="mini-btn accent-mini" id="testVoiceBtn">TEST VOICE</button>
           </div>
           <p class="settings-note">
-            Uses your browser's free speech engine for instant full-duplex barge-in. Edge &amp; Chrome include free Neural voices.
+            ElevenLabs natural voice (Aria-like female) when <code>ELEVENLABS_API_KEY</code> is seated in the host <code>.env</code>;
+            otherwise the best premium browser neural voice (Microsoft Aria/Jenny Natural in Edge, Google US English in Chrome),
+            sentence-chunked with natural pauses. Full-duplex barge-in works on both engines.
           </p>
+          <p class="settings-note" id="voiceEngineLabel">Voice engine: checking…</p>
           <div class="form-group">
-            <label for="browserVoiceSelect">Active Free Browser Voice</label>
+            <label for="browserVoiceSelect">Browser Fallback Voice (★ = premium natural)</label>
             <select id="browserVoiceSelect">
-              <option value="">Auto-Select Best Available Voice</option>
+              <option value="">Auto: best natural female voice</option>
             </select>
           </div>
           <div class="plex-btn-row">
@@ -662,8 +802,8 @@
         </div>
 
         <div class="form-group">
-          <label for="optVoiceRate">Voice Synthesis Rate (<span id="voiceRateVal">1.05</span>x)</label>
-          <input type="range" id="optVoiceRate" min="0.8" max="1.4" step="0.05" value="1.05" />
+          <label for="optVoiceRate">Voice Synthesis Rate (<span id="voiceRateVal">0.98</span>x)</label>
+          <input type="range" id="optVoiceRate" min="0.8" max="1.4" step="0.01" value="0.98" />
         </div>
 
         <div class="form-group">
@@ -730,8 +870,12 @@
 
   <script src="audio.js"></script>
   <script src="core-canvas.js"></script>
+  <script src="voice-engine.js"></script>
   <script src="app.js"></script>
   <script src="vision-merge.js"></script>
   <script src="vision-ecosystem.js"></script>
+  <script src="command-os.js"></script>
+  <script src="vision-os-ui.js"></script>
+  <script src="vision-connectors-hub.js"></script>
 </body>
 </html>

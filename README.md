@@ -76,3 +76,35 @@ Muse Network connector card at the top of the Vision connectors hub (inline SVG 
 - `POST /api/muse-network/tasks {title,target?,detail?}` — creates a `PENDING_APPROVAL` task (in-memory, not durable). `GET /api/muse-network/tasks`, `GET /api/muse-network/tasks/:id`.
 - `POST /api/muse-network/tasks/:id/approve|deny` — approve marks `APPROVED_NOT_SENT` (still not sent while review pending); deny marks `DENIED`.
 - `POST /api/muse-network/tasks/:id/share` — `403` before approval, `503` after approval while review pending. Nothing is shared or executed without approval, and no secrets are stored.
+
+## VISION-CONNECTORS-FIXED-1 + BRIDGE-1 (Dec 25, 2026)
+Vision (Visio) is the computer system / OS layer over desktop, browser, code
+and agents — not a chatbot app. Operator: Anthony Maestas (phone + desktop,
+same user). Merged lanes, model source untouched, additive:
+- Connectors hub = VISION OS CONTROL PANEL: 125 connectors incl. Muse
+  Network (REVIEW PENDING / SETUP NEEDED, catalog preserved from
+  MUSE-NETWORK-1), logos, Connect/Details, honest WIRED vs SETUP NEEDED.
+- Command OS home: voice orb, 12 agent branches, operator panel (measured
+  metrics), Playwright/code/pipeline windows, live activity log
+  (`/api/command-os/status|log|event`).
+- Autonomous OS: plan->act->verify tasks, approval/body gates, routines,
+  own-tab browser, crawl/research v2 (`/api/os/*`, `/api/research`,
+  `/api/crawl`). Native desktop control NOT SEATED (host agent needed).
+- Voice: ElevenLabs Aria-like first (`ELEVENLABS_API_KEY` host .env only),
+  premium browser neural fallback, chunked/prosody, wake Hello Vision/Visio,
+  barge-in (`/api/voice/status|tts`). No key = honest browser fallback.
+- Phone terminal `/phone`: shared task store + completion receipt under
+  `/api/phone/*` (lane3 engine owns `/api/os/*`). Mic needs HTTPS
+  (tailscale serve) + Anthony tap/permission.
+- Big-three bridge BRIDGE-1: `/api/bridge/bigthree` (outbound, origin-guarded)
+  + `/api/bridge/vision` (inbound Bearer). Env-only `BRIDGE_TOKEN`; honest
+  503 BRIDGE_NOT_SEATED until seated on Vision host + each Vercel project,
+  with `VISION_BRIDGE_URL` there = Vision tunnel base. Inbox in-memory
+  (`durable:false`).
+Tests: `node voice-engine.test.js`, `node test-lane3.js`, `node test-lane6.js`
+(phone routes namespaced). Freecode: pull before pushing; restart Vision.
+Security: server binds 127.0.0.1 only. Mutating API routes refuse cross-origin
+drive-by calls; inbound bridge is Bearer-only; peer URLs must be https.
+Never expose :8787 raw to the internet — phone/bridge access via Tailscale
+serve or an authenticated tunnel only, because local UI routes trust the
+same-origin page (no per-user login in Vision OS yet).

@@ -13,6 +13,9 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 const { spawn } = require('child_process');
+const visionOs = require('./vision-os-core'); // OS control plane: tasks/routines/crawl/research/browser
+const VoiceEngine = require('./voice-engine.js'); // Lane 4 smooth-human voice
+const phoneTasks = require('./os-task-store'); // Lane 6 phone terminal (/api/phone/*)
 
 // Host .env loader (zero-dep): Anthony pastes values into .env next to
 // server.js on HIS host only (.gitignore covers .env*). Allowlisted keys,
@@ -20,7 +23,9 @@ const { spawn } = require('child_process');
 (function loadHostEnv(){
   const ALLOW=new Set(['PORT','OBSCURA_CDP_URL','HF_TOKEN_VISION_VISIO','HF_TOKEN',
     'MY_1214_BASE_URL','MY_1214_MODEL','MY_1214_TOKEN','MY_1214_PROXY_URL',
-    'OWN_OLLAMA_BASE_URL','OWN_OLLAMA_MODEL','OWN_GATEWAY_TOKEN','OWN_OLLAMA_PROXY_URL']);
+    'OWN_OLLAMA_BASE_URL','OWN_OLLAMA_MODEL','OWN_GATEWAY_TOKEN','OWN_OLLAMA_PROXY_URL',
+    'ELEVENLABS_API_KEY','ELEVENLABS_VOICE_ID','ELEVENLABS_MODEL_ID',
+    'BRIDGE_TOKEN','ASI_BRIDGE_URL','ANTHONY_BRIDGE_URL','FREECHAT_BRIDGE_URL']);
   try{
     const txt=fs.readFileSync(path.join(__dirname,'.env'),'utf8');
     for(const line of txt.split(/\r?\n/)){
@@ -34,6 +39,24 @@ const { spawn } = require('child_process');
 
 const DEFAULT_OBSCURA_CDP = process.env.OBSCURA_CDP_URL || 'http://127.0.0.1:9222';
 let obscuraProc = null;
+
+/* LANE5 Command OS home: real server event ring for the Live Activity Log.
+   Only events that actually happen on this server are recorded. */
+const COS_BOOT_AT = Date.now();
+const cosEvents = [];
+function cosLog(source, message) {
+  cosEvents.push({ at: new Date().toISOString(), source: String(source || 'kernel').slice(0, 40), message: String(message || '').slice(0, 240) });
+  if (cosEvents.length > 200) cosEvents.splice(0, cosEvents.length - 200);
+}
+function cosPortOpen(port) {
+  return new Promise((resolve) => {
+    const s = net.connect(port, '127.0.0.1');
+    const done = (v) => { try { s.destroy(); } catch {} resolve(v); };
+    s.setTimeout(600, () => done(false));
+    s.on('connect', () => done(true));
+    s.on('error', () => done(false));
+  });
+}
 
 function hasPlaywright() {
   try {
@@ -94,14 +117,28 @@ async function runPlaywrightOnObscura({ action, url, cdpUrl }) {
   try {
     browser = await chromium.connectOverCDP(cdp);
     const context = browser.contexts()[0] || (await browser.newContext());
-    const page = context.pages()[0] || (await context.newPage());
+    if (action === 'list_tabs') {
+      return { ok: true, engine: 'obscura+playwright', cdp,
+        tabs: context.pages().map((pg) => ({ url: pg.url(), own: ownPageRefs.has(pg) })) };
+    }
+    // Own tab only: never navigate Anthony's existing tab away.
+    const page = await context.newPage();
+    ownPageRefs.add(page);
     if (url) {
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
     }
     const title = await page.title();
     const currentUrl = page.url();
+    if (action === 'open_tab') {
+      const tabId = 'tab_' + Math.random().toString(36).slice(2, 10);
+      ownTabPages.set(tabId, page);
+      visionOs.state.ownTabs.push({ id: tabId, url: currentUrl, title, closed: false, at: new Date().toISOString() });
+      visionOs.save();
+      return { ok: true, engine: 'obscura+playwright', cdp, id: tabId, title, url: currentUrl, own: true };
+    }
     if (action === 'screenshot') {
       const buf = await page.screenshot({ type: 'png', fullPage: false });
+      await page.close().catch(() => {}); ownPageRefs.delete(page);
       return {
         ok: true,
         engine: 'obscura+playwright',
@@ -112,6 +149,7 @@ async function runPlaywrightOnObscura({ action, url, cdpUrl }) {
       };
     }
     const text = await page.evaluate(() => (document.body?.innerText || '').trim().slice(0, 2000));
+    await page.close().catch(() => {}); ownPageRefs.delete(page);
     return {
       ok: true,
       engine: 'obscura+playwright',
@@ -127,6 +165,42 @@ async function runPlaywrightOnObscura({ action, url, cdpUrl }) {
     }
   }
 }
+
+const ownPageRefs = new Set();
+const ownTabPages = new Map();
+function isLoopbackCdp(cdpUrl) {
+  try {
+    const u = new URL(cdpUrl);
+    return ['127.0.0.1', 'localhost', '[::1]'].includes(u.hostname);
+  } catch { return false; }
+}
+// Vision OS browser surface: CDP/Playwright own tabs + honest status.
+// Extension bridge heartbeat lives in vision-os-core; UI window.open is the
+// no-setup own-tab path. Anthony's existing tabs are never closed/navigated.
+visionOs.setBrowserHooks({
+  status: async () => {
+    const status = await checkCdp(DEFAULT_OBSCURA_CDP);
+    return { cdpUrl: DEFAULT_OBSCURA_CDP, obscuraOnline: status.online,
+      browser: status.browser || null, playwrightInstalled: hasPlaywright(),
+      setupCommands: ['obscura serve --port 9222', 'npm install playwright'] };
+  },
+  openTab: async (url) => {
+    const status = await checkCdp(DEFAULT_OBSCURA_CDP);
+    if (!status.online || !hasPlaywright()) {
+      return { ok: false, obscuraOnline: status.online, playwrightInstalled: hasPlaywright(),
+        error: 'CDP browser lane not seated on this host (Obscura offline and/or Playwright not installed).' };
+    }
+    return runPlaywrightOnObscura({ action: 'open_tab', url, cdpUrl: DEFAULT_OBSCURA_CDP });
+  },
+  closeTab: async (tabId) => {
+    const page = ownTabPages.get(tabId);
+    const rec = visionOs.state.ownTabs.find((t) => t.id === tabId);
+    if (!page && !rec) return { ok: false, error: 'own tab not found (Vision only closes tabs it opened)' };
+    if (page) { await page.close().catch(() => {}); ownPageRefs.delete(page); ownTabPages.delete(tabId); }
+    if (rec) { rec.closed = true; visionOs.save(); }
+    return { ok: true, closed: tabId };
+  },
+});
 
 const PORT = Number(process.env.PORT || 8787);
 const ROOT = __dirname;
@@ -396,6 +470,45 @@ const MUSE_NET_STATUS={connector:'muse-network',name:'Muse Network',
     'POST /api/muse-network/tasks/:id/deny',
     'POST /api/muse-network/tasks/:id/share']}};
 
+// BRIDGE-1 (2026-12-25): Vision (Visio) <-> big-three bridge, Vision side.
+// INLINE into server.js: helpers after hfAuth, routes before /api/vision/status.
+// Shared shape with Anthony/FreeChat src/lib/bridge.ts + ASI restore.ts.
+// Env ONLY: BRIDGE_TOKEN (shared secret, never returned/logged; add to the
+// host .env allowlist). Peer bases default to the public big-three domains
+// (override ASI_BRIDGE_URL / ANTHONY_BRIDGE_URL / FREECHAT_BRIDGE_URL).
+// Honest 503 BRIDGE_NOT_SEATED until BRIDGE_TOKEN seats. Inbound inbox
+// in-memory only (durable:false). Outbound POST is local-UI only by the
+// existing localhost trust model — keep server.js bound to localhost/tunnel
+// with its own auth; never expose :8787 raw to the internet.
+const BIGTHREE_PEERS = {
+  asi: () => String(process.env.ASI_BRIDGE_URL || 'https://anthonyasi.com').trim().replace(/\/+$/, ''),
+  anthony: () => String(process.env.ANTHONY_BRIDGE_URL || 'https://anthonyuncensored.com').trim().replace(/\/+$/, ''),
+  freechat: () => String(process.env.FREECHAT_BRIDGE_URL || 'https://freechatuncensored.com').trim().replace(/\/+$/, ''),
+};
+const bridgeToken = () => String(process.env.BRIDGE_TOKEN || '').trim();
+const bridgeSeated = () => bridgeToken().length > 0;
+function bridgeAuthOk(req) {
+  const crypto = require('crypto');
+  const got = Buffer.from(String(req.headers.authorization || ''));
+  const want = Buffer.from(`Bearer ${bridgeToken()}`);
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
+}
+function bridgePeerOk(base) {
+  try { const u = new URL(base);
+    return u.protocol === 'https:' || ['127.0.0.1','localhost','[::1]'].includes(u.hostname);
+  } catch { return false; }
+}
+const bridgeInbox = [];
+function bridgeStatus(peers = null) {
+  return { ok: true, marker: 'BRIDGE-1', app: 'vision-visio', peer: 'bigthree',
+    seated: bridgeSeated(), missingEnv: bridgeSeated() ? [] : ['BRIDGE_TOKEN'],
+    envNames: ['BRIDGE_TOKEN', 'ASI_BRIDGE_URL', 'ANTHONY_BRIDGE_URL', 'FREECHAT_BRIDGE_URL'],
+    peers, inbox: { count: bridgeInbox.length, durable: false, note: 'in-memory only; resets on restart' },
+    label: bridgeSeated() ? 'BIG-THREE BRIDGE SEATED' : 'BIG-THREE BRIDGE NOT SEATED - set BRIDGE_TOKEN env on Vision host',
+    routes: ['GET /api/bridge/bigthree?action=status', 'POST /api/bridge/bigthree {target:asi|anthony|freechat,action:task|message,title,body}',
+             'GET /api/bridge/vision (Bearer BRIDGE_TOKEN)', 'POST /api/bridge/vision {action:task|message,title,body,from} (Bearer)'] };
+}
+
 const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url || '/', `http://localhost:${PORT}`);
 
@@ -406,6 +519,29 @@ const server = http.createServer(async (req, res) => {
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     });
     return res.end();
+  }
+
+  // Drive-by guard: mutating API calls only from Vision's own origin
+  // (inbound big-three bridge is Bearer-authenticated instead).
+  if (req.method === 'POST' && reqUrl.pathname.startsWith('/api/') &&
+      reqUrl.pathname !== '/api/bridge/vision' &&
+      !(reqUrl.pathname === '/api/os/browser/bridge/heartbeat' && String(req.headers.origin||'').startsWith('chrome-extension://')) &&
+      !visionOs.originGuard(req)) {
+    return sendJson(res, 403, { ok: false, error: 'Cross-origin Vision control refused. Open Vision on this computer/phone.' });
+  }
+  if (reqUrl.pathname.startsWith('/api/') &&
+      !['/api/command-os/log', '/api/command-os/status'].includes(reqUrl.pathname)) {
+    cosLog('api', `${req.method} ${reqUrl.pathname}`);
+  }
+  // Lane 6 phone terminal (namespaced: lane3 autonomous engine owns /api/os/*)
+  if (reqUrl.pathname.startsWith('/api/phone/')) {
+    if (await phoneTasks.handle(req, res, reqUrl)) return;
+    return sendJson(res, 404, { ok: false, error: 'unknown phone route' });
+  }
+  // Vision OS control plane (tasks/routines/research/browser/code surfaces)
+  if (reqUrl.pathname.startsWith('/api/os/') || reqUrl.pathname === '/api/research') {
+    if (await visionOs.handleOsApi(req, res, reqUrl, { readBody, sendJson })) return;
+    return sendJson(res, 404, { ok: false, error: 'unknown Vision OS route' });
   }
 
   if (reqUrl.pathname === '/api/health' && req.method === 'GET') {
@@ -423,6 +559,7 @@ const server = http.createServer(async (req, res) => {
   // Obscura + Playwright Browser Engine Status
   if (reqUrl.pathname === '/api/browser/status' && req.method === 'GET') {
     const cdpUrl = reqUrl.searchParams.get('cdpUrl') || DEFAULT_OBSCURA_CDP;
+    if (!isLoopbackCdp(cdpUrl)) return sendJson(res, 403, { ok: false, error: 'CDP URL must be loopback (Anthony own computer only)' });
     const status = await checkCdp(cdpUrl);
     return sendJson(res, 200, {
       ok: true,
@@ -439,9 +576,19 @@ const server = http.createServer(async (req, res) => {
 
   // Drive Obscura open-source browser via Playwright over CDP
   if (reqUrl.pathname === '/api/browser/run' && req.method === 'POST') {
+    if (!visionOs.originGuard(req)) return sendJson(res, 403, { ok: false, error: 'Cross-origin browser control refused. Open Vision on this computer.' });
     try {
       const raw = await readBody(req);
-      const { action = 'extract', url = '', cdpUrl = DEFAULT_OBSCURA_CDP } = JSON.parse(raw || '{}');
+      const { action = 'extract', url = '', cdpUrl = DEFAULT_OBSCURA_CDP, tabId = '' } = JSON.parse(raw || '{}');
+      if (!isLoopbackCdp(cdpUrl)) return sendJson(res, 403, { ok: false, error: 'CDP URL must be loopback (Anthony own computer only)' });
+      if (action === 'close_tab') {
+        const page = ownTabPages.get(tabId);
+        const rec = visionOs.state.ownTabs.find((t) => t.id === tabId);
+        if (!page && !rec) return sendJson(res, 404, { ok: false, error: 'own tab not found (Vision only closes tabs it opened)' });
+        if (page) { await page.close().catch(() => {}); ownPageRefs.delete(page); ownTabPages.delete(tabId); }
+        if (rec) { rec.closed = true; visionOs.save(); }
+        return sendJson(res, 200, { ok: true, closed: tabId });
+      }
 
       if (action === 'close_obscura') {
         if (obscuraProc) {
@@ -657,54 +804,14 @@ const server = http.createServer(async (req, res) => {
       projects:8,connectors:125,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:hfSeated(),hfHostEnvSeated:hfSeated(),hfVaultSeated:true,hfVaultVerified:true,hfEnvName:hfEnvName(),
       browser:'Vision opens/closes own tabs; Anthony tabs via extension bridge or Playwright CDP, authorized own computer',
       location:'geolocation consent tap only',crawler:'public/own/authorized, robots+rate-limit, no stealth',
-      routes:['GET /api/ecosystem/status','GET /api/crawl?url=','GET /api/browser/status','POST /api/browser/run','GET /api/vision/status']});
+      routes:['GET /api/ecosystem/status','GET /api/crawl?url=','GET /api/browser/status','POST /api/browser/run','GET /api/vision/status','GET /api/os/status','POST /api/os/tasks','POST /api/research','GET /api/os/routines']});
   }
   if (reqUrl.pathname === '/api/crawl' && req.method === 'GET') {
-    // Public/own/authorized only: block private/local hosts, respect robots.txt
-    // for * and Vision-OS, rate-limit, honest UA, no stealth/login bypass.
-    const now=Date.now();
-    if (global.__visionCrawlAt && now-global.__visionCrawlAt<2000)
-      return sendJson(res,429,{ok:false,error:'Rate limited: 1 crawl / 2s'});
-    global.__visionCrawlAt=now;
-    let target; try{target=new URL(reqUrl.searchParams.get('url')||'');}catch{return sendJson(res,400,{ok:false,error:'valid url required'});}
-    if(!/^https?:$/.test(target.protocol)) return sendJson(res,400,{ok:false,error:'http/https only'});
-    const host=target.hostname.toLowerCase();
-    if(host==='localhost'||host.endsWith('.local')||/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.|::1)/.test(host))
-      return sendJson(res,403,{ok:false,error:'Private/local hosts blocked in crawler; use authorized local bridge instead'});
-    const fetchText=(u)=>new Promise((resolve,reject)=>{
-      const lib=u.protocol==='https:'?https:http;
-      const req2=lib.request({hostname:u.hostname,port:u.port||(u.protocol==='https:'?443:80),path:u.pathname+u.search,method:'GET',timeout:15000,
-        headers:{'User-Agent':'Vision-OS/1.0 (+authorized crawler; respects robots)','Accept':'text/html,text/plain'}},(up)=>{
-        let out='';up.on('data',c=>{out+=c;if(out.length>600000)req2.destroy();});up.on('end',()=>resolve({status:up.statusCode||500,body:out,headers:up.headers}));});
-      req2.on('timeout',()=>req2.destroy(new Error('timeout')));req2.on('error',reject);req2.end();});
-    try{
-      let robots='no robots.txt (allowed)';
-      try{
-        const r=await fetchText(new URL('/robots.txt',target.origin));
-        if(r.status===200){
-          let agentApplies=false,blocked=false;
-          for(const line of r.body.split(/\r?\n/)){
-            const m=line.match(/^\s*(user-agent|disallow|allow)\s*:\s*(.*?)\s*$/i);if(!m)continue;
-            const k=m[1].toLowerCase(),v=m[2];
-            if(k==='user-agent')agentApplies=(v==='*'||/vision/i.test(v));
-            else if(agentApplies&&k==='disallow'&&v&&target.pathname.startsWith(v))blocked=true;
-            else if(agentApplies&&k==='allow'&&v&&target.pathname.startsWith(v))blocked=false;
-          }
-          robots=blocked?'disallowed for this path':'allowed';
-          if(blocked)return sendJson(res,403,{ok:false,robots,error:'robots.txt disallows this path - not crawled'});
-        }
-      }catch{robots='robots check failed (proceeding public page only)';}
-      const page=await fetchText(target);
-      if(page.status!==200)return sendJson(res,502,{ok:false,robots,error:`HTTP ${page.status}`});
-      const html=page.body;
-      const title=(html.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]?.trim()||null;
-      const text=html.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ')
-        .replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-      const links=[...html.matchAll(/href\s*=\s*["']([^"'#]+)["']/gi)].map(m=>{try{return new URL(m[1],target).href}catch{return null}}).filter(Boolean);
-      return sendJson(res,200,{ok:true,engine:'vision-crawler-authorized',url:target.href,title,robots,
-        summary:text.slice(0,1200),chars:text.length,links:[...new Set(links)].slice(0,25),
-        policy:'public/own/authorized only, robots respected, rate-limited, no stealth'});
-    }catch(e){return sendJson(res,502,{ok:false,error:e.message});}
+    // Crawler v2 in vision-os-core: public/own/authorized only, private +
+    // DNS-private blocked, robots groups/longest-match, per-host 1/2s pace,
+    // redirects re-validated, honest UA, no stealth/login bypass.
+    const result = await visionOs.crawl(reqUrl.searchParams.get('url') || '');
+    return sendJson(res, result.status || (result.ok ? 200 : 502), result);
   }
 
   /* MUSE-NETWORK-1: Muse Network connector bridge (honest, approval-gated).
@@ -759,12 +866,165 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res,405,{ok:false,error:'Method not allowed for this bridge route'});
   }
 
+  // Lane 4 smooth-human voice: ElevenLabs first (key in host env only,
+  // never sent to browser), premium browser neural voice fallback.
+  const elevenSeated = () => !!String(process.env.ELEVENLABS_API_KEY || '').trim();
+  if (reqUrl.pathname === '/api/voice/status' && req.method === 'GET') {
+    return sendJson(res, 200, { ok: true, service: 'VISION-VOICE-1',
+      priority: ['elevenlabs', 'premium-browser-neural', 'browser-basic'],
+      elevenlabs: { seated: elevenSeated(), envName: 'ELEVENLABS_API_KEY',
+        voiceIdConfigured: !!String(process.env.ELEVENLABS_VOICE_ID || '').trim(),
+        voiceName: String(process.env.ELEVENLABS_VOICE_ID || '').trim() ? 'custom (ELEVENLABS_VOICE_ID)' : VoiceEngine.ELEVEN_DEFAULT_VOICE_NAME + ' (Aria-like female, default)',
+        model: String(process.env.ELEVENLABS_MODEL_ID || '').trim() || VoiceEngine.ELEVEN_DEFAULT_MODEL_ID,
+        note: elevenSeated() ? 'Key seated on host; credits/payment state checked only by a real TTS call.'
+                             : 'No key seated: browser premium voice is used. Seat ELEVENLABS_API_KEY in host .env for ElevenLabs.' },
+      browserFallback: 'Scored premium natural female en-US (Microsoft Aria/Jenny Natural, Google US English, Samantha), sentence-chunked with prosody pauses, rate 0.98 pitch 1.02.',
+      routes: ['GET /api/voice/status', 'POST /api/voice/tts {text}'] });
+  }
+  if (reqUrl.pathname === '/api/voice/tts' && req.method === 'POST') {
+    if (!elevenSeated()) {
+      return sendJson(res, 503, { ok: false, engine: 'browser-fallback',
+        error: 'ELEVENLABS_API_KEY not seated on host - use premium browser voice.' });
+    }
+    try {
+      const { text = '' } = JSON.parse((await readBody(req)) || '{}');
+      const clean = VoiceEngine.cleanForSpeech(text).slice(0, 600);
+      if (!clean) return sendJson(res, 400, { ok: false, error: 'text required' });
+      const { path: ttsPath, body } = VoiceEngine.buildElevenRequest(clean,
+        process.env.ELEVENLABS_VOICE_ID, process.env.ELEVENLABS_MODEL_ID);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      let up;
+      try {
+        up = await fetch('https://api.elevenlabs.io' + ttsPath, {
+          method: 'POST', signal: ctrl.signal,
+          headers: { 'xi-api-key': String(process.env.ELEVENLABS_API_KEY).trim(),
+            'Content-Type': 'application/json', 'Accept': 'audio/mpeg' },
+          body: JSON.stringify(body) });
+      } finally { clearTimeout(timer); }
+      if (!up.ok) {
+        // 401 bad key / 402 payment or credits / 429 rate limit: fall back
+        // honestly to browser voice; never echo upstream body or the key.
+        return sendJson(res, 502, { ok: false, engine: 'browser-fallback', upstreamStatus: up.status,
+          error: 'ElevenLabs TTS failed (HTTP ' + up.status + ') - check key, payment and credits; premium browser voice fallback.' });
+      }
+      const audio = Buffer.from(await up.arrayBuffer());
+      res.writeHead(200, { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store',
+        'X-Voice-Engine': 'elevenlabs', 'X-Voice-Model': body.model_id });
+      return res.end(audio);
+    } catch (e) {
+      return sendJson(res, 502, { ok: false, engine: 'browser-fallback',
+        error: 'ElevenLabs TTS unreachable (' + (e.name === 'AbortError' ? 'timeout' : 'network') + ') - premium browser voice fallback.' });
+    }
+  }
+
+if (reqUrl.pathname === '/api/bridge/bigthree' && req.method === 'GET') {
+  const peers = {};
+  for (const [name, base] of Object.entries(BIGTHREE_PEERS)) {
+    if (!bridgeSeated()) { peers[name] = { reachable: null, seated: false }; continue; }
+    if (!bridgePeerOk(base())) { peers[name] = { reachable: false, error: 'peer URL must be https (or loopback) - token not sent' }; continue; }
+    try { const r = await fetchJson(`${base()}/api/bridge/bigthree?action=status`,
+      { headers: { Authorization: `Bearer ${bridgeToken()}` }, timeout: 8000 });
+      peers[name] = { reachable: r.status === 200 && !!r.json?.ok, status: r.status, peer: r.json || null };
+    } catch (e) { peers[name] = { reachable: false, error: e.message }; }
+  }
+  return sendJson(res, 200, bridgeStatus(peers));
+}
+if (reqUrl.pathname === '/api/bridge/bigthree' && req.method === 'POST') {
+  if (!visionOs.originGuard(req)) return sendJson(res, 403, { ok: false, marker: 'BRIDGE-1', error: 'Cross-origin bridge send refused. Open Vision on this computer.' });
+  try {
+    if (!bridgeSeated()) return sendJson(res, 503, { ok: false, marker: 'BRIDGE-1', code: 'BRIDGE_NOT_SEATED',
+      seated: false, missingEnv: ['BRIDGE_TOKEN'], error: 'BRIDGE_TOKEN env not seated on Vision host. Nothing sent.' });
+    const input = JSON.parse((await readBody(req)) || '{}');
+    const target = BIGTHREE_PEERS[input.target] ? input.target : null;
+    if (!target) return sendJson(res, 400, { ok: false, error: 'target must be asi|anthony|freechat' });
+    const kind = input.action === 'message' ? 'message' : 'task';
+    const body = String(input.body || input.text || '').slice(0, 8000);
+    if (!body) return sendJson(res, 400, { ok: false, error: 'body/text required' });
+    if (!bridgePeerOk(BIGTHREE_PEERS[target]())) return sendJson(res, 502, { ok: false, marker: 'BRIDGE-1', error: 'Peer URL must be https (or loopback); token not sent.' });
+    const r = await fetchJson(`${BIGTHREE_PEERS[target]()}/api/bridge/bigthree`, { method: 'POST', timeout: 15000,
+      headers: { Authorization: `Bearer ${bridgeToken()}` },
+      body: { action: kind, from: 'vision-visio', title: String(input.title || '').slice(0, 200), body } });
+    return sendJson(res, r.status === 200 ? 200 : 502, { ok: r.status === 200, marker: 'BRIDGE-1',
+      sentTo: target, kind, peer: r.json || null, error: r.status === 200 ? null : `Peer bridge HTTP ${r.status}` });
+  } catch (e) { return sendJson(res, 502, { ok: false, marker: 'BRIDGE-1', error: e.message }); }
+}
+if (reqUrl.pathname === '/api/bridge/vision') {
+  if (!bridgeSeated()) return sendJson(res, 503, { ok: false, marker: 'BRIDGE-1', code: 'BRIDGE_NOT_SEATED',
+    seated: false, missingEnv: ['BRIDGE_TOKEN'], error: 'BRIDGE_TOKEN env not seated - inbound bridge closed.' });
+  if (!bridgeAuthOk(req))
+    return sendJson(res, 401, { ok: false, marker: 'BRIDGE-1', error: 'Bearer BRIDGE_TOKEN required' });
+  if (req.method === 'GET') return sendJson(res, 200, { ...bridgeStatus(), inboxItems: bridgeInbox.slice(-50) });
+  if (req.method === 'POST') {
+    try {
+      const input = JSON.parse((await readBody(req)) || '{}');
+      const kind = input.action === 'message' ? 'message' : 'task';
+      const body = String(input.body || input.text || '').slice(0, 8000);
+      if (!body) return sendJson(res, 400, { ok: false, error: 'body/text required' });
+      const item = { id: `br-${Date.now().toString(36)}-${bridgeInbox.length + 1}`, kind,
+        from: String(input.from || 'bigthree').slice(0, 80), title: String(input.title || '').slice(0, 200),
+        body, at: new Date().toISOString(), status: 'received' };
+      bridgeInbox.push(item); if (bridgeInbox.length > 200) bridgeInbox.splice(0, bridgeInbox.length - 200);
+      return sendJson(res, 200, { ok: true, marker: 'BRIDGE-1', app: 'vision-visio', ack: item.id, kind,
+        status: 'received', durable: false, inboxCount: bridgeInbox.length });
+    } catch (e) { return sendJson(res, 400, { ok: false, error: e.message }); }
+  }
+  return sendJson(res, 405, { ok: false, error: 'GET or POST only' });
+}
   if (reqUrl.pathname === '/api/vision/status' && req.method === 'GET') {
     const slots=myModelSlots();const seated=slots.find(s=>s.seated);
-    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:12,connectors:125,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:hfSeated(),hfEnvName:hfEnvName(),voice:'browser TTS+STT wake Hello Vision/Hello Visio + barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status','GET /api/muse-network/status','POST /api/muse-network/tasks (approval-gated)'],museNetwork:{status:'REVIEW PENDING / SETUP NEEDED',connected:false}});
+    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:12,connectors:125,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:hfSeated(),hfEnvName:hfEnvName(),voice:'smooth-human: ElevenLabs Aria-like (host ELEVENLABS_API_KEY) -> premium browser neural female en-US chunked/prosody -> basic labelled; STT wake Hello Vision/Hello Visio + barge-in, mic tap+permission required',elevenSeated:!!String(process.env.ELEVENLABS_API_KEY||'').trim(),bridgeSeated:bridgeSeated(),routes:['GET /api/vision/status','GET /api/voice/status','POST /api/voice/tts','GET /api/command-os/status','GET /api/os/status','POST /api/os/tasks','POST /api/research','GET /api/phone/state','GET /api/bridge/bigthree?action=status','GET /api/my-model','GET /api/hf/status','GET /api/muse-network/status','POST /api/muse-network/tasks (approval-gated)'],museNetwork:{status:'REVIEW PENDING / SETUP NEEDED',connected:false}});
   }
+  /* LANE5 Command OS home status: every number is measured on this host.
+     No demo metrics: unseated/offline pieces report false/null plainly. */
+  if (reqUrl.pathname === '/api/command-os/status' && req.method === 'GET') {
+    const slots = myModelSlots();
+    const seated = slots.find((s) => s.seated) || null;
+    const cdp = await checkCdp(DEFAULT_OBSCURA_CDP);
+    const [p3000, p9222] = await Promise.all([cosPortOpen(3000), cosPortOpen(9222)]);
+    let docker = false;
+    try {
+      const { spawnSync } = require('child_process');
+      docker = spawnSync('docker', ['--version'], { timeout: 800 }).status === 0;
+    } catch { docker = false; }
+    const fileOk = (f) => { try { return fs.statSync(path.join(ROOT, f)).size > 0; } catch { return false; } };
+    const checks = [
+      { id: 'server', label: 'Vision server :8787', ok: true, detail: `node ${process.version}` },
+      { id: 'shell', label: 'Command OS shell files', ok: fileOk('index.html') && fileOk('command-os.js') && fileOk('command-os.css'), detail: 'index + command-os js/css' },
+      { id: 'voice', label: 'Voice engine file', ok: fileOk('voice-engine.js'), detail: 'browser TTS/STT, mic tap required' },
+      { id: 'model', label: 'Own-host model seated', ok: !!seated, detail: seated ? seated.model : 'not seated - set MY_1214_*/OWN_OLLAMA_* on host' },
+      { id: 'hf', label: 'Hugging Face lane seated', ok: hfSeated(), detail: hfSeated() ? 'env seated (value never returned)' : 'not seated on this host' },
+      { id: 'playwright', label: 'Playwright installed', ok: hasPlaywright(), detail: hasPlaywright() ? 'npm package resolvable' : 'run: npm install playwright' },
+      { id: 'obscura', label: 'Obscura CDP :9222', ok: !!cdp.online, detail: cdp.online ? (cdp.browser || 'CDP online') : 'offline - run: obscura serve --port 9222' },
+      { id: 'docker', label: 'Docker CLI', ok: docker, detail: docker ? 'docker --version ok' : 'not found on this host' },
+      { id: 'deploy3000', label: 'App deploy :3000', ok: p3000, detail: p3000 ? 'something listening on localhost:3000' : 'nothing listening on localhost:3000' },
+    ];
+    return sendJson(res, 200, {
+      ok: true, service: 'VISION-COMMAND-OS', operator: 'Anthony Maestas',
+      port: PORT, uptimeSec: Math.floor((Date.now() - COS_BOOT_AT) / 1000),
+      bootAt: new Date(COS_BOOT_AT).toISOString(), time: new Date().toISOString(),
+      eventCount: cosEvents.length, lanes: 12,
+      checks, checksOk: checks.filter((c) => c.ok).length, checksTotal: checks.length,
+      browser: { playwrightInstalled: hasPlaywright(), obscuraOnline: !!cdp.online, cdpUrl: DEFAULT_OBSCURA_CDP, browserName: cdp.browser || null },
+      model: { seated: !!seated, model: seated ? seated.model : null },
+      ports: { vision8787: true, app3000: p3000, cdp9222: p9222 },
+      tasks: null, tasksNote: 'task counts live in browser localStorage (vision_os_tasks_v1), read client-side',
+    });
+  }
+  if (reqUrl.pathname === '/api/command-os/log' && req.method === 'GET') {
+    return sendJson(res, 200, { ok: true, events: cosEvents.slice(-60) });
+  }
+  if (reqUrl.pathname === '/api/command-os/event' && req.method === 'POST') {
+    try {
+      const { source = 'shell', message = '' } = JSON.parse((await readBody(req)) || '{}');
+      if (!String(message).trim()) return sendJson(res, 400, { ok: false, error: 'message required' });
+      cosLog(source, message);
+      return sendJson(res, 200, { ok: true, eventCount: cosEvents.length });
+    } catch (e) { return sendJson(res, 400, { ok: false, error: e.message }); }
+  }
+
   // Safe static file serving inside ROOT only
-  let filePath = reqUrl.pathname === '/' ? '/index.html' : reqUrl.pathname;
+  let filePath = reqUrl.pathname === '/' ? '/index.html' : reqUrl.pathname === '/phone' ? '/phone.html' : reqUrl.pathname;
   const safePath = path.normalize(filePath).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(ROOT, safePath);
   // Never serve dotfiles (.env holds host secrets) or anything outside ROOT
@@ -785,6 +1045,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
+  cosLog('kernel', `Vision Command OS shell serving on localhost:${PORT}`);
   console.log(`V.I.S.I.O.N. Command OS running at http://localhost:${PORT}`);
   console.log(`Health check: http://localhost:${PORT}/api/health`);
   console.log(`CORS Proxy:   POST http://localhost:${PORT}/api/chat`);

@@ -1,0 +1,41 @@
+*{box-sizing:border-box}body{margin:0;background:#05080f;color:#e8f1ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.phone{max-width:430px;margin:0 auto;padding:16px 14px 28px}
+header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+h1{margin:0;font-size:26px}h1 span{color:#5ec8ff;font-weight:600}header p{margin:2px 0 0;color:#93a7c4;font-size:12.5px}
+h2{font-size:15px;margin:20px 0 8px}h2 small{color:#93a7c4;font-weight:400}
+.conn{font-size:11px;padding:4px 8px;border:1px solid #234;border-radius:99px;color:#7ee2a0;white-space:nowrap}
+.conn.off{color:#ffb86b}
+.call{text-align:center;margin-top:14px;padding:20px 14px 16px;background:radial-gradient(120% 100% at 50% 0,#10233f,#081120 70%);border:1px solid #1c3557;border-radius:22px}
+.orb{width:150px;height:150px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#bfe9ff,#2f9be8 38%,#0b3d91 72%,#041a3d);
+ box-shadow:0 0 42px #1f7fd655,inset 0 0 34px #bfe9ff66;transition:transform .25s}
+.orb.live{animation:pulse 1.6s ease-in-out infinite}.orb.speaking{animation:pulse .55s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 64px #38b6ff88,inset 0 0 40px #dff4ff88}}
+.wave{display:flex;gap:4px;align-items:center;height:44px}.wave i{width:5px;height:12px;border-radius:3px;background:#eaf7ff}
+.orb.live .wave i,.orb.speaking .wave i{animation:w 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}.wave i:nth-child(4){animation-delay:.36s}
+.wave i:nth-child(5){animation-delay:.48s}.wave i:nth-child(6){animation-delay:.6s}.wave i:nth-child(7){animation-delay:.72s}
+@keyframes w{50%{height:40px}}
+.call-state{font-weight:600}.timer{font-size:22px;font-variant-numeric:tabular-nums;color:#bfe9ff}
+.voice-label{font-size:11.5px;color:#93a7c4;margin:2px 0 12px}
+.controls{display:flex;gap:10px;justify-content:center}
+.ctl{flex:1;padding:13px 6px;border-radius:14px;border:1px solid #2a4a73;background:#0d1d33;color:#e8f1ff;font-size:15px}
+.ctl.primary{background:#1673c9;border-color:#2f9be8;font-weight:700}.ctl.danger{background:#7c1d24;border-color:#b03038}
+.ctl:disabled{opacity:.4}.ctl.muted{background:#8a5a12}
+.cmd{display:flex;gap:8px;margin-top:12px}.cmd input{flex:1;min-width:0;padding:11px;border-radius:12px;border:1px solid #2a4a73;background:#071426;color:#e8f1ff}
+.cmd button{padding:11px 14px;border-radius:12px;border:0;background:#1673c9;color:#fff;font-weight:600}
+.receipt{margin-top:16px;padding:16px;border-radius:18px;background:#0a2417;border:1px solid #1f7a4a}
+.receipt .check{font-size:30px}.receipt h3{margin:4px 0}.receipt ul{margin:8px 0;padding-left:18px;color:#b9e8cd}
+.receipt .meta{color:#8fd3ab;font-size:12px;word-break:break-all}
+.receipt button{padding:10px 14px;border-radius:12px;border:0;background:#1f9d5c;color:#fff;font-weight:700}
+.pipeline{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:7px 10px;border-radius:99px;border:1px solid #2a4a73;background:#0d1d33;font-size:12.5px;text-transform:capitalize}
+.chip.running{border-color:#38b6ff;color:#bfe9ff}.chip.done{border-color:#1f7a4a;color:#7ee2a0}.chip.waiting{border-color:#8a5a12;color:#ffd28a}
+.task{padding:12px;border:1px solid #1c3557;border-radius:14px;margin-bottom:8px;background:#081426}
+.task b{display:block}.task .meta{color:#93a7c4;font-size:12px}.task .row{display:flex;gap:8px;margin-top:9px}
+.task button{flex:1;padding:10px;border-radius:11px;border:1px solid #2a4a73;background:#0d1d33;color:#e8f1ff}
+.task button.ok{background:#14532d}.task button.no{background:#5b1a20}
+.status{float:right;font-size:11px;padding:2px 8px;border-radius:99px;background:#123}
+.transcript,.activity{font-size:13px}.transcript div,.activity div{padding:7px 9px;border-bottom:1px solid #12263f}
+.transcript .who{color:#5ec8ff;font-weight:700;text-transform:capitalize}.empty{color:#93a7c4}
+footer{color:#6d82a0;font-size:11.5px;margin-top:20px}

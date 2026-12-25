@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vision — Phone Terminal</title>
+<link rel="stylesheet" href="phone.css"></head>
+<body>
+<main class="phone">
+  <header>
+    <div><h1>Vision <span>Visio</span></h1><p>OS remote terminal — desktop · browser · code · agents</p></div>
+    <span id="conn" class="conn off">connecting…</span>
+  </header>
+
+  <section class="call" aria-label="Voice call with Vision">
+    <div id="orb" class="orb idle"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div id="callState" class="call-state">Say “Hello Vision” or tap Call</div>
+    <div id="timer" class="timer">00:00</div>
+    <div id="voiceLabel" class="voice-label">voice: checking…</div>
+    <div class="controls">
+      <button id="muteBtn" class="ctl" disabled>Mute</button>
+      <button id="callBtn" class="ctl primary">Call Vision</button>
+      <button id="endBtn" class="ctl danger" disabled>End</button>
+    </div>
+    <form id="cmdForm" class="cmd">
+      <input id="cmdInput" autocomplete="off" placeholder="Type a command — e.g. task run docker build check">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <section id="receiptCard" class="receipt" hidden></section>
+
+  <section><h2>OS pipeline</h2><div id="pipeline" class="pipeline"></div></section>
+  <section><h2>Task queue <small>(same store as desktop)</small></h2><div id="tasks" class="tasks"></div></section>
+  <section><h2>Call transcript</h2><div id="transcript" class="transcript"></div></section>
+  <section><h2>Activity log</h2><div id="activity" class="activity"></div></section>
+  <footer>Server task store is in-memory (resets on restart). Mic needs HTTPS or localhost + your tap/permission.</footer>
+</main>
+<!-- Optional Lane 4 smooth voice engine: if voice-engine.js is served next to
+     this page it is used via window.VisionVoice; otherwise phone.js falls
+     back to its own natural-female browser TTS picker. -->
+<script src="voice-engine.js" onerror="window.__noLane4Voice=1"></script>
+<script src="phone.js"></script>
+</body></html>

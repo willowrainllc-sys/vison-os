@@ -17,3 +17,6 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Vision OS local state (tasks/routines/tabs)
+.vision-os-state.json

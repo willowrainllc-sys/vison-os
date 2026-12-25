@@ -1,0 +1,42 @@
+/* VISION-CONNECTORS-HUB-1 — big-three look for the Vision OS control panel. */
+.vch-sub{font-size:.72rem;color:var(--text-muted,#9fb3a8);line-height:1.45;margin:2px 0 8px}
+.vch-sub b{color:#d8ff7a}
+.connectors-card{width:min(1080px,96vw)}
+.conn-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));max-height:56vh}
+.vch-card{padding:12px;border-radius:16px;background:rgba(10,16,12,.88);border:1px solid rgba(255,255,255,.12);
+  display:flex;flex-direction:column;gap:10px}
+.vch-card.wired{border-color:rgba(182,255,46,.55)}
+.vch-top{display:flex;align-items:center;gap:10px}
+.vch-logo{position:relative;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#fff;
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vch-logo img{width:28px;height:28px;object-fit:contain;position:relative;z-index:1}
+.vch-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.8rem;color:#123;background:#eaffea}
+.vch-head{flex:1;min-width:0}
+.vch-name{font-size:.86rem;font-weight:800;color:#fff;line-height:1.25}
+.vch-meta{font-size:.64rem;color:var(--text-muted,#9fb3a8);margin-top:2px}
+.vch-badge{font-family:var(--font-mono,monospace);font-size:.54rem;font-weight:800;letter-spacing:.06em;
+  padding:3px 7px;border-radius:999px;background:#7a5a00;color:#fff;white-space:nowrap}
+.vch-badge.ok{background:#1d7a2e}.vch-badge.checking{background:#444}
+.vch-actions{display:flex;gap:6px;flex-wrap:wrap}
+.vch-btn{background:#b6ff2e;color:#071006;border:0;border-radius:999px;padding:7px 14px;
+  font-weight:800;font-size:.72rem;cursor:pointer;text-decoration:none;display:inline-block}
+.vch-btn.ghost{background:transparent;color:#d8ff7a;border:1px solid rgba(182,255,46,.55)}
+.vch-btn.wired-btn{background:#1d7a2e;color:#fff}
+.vch-empty{color:var(--text-muted,#9fb3a8);font-size:.8rem;padding:12px}
+.vch-detail{border:1px solid rgba(182,255,46,.5);border-radius:16px;padding:14px;margin:8px 0;
+  background:rgba(8,14,10,.95)}
+.vch-detail-top{display:flex;align-items:center;gap:10px}
+.vch-detail-top .vch-badge{margin-left:auto}
+.vch-detail-how{font-size:.76rem;line-height:1.55;color:#eaffea;margin:10px 0}
+.vch-test-out{font-family:var(--font-mono,monospace);font-size:.64rem;color:#d8ff7a;word-break:break-word;margin:8px 0 0}
+.vch-status-pill{border-style:dashed}
+#vmConnGrid .vch-card{background:rgba(255,255,255,.04)}
+@media(max-width:640px){.conn-grid{grid-template-columns:1fr 1fr;max-height:58vh}
+  .vch-card{padding:10px}.vch-logo{width:36px;height:36px;flex-basis:36px}.vch-logo img{width:24px;height:24px}
+  .vch-name{font-size:.78rem}.vch-badge{font-size:.48rem}}
+.vch-badge-row{margin-left:auto;align-self:center}
+.vch-logo svg{position:relative;z-index:1}
+/* Grid must not flex-collapse inside the modal column (phone height was 0). */
+.conn-grid{flex:0 0 auto;height:min(56vh,580px);min-height:300px}
+@media(max-width:640px){.conn-grid{height:52vh;min-height:280px}}

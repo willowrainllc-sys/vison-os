@@ -15,7 +15,7 @@
   const defaultConfig = {
     callsign: 'Anthony',
     theme: 'lime',
-    voiceRate: 1.05,
+    voiceRate: 0.98, // Lane 4 tuned human rate (was 1.05, rushed/robotic)
     browserVoiceName: '',
     plexServerUrl: 'https://localhost:8998',
     scanlines: true,
@@ -36,7 +36,7 @@
       role: 'Hyper-realistic synthetic orchestrator & voice lead',
       model: 'PERSONAPLEX-DUPLEX',
       plexVoice: 'NATM1',
-      pitch: 0.92,
+      pitch: 1.02, // Lane 4 Aria-like female pitch (was 0.92)
       skills: ['Orchestration', 'Voice Duplex', 'Strategy'],
       prompt: 'You are Vision, nickname Visio (not Jarvis), a calm, lucid, hyper-intelligent synthetic AI Command OS addressing the operator directly. Be composed, insightful, and concise.',
       xp: 450,
@@ -117,6 +117,10 @@
 
   // Full Muse + V.I.S.I.O.N. Connectors Catalog
   const connectorCatalog = [
+    // BRIDGE-1 big-three cards (live only when BRIDGE_TOKEN seats + peer answers; see panel below)
+    { id: 'bridge-asi', cat: 'Agent Bridge', name: 'Anthony ASI', desc: 'Bridge: send/receive tasks+messages, status via /api/bridge/bigthree?target=asi. Not-seated until BRIDGE_TOKEN env seats.' },
+    { id: 'bridge-anthony', cat: 'Agent Bridge', name: 'Anthony Uncensored', desc: 'Bridge: send/receive tasks+messages, status via /api/bridge/bigthree?target=anthony. Not-seated until BRIDGE_TOKEN env seats.' },
+    { id: 'bridge-freechat', cat: 'Agent Bridge', name: 'FreeChat Uncensored', desc: 'Bridge: send/receive tasks+messages, status via /api/bridge/bigthree?target=freechat. Not-seated until BRIDGE_TOKEN env seats.' },
     // Computer & code
     { id: 'shell', cat: 'Computer & Code', name: 'Shell / Scripts', desc: 'Run commands & background jobs on your local host.', local: true },
     { id: 'files', cat: 'Computer & Code', name: 'Files & Codebase', desc: 'Read, write, edit, and organize project files.', local: true },
@@ -483,8 +487,9 @@
     applyTheme(config.theme, false);
     document.body.classList.toggle('no-scanlines', !config.scanlines);
     els.optCallsign.value = config.callsign || 'Director';
-    els.optVoiceRate.value = config.voiceRate || 1.05;
-    els.voiceRateVal.textContent = Number(config.voiceRate || 1.05).toFixed(2);
+    const effRate = Number(config.voiceRate || 0.98) === 1.05 ? 0.98 : Number(config.voiceRate || 0.98);
+    els.optVoiceRate.value = effRate;
+    els.voiceRateVal.textContent = effRate.toFixed(2);
     els.optScanlines.checked = config.scanlines !== false;
     els.optBootSkip.checked = Boolean(config.skipBoot);
     els.optApiUrl.value = config.apiUrl || '';
@@ -853,22 +858,29 @@
     });
   }
 
-  // Populate Free Browser Voices (Web Speech API)
+  // Populate browser voices ranked by the Lane 4 premium scorer (natural
+  // female en-US first), with an honest engine label in the Voice Hub.
   function populateBrowserVoices() {
     if (!('speechSynthesis' in window) || !els.browserVoiceSelect) return;
     const voices = window.speechSynthesis.getVoices() || [];
     const current = config.browserVoiceName || '';
-    els.browserVoiceSelect.innerHTML = `<option value="">Auto-Select Best Available Voice</option>`;
-    voices
-      .filter((v) => v.lang.toLowerCase().startsWith('en'))
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .forEach((v) => {
-        const opt = document.createElement('option');
-        opt.value = v.name;
-        opt.textContent = `${v.name} (${v.lang})`;
-        if (v.name === current) opt.selected = true;
-        els.browserVoiceSelect.appendChild(opt);
-      });
+    const V = window.VisionVoice;
+    const ranked = V ? V.rankVoices(voices.filter((v) => v.lang.toLowerCase().startsWith('en')))
+                     : voices.filter((v) => v.lang.toLowerCase().startsWith('en')).map((voice) => ({ voice, score: 0 }));
+    els.browserVoiceSelect.innerHTML = `<option value="">Auto: best natural female voice</option>`;
+    ranked.forEach(({ voice: v, score }) => {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = `${V && V.isPremiumVoice(v) ? '★ ' : ''}${v.name} (${v.lang})`;
+      if (v.name === current) opt.selected = true;
+      els.browserVoiceSelect.appendChild(opt);
+    });
+    if (V && ranked.length) {
+      const picked = V.pickVoice(voices, current);
+      updateVoiceEngineLabel(V.decideEngine({
+        elevenSeated: !!(voiceStatusCache && voiceStatusCache.elevenSeated),
+        browserVoice: picked && picked.voice, hasBrowserTTS: true }).label);
+    }
   }
 
   // NVIDIA PersonaPlex Hub Helpers
@@ -904,39 +916,135 @@
     els.plexModal.hidden = false;
   }
 
-  // Speech Synthesis (always-on voice with self-echo guard + per-agent pitch/rate)
-  function speak(text, force = false) {
-    if ((!force && !voiceOutEnabled && !duplexActive) || !('speechSynthesis' in window)) return;
-    try {
-      const ag = getActiveAgent();
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text.replace(/[`*_#•]/g, ' '));
-      utter.rate = Number(config.voiceRate || 1.05);
-      utter.pitch = Number(ag.pitch || 1.05);
-      const voices = window.speechSynthesis.getVoices();
-      const chosen = config.browserVoiceName
-        ? voices.find((v) => v.name === config.browserVoiceName)
-        : null;
-      const pref = chosen || voices.find((v) => /en-(GB|US)/i.test(v.lang) && /Natural|Neural|Google UK|Aria|Samantha|Jenny|Zira|Libby/i.test(v.name)) || voices.find((v) => v.lang.startsWith('en'));
-      if (pref) utter.voice = pref;
-      utter.onstart = () => {
-        isSpeakingNow = true;
-        if (!lockdownActive) setAIState('speaking');
-      };
-      utter.onend = () => {
-        isSpeakingNow = false;
-        lastSpokeEndAt = Date.now();
-        if (!lockdownActive && aiState === 'speaking') {
-          setAIState(duplexActive ? 'listening' : 'idle');
-        }
-      };
-      utter.onerror = () => {
-        isSpeakingNow = false;
-        lastSpokeEndAt = Date.now();
-      };
-      window.speechSynthesis.speak(utter);
-    } catch {}
+  // Lane 4 smooth-human speech: ElevenLabs (server key) sentence-by-sentence
+  // with next-chunk prefetch, else premium browser neural voice. Both paths
+  // are sentence-chunked with prosody pauses; barge-in stops either engine.
+  let voiceStatusCache = null;
+  let speakToken = 0;
+  let currentAudio = null;
+  function updateVoiceEngineLabel(label) {
+    const el = document.getElementById('voiceEngineLabel');
+    if (el && label) el.textContent = 'Voice engine: ' + label;
   }
+  function stopSpeaking() {
+    speakToken++;
+    if (currentAudio) { try { currentAudio.pause(); } catch {} currentAudio = null; }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (isSpeakingNow) { isSpeakingNow = false; lastSpokeEndAt = Date.now(); }
+  }
+  async function probeVoiceStatus() {
+    if (voiceStatusCache && Date.now() - voiceStatusCache.at < 60000) return voiceStatusCache;
+    try {
+      const r = await fetch('/api/voice/status', { cache: 'no-store' });
+      const d = await r.json();
+      voiceStatusCache = { elevenSeated: !!(d.elevenlabs && d.elevenlabs.seated), at: Date.now() };
+    } catch { voiceStatusCache = { elevenSeated: false, at: Date.now() }; }
+    return voiceStatusCache;
+  }
+  async function speakElevenChunks(chunks, token, onStart) {
+    const fetchChunk = async (c) => {
+      const r = await fetch('/api/voice/tts', { method: 'POST',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: c.text }) });
+      if (!r.ok) { const e = new Error('tts ' + r.status); e.status = r.status; throw e; }
+      return r.blob();
+    };
+    let done = 0;
+    let nextFetch = fetchChunk(chunks[0]);
+    nextFetch.catch(() => {}); // handled at await below; avoid unhandled rejection
+    try {
+      for (let i = 0; i < chunks.length; i++) {
+        const blob = await nextFetch;
+        if (token !== speakToken) return done;
+        nextFetch = i + 1 < chunks.length ? fetchChunk(chunks[i + 1]) : null;
+        if (nextFetch) nextFetch.catch(() => {});
+        const url = URL.createObjectURL(blob);
+        await new Promise((resolve) => {
+          const audio = new Audio(url);
+          currentAudio = audio;
+          audio.onplay = onStart;
+          audio.onended = audio.onerror = () => { URL.revokeObjectURL(url); resolve(); };
+          audio.play().catch(() => resolve());
+        });
+        currentAudio = null;
+        done = i + 1;
+        if (token !== speakToken) return done;
+        if (chunks[i].pauseAfterMs) await new Promise((r) => setTimeout(r, chunks[i].pauseAfterMs));
+      }
+    } catch (e) { e.completed = done; throw e; }
+    return done;
+  }
+  function speakBrowserChunks(chunks, token, baseRate, basePitch, onStart, onFinish) {
+    const V = window.VisionVoice;
+    if (!('speechSynthesis' in window)) {
+      updateVoiceEngineLabel('No voice engine available in this browser');
+      onFinish(); return;
+    }
+    const voices = window.speechSynthesis.getVoices() || [];
+    const picked = V ? V.pickVoice(voices, config.browserVoiceName)
+                     : (voices.find((v) => v.lang.startsWith('en')) ? { voice: voices.find((v) => v.lang.startsWith('en')) } : null);
+    if (V) updateVoiceEngineLabel(V.decideEngine({ elevenSeated: false,
+      browserVoice: picked && picked.voice, hasBrowserTTS: true }).label);
+    let i = 0;
+    const next = () => {
+      if (token !== speakToken) return;
+      if (i >= chunks.length) { onFinish(); return; }
+      const c = chunks[i++];
+      const utter = new SpeechSynthesisUtterance(c.text);
+      const p = V ? V.prosodyFor(c.text, baseRate, basePitch) : { rate: baseRate, pitch: basePitch };
+      utter.rate = p.rate; utter.pitch = p.pitch; utter.lang = 'en-US';
+      if (picked && picked.voice) utter.voice = picked.voice;
+      let advanced = false;
+      const advance = () => { if (advanced) return; advanced = true;
+        if (token === speakToken) setTimeout(next, c.pauseAfterMs || 0); };
+      utter.onstart = onStart;
+      utter.onend = advance;
+      utter.onerror = advance;
+      window.speechSynthesis.speak(utter);
+    };
+    next();
+  }
+  function speak(text, force = false) {
+    if (!force && !voiceOutEnabled && !duplexActive) return;
+    const V = window.VisionVoice;
+    const chunks = V ? V.chunkSentences(text)
+                     : [{ text: String(text || '').replace(/[`*_#•]/g, ' '), pauseAfterMs: 0 }];
+    if (!chunks.length) return;
+    stopSpeaking();
+    const token = speakToken;
+    const ag = getActiveAgent();
+    const femaleLead = ['vision', 'selena', 'rumi'].includes(ag.id);
+    const basePitch = femaleLead ? Math.max(Number(ag.pitch || 1.02), 1.0) : Number(ag.pitch || 1.0);
+    // Stored old default 1.05 -> tuned 0.98; any other saved rate is Anthony's.
+    const storedRate = Number(config.voiceRate || 0.98);
+    const baseRate = storedRate === 1.05 ? 0.98 : storedRate;
+    const onStart = () => { isSpeakingNow = true; if (!lockdownActive) setAIState('speaking'); };
+    const onFinish = () => {
+      if (token !== speakToken) return;
+      isSpeakingNow = false; lastSpokeEndAt = Date.now();
+      if (!lockdownActive && aiState === 'speaking') setAIState(duplexActive ? 'listening' : 'idle');
+    };
+    (async () => {
+      const status = await probeVoiceStatus();
+      if (token !== speakToken) return;
+      if (status.elevenSeated) {
+        try {
+          await speakElevenChunks(chunks, token, onStart);
+          updateVoiceEngineLabel('ElevenLabs natural voice (Aria-like female)');
+          onFinish(); return;
+        } catch (e) {
+          if (token !== speakToken) return;
+          voiceStatusCache = { elevenSeated: false, at: Date.now() }; // stop retrying a dead key every reply
+          addLog('ElevenLabs voice unavailable - premium browser voice fallback. Check key/payment/credits.', 'warn');
+          const rest = chunks.slice(e.completed || 0);
+          if (rest.length) speakBrowserChunks(rest, token, baseRate, basePitch, onStart, onFinish);
+          else onFinish();
+          return;
+        }
+      }
+      speakBrowserChunks(chunks, token, baseRate, basePitch, onStart, onFinish);
+    })();
+  }
+  window.VisionSpeak = speak; // vision-merge greeting uses the same engine
 
   async function ensureMicStream() {
     if (micStreamReady) return true;
@@ -986,12 +1094,14 @@
     // Ignore speaker self-echo right after V.I.S.I.O.N. finishes speaking
     if (Date.now() - lastSpokeEndAt < 650 && !/^(hello|hey|hi)\s+(vision|visio)\b/i.test(clean)) return;
 
-    const wakeRe = /\b(hello|hey|hi|ok|okay)[,.\s]+(vision|visio)\b[,.\s]*/i;
-    if (wakeRe.test(clean)) {
+    const wake = window.VisionVoice ? window.VisionVoice.parseWake(clean)
+      : { wake: /\b(hello|hey|hi|ok|okay)[,.\s]+(vision|visio)\b/i.test(clean),
+          remainder: clean.replace(/\b(hello|hey|hi|ok|okay)[,.\s]+(vision|visio)\b[,.\s]*/i, '').trim() };
+    if (wake.wake) {
       const now = Date.now();
       if (now - lastWakeAt < 1800) return;
       lastWakeAt = now;
-      const remainder = clean.replace(wakeRe, '').trim();
+      const remainder = wake.remainder;
       const ag = getActiveAgent();
       audio.chime();
       addLog('Wake word detected: "Hello Vision" / "Hello Visio".', 'accent');
@@ -1034,10 +1144,8 @@
     };
     rec.onspeechstart = () => {
       // Only interrupt speech when NOT likely self-echo after the very start
-      if ('speechSynthesis' in window && window.speechSynthesis.speaking && Date.now() - lastWakeAt > 1200) {
-        window.speechSynthesis.cancel();
-        isSpeakingNow = false;
-        lastSpokeEndAt = Date.now();
+      if (isSpeakingNow && Date.now() - lastWakeAt > 1200) {
+        stopSpeaking(); // stops ElevenLabs audio and browser TTS alike
         addLog('Barge-in detected: listening to Anthony.', 'warn');
       }
     };
@@ -1094,10 +1202,7 @@
       els.duplexToggleBtn.setAttribute('aria-pressed', 'true');
       els.duplexToggleBtn.textContent = 'Live: ON';
       els.duplexHudPill.hidden = false;
-      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        isSpeakingNow = false;
-      }
+      if (isSpeakingNow) stopSpeaking();
       startListeningSafe();
     }
   }
@@ -1511,6 +1616,7 @@
     checkLocalProxy();
     checkObscuraStatus();
     checkHfStatus();
+    checkBridgeStatus();
   }
 
 
@@ -1548,6 +1654,30 @@
       const r = await fetch(url); const d = await r.json();
       hfOut(d.ok ? JSON.stringify(kind === 'weather' ? d.current : d.pairs.slice(0,5), null, 1) : `${kind}: ${d.error}`);
     } catch (e) { hfOut(`${kind} failed: ${e.message}`); }
+  }
+
+// BRIDGE-1 big-three panel
+  async function checkBridgeStatus() {
+    const badge = $('bridgeStatusBadge'); if (!badge) return;
+    try {
+      const r = await fetch('/api/bridge/bigthree?action=status'); const d = await r.json();
+      const live = d.peers ? Object.values(d.peers).filter((p) => p.reachable).length : 0;
+      badge.textContent = d.seated ? `SEATED / ${live}/3 PEERS LIVE` : 'NOT SEATED - BRIDGE_TOKEN ENV';
+      badge.className = 'conn-badge ' + (live ? 'ok' : '');
+      const el = $('bridgeOutput');
+      if (el && d.peers) el.textContent = Object.entries(d.peers).map(([k, p]) => `${k}: ${p.reachable === null ? 'not seated' : p.reachable ? 'live' : 'unreachable'}`).join('  ');
+    } catch { badge.textContent = 'BRIDGE OFFLINE'; }
+  }
+  async function bridgeSend() {
+    const el = $('bridgeOutput'); const text = ($('bridgeText')?.value || '').trim();
+    if (!text) { if (el) el.textContent = 'Type a task/message first.'; return; }
+    try {
+      const r = await fetch('/api/bridge/bigthree', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ target: $('bridgeTarget')?.value || 'asi', action: $('bridgeKind')?.value || 'task', title: text.slice(0, 80), body: text }) });
+      const d = await r.json();
+      if (el) el.textContent = d.ok ? `${d.sentTo} ack: ${d.peer?.ack || 'received'}` : `Not sent: ${d.error || ('HTTP ' + r.status)}`;
+    } catch (e) { if (el) el.textContent = `Not sent: ${e.message}`; }
+    checkBridgeStatus();
   }
 
   function renderConnectorsCats() {
@@ -2354,7 +2484,11 @@
     els.settingsOpenConnectorsBtn?.addEventListener('click', () => { audio.click(); closeModals(); openConnectorsModal(); });
     els.connSearch?.addEventListener('input', renderConnectorsGrid);
     $('hfSearchBtn')?.addEventListener('click', () => { audio.click(); hfSearch(); });
+
+
     $('hfAskBtn')?.addEventListener('click', () => { audio.click(); hfAsk(); });
+    $('bridgeSendBtn')?.addEventListener('click', () => { audio.click(); bridgeSend(); });
+    $('bridgeStatusBtn')?.addEventListener('click', () => { audio.click(); checkBridgeStatus(); });
     $('toolWeatherBtn')?.addEventListener('click', () => { audio.click(); freeTool('weather'); });
     $('toolDexBtn')?.addEventListener('click', () => { audio.click(); freeTool('dex'); });
     els.obscuraLaunchBtn?.addEventListener('click', () => { audio.click(); runObscuraAction('launch_obscura', ''); });

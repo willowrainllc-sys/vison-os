@@ -54,8 +54,17 @@ function renderConn(q){const el=document.getElementById("vmConnGrid");if(!el)ret
  el.innerHTML=CATALOG.filter(c=>!q||(c.name+" "+c.cat).toLowerCase().includes(q)).map(c=>{if(c.id==="muse-network")return museCard();const wired=WIRED.has(c.id);return `<div class="vm-card"><img alt="" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.domain)}&sz=64"><h4>${esc(c.name)}</h4><p>${esc(c.cat)} \u2022 ${esc(c.auth)}</p><span class="vm-badge ${wired?"ok":"setup"}">${wired?"WIRED":"SETUP NEEDED"}</span> <a href="https://${esc(c.domain)}" target="_blank" rel="noopener" style="color:#d8ff7a;font-size:12px">Setup</a></div>`}).join("");}
 /* Real voice: browser TTS (natural/neural voice preferred) + STT continuous, wake, barge-in, auto-restart, visibility resume. Honest: mic needs Anthony tap + browser permission; no fake always-on claim. */
 let rec=null,live=false,restart=null;
-function pickVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/natural|neural|aria|jenny|samantha|zira|female/i.test(v.name)&&/^en/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||vs[0]}
-function speak(text){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v)u.voice=v;u.rate=1.02;u.pitch=1.0;const s=document.getElementById("vmVoiceState");u.onstart=()=>{if(s)s.textContent="VISION SPEAKING — talk to barge in"};u.onend=()=>{if(s)s.textContent=live?"LIVE — say Hello Vision or Hello Visio":"VOICE READY"};speechSynthesis.speak(u)}
+function pickVoice(){const vs=speechSynthesis.getVoices();const p=window.VisionVoice&&window.VisionVoice.pickVoice(vs);return p?p.voice:vs.find(v=>/^en/i.test(v.lang))||vs[0]}
+function speak(text){const s=document.getElementById("vmVoiceState");
+ if(window.VisionSpeak){if(s)s.textContent="VISION SPEAKING — talk to barge in";window.VisionSpeak(text,true);return}
+ if(!("speechSynthesis"in window))return;speechSynthesis.cancel();
+ const V=window.VisionVoice,chunks=V?V.chunkSentences(text):[{text,pauseAfterMs:0}],v=pickVoice();let i=0;
+ const next=()=>{if(i>=chunks.length){if(s)s.textContent=live?"LIVE — say Hello Vision or Hello Visio":"VOICE READY";return}
+  const c=chunks[i++],u=new SpeechSynthesisUtterance(c.text),p=V?V.prosodyFor(c.text):{rate:0.98,pitch:1.02};
+  if(v)u.voice=v;u.rate=p.rate;u.pitch=p.pitch;u.lang="en-US";
+  u.onstart=()=>{if(s)s.textContent="VISION SPEAKING — talk to barge in"+(v?" ("+v.name+")":"")};
+  let adv=false;const go=()=>{if(!adv){adv=true;setTimeout(next,c.pauseAfterMs||0)}};u.onend=go;u.onerror=go;speechSynthesis.speak(u)};
+ next()}
 function sendToChat(text){const input=document.getElementById("cmdInput"),form=document.getElementById("cmdForm");if(input&&form){input.value=text;form.requestSubmit()}else speak("I heard: "+text)}
 function startLive(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const s=document.getElementById("vmVoiceState");
  if(!SR){if(s)s.textContent="VOICE: Chrome/Edge needed for mic";speak("Anthony, this browser has no speech recognition. Open Vision in Chrome or Edge for live voice.");return}
