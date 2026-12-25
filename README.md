@@ -37,3 +37,9 @@ git push -u origin main
 ## Notes
 - Hardware telemetry, orbital radar nodes, and local task simulations are simulated locally until connected to real bridges/APIs.
 - Do not commit API keys or `.env` files to this repository.
+
+## Hugging Face + free tools (VISION-OS-HF-1)
+Anthony's uncensored own-host model remains default brain (`my-uncensored`). Hugging Face is an explicit tools/models lane, never a silent fallback.
+- Seat token server-side only: `HF_TOKEN=<token>` env where `server.js` runs (never UI/code/chat/repo), restart.
+- `GET /api/hf/status` seated/hub honest; `GET /api/hf/search?type=models|datasets|spaces&q=` hub search (keyless); `POST /api/hf/chat {model,prompt}` router.huggingface.co inference (needs HF_TOKEN, honest 502 if not seated).
+- Keyless tools: `GET /api/tools/weather`, `GET /api/tools/dex?q=`, `GET /api/tools/rug?mint=`.

@@ -469,6 +469,26 @@
           </div>
           <div class="settings-note" id="obscuraOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;"></div>
         </div>
+
+        <div class="body-gates-box" id="hfPanel">
+          <div class="conn-top"><span class="gates-title">HUGGING FACE &bull; TOOLS / MODELS LANE</span><span class="conn-badge" id="hfStatusBadge">CHECKING...</span></div>
+          <p class="settings-note">Explicit HF lane only &mdash; <strong>your uncensored model stays default brain</strong>, no fallback relabel. Token seats server-side as <code>HF_TOKEN</code> env only, never in UI/code. Hub search is keyless.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+            <select id="hfType" class="conn-url-input" style="max-width:120px;"><option value="models">Models</option><option value="datasets">Datasets</option><option value="spaces">Spaces</option></select>
+            <input type="text" id="hfQuery" class="conn-url-input" style="flex:1;min-width:160px;" placeholder="Search HF hub (e.g. deepseek uncensored)" />
+            <button type="button" class="mini-btn accent-mini" id="hfSearchBtn">SEARCH HF</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="text" id="hfModel" class="conn-url-input" style="flex:1;min-width:180px;" placeholder="HF router model id (explicit lane)" />
+            <input type="text" id="hfPrompt" class="conn-url-input" style="flex:1;min-width:160px;" placeholder="Ask HF model..." />
+            <button type="button" class="mini-btn" id="hfAskBtn">ASK HF</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="mini-btn" id="toolWeatherBtn">WEATHER (FREE)</button>
+            <button type="button" class="mini-btn" id="toolDexBtn">DEXSCREENER (FREE)</button>
+          </div>
+          <div class="settings-note" id="hfOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;white-space:pre-wrap;"></div>
+        </div>
         <div class="body-gates-box">
           <div class="gates-title">HONEST LIMITS &bull; BODY GATES (ALWAYS YOURS)</div>
           <p class="settings-note">

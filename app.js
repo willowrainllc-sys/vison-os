@@ -150,7 +150,7 @@
     { id: 'twilio', cat: 'Money & Accounts', name: 'Twilio', desc: 'SMS, voice calls, and phone webhooks.' },
     { id: 'openrouter', cat: 'Money & Accounts', name: 'OpenRouter', desc: 'Multi-model gateway API.' },
     { id: 'venice', cat: 'Money & Accounts', name: 'Venice AI', desc: 'Private/uncensored model API connector.' },
-    { id: 'huggingface', cat: 'Money & Accounts', name: 'Hugging Face', desc: 'Open models, datasets, and PersonaPlex weights.' },
+    { id: 'huggingface', cat: 'Money & Accounts', name: 'Hugging Face', desc: 'WIRED: hub search + router inference, HF_TOKEN env only. Tools lane, uncensored brain stays default.' },
     { id: 'hackerone', cat: 'Money & Accounts', name: 'HackerOne', desc: 'Bug bounty programs & report triage.' },
     { id: 'bugcrowd', cat: 'Money & Accounts', name: 'Bugcrowd', desc: 'Submissions, scope, and payouts.' },
     { id: 'intigriti', cat: 'Money & Accounts', name: 'Intigriti', desc: 'EU bug bounty lane.' },
@@ -1509,6 +1509,44 @@
     els.connectorsModal.hidden = false;
     checkLocalProxy();
     checkObscuraStatus();
+    checkHfStatus();
+  }
+
+
+  async function checkHfStatus() {
+    const badge = $('hfStatusBadge'); if (!badge) return;
+    try {
+      const r = await fetch('/api/hf/status'); const d = await r.json();
+      badge.textContent = d.seated ? 'HF SEATED' : (d.hubReachable ? 'HUB LIVE / TOKEN NOT SEATED' : 'HF OFFLINE');
+      badge.className = 'conn-badge ' + (d.seated ? 'ok' : '');
+    } catch { badge.textContent = 'BRIDGE OFFLINE'; }
+  }
+  function hfOut(text) { const el = $('hfOutput'); if (el) el.textContent = text; }
+  async function hfSearch() {
+    hfOut('Searching Hugging Face hub...');
+    try {
+      const type = $('hfType')?.value || 'models', q = $('hfQuery')?.value || '';
+      const r = await fetch(`/api/hf/search?type=${encodeURIComponent(type)}&q=${encodeURIComponent(q)}&limit=8`);
+      const d = await r.json();
+      hfOut(d.ok ? d.results.map(x => `${x.id}  downloads=${x.downloads ?? '-'} likes=${x.likes ?? '-'}`).join('\n') || 'No results.' : `HF error: ${d.error}`);
+    } catch (e) { hfOut(`HF search failed: ${e.message}`); }
+  }
+  async function hfAsk() {
+    hfOut('Asking HF router (explicit lane, not default brain)...');
+    try {
+      const r = await fetch('/api/hf/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: $('hfModel')?.value || '', prompt: $('hfPrompt')?.value || '' }) });
+      const d = await r.json();
+      hfOut(d.ok ? `[${d.engine} ${d.model}] ${d.content}` : `HF: ${d.error}`);
+    } catch (e) { hfOut(`HF ask failed: ${e.message}`); }
+  }
+  async function freeTool(kind) {
+    hfOut(`Running ${kind} (keyless)...`);
+    try {
+      const url = kind === 'weather' ? '/api/tools/weather' : '/api/tools/dex?q=SOL';
+      const r = await fetch(url); const d = await r.json();
+      hfOut(d.ok ? JSON.stringify(kind === 'weather' ? d.current : d.pairs.slice(0,5), null, 1) : `${kind}: ${d.error}`);
+    } catch (e) { hfOut(`${kind} failed: ${e.message}`); }
   }
 
   function renderConnectorsCats() {
@@ -2314,6 +2352,10 @@
     els.openConnectorsBtn?.addEventListener('click', () => { audio.click(); openConnectorsModal(); });
     els.settingsOpenConnectorsBtn?.addEventListener('click', () => { audio.click(); closeModals(); openConnectorsModal(); });
     els.connSearch?.addEventListener('input', renderConnectorsGrid);
+    $('hfSearchBtn')?.addEventListener('click', () => { audio.click(); hfSearch(); });
+    $('hfAskBtn')?.addEventListener('click', () => { audio.click(); hfAsk(); });
+    $('toolWeatherBtn')?.addEventListener('click', () => { audio.click(); freeTool('weather'); });
+    $('toolDexBtn')?.addEventListener('click', () => { audio.click(); freeTool('dex'); });
     els.obscuraLaunchBtn?.addEventListener('click', () => { audio.click(); runObscuraAction('launch_obscura', ''); });
     els.obscuraCloseBtn?.addEventListener('click', async () => {
       audio.click();
