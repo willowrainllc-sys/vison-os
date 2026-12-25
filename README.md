@@ -54,7 +54,7 @@ Default brain `my-uncensored` tries Anthony's own slots in order, env-seated whe
 
 
 ## VISION-MERGE-1 (Dec 25, 2026)
-Everyone merged into Vision: 12 team lanes, task save/approve/deny, 124 big-three-parity connectors with logos + honest WIRED/SETUP NEEDED, real browser voice (TTS natural voice + STT continuous/wake/barge-in/auto-restart; mic tap+permission required), `GET /api/vision/status`. Default brain Anthony uncensored gen-x 9B exact, HF explicit lane. Clean-room ideas from Atlas/Jarvis/Ultron/InfiniBot research; no GPL/AGPL/FSL code copied.
+Everyone merged into Vision: 12 team lanes, task save/approve/deny, 125 connectors (124 big-three-parity + Muse Network) with logos + honest WIRED/SETUP NEEDED, real browser voice (TTS natural voice + STT continuous/wake/barge-in/auto-restart; mic tap+permission required), `GET /api/vision/status`. Default brain Anthony uncensored gen-x 9B exact, HF explicit lane. Clean-room ideas from Atlas/Jarvis/Ultron/InfiniBot research; no GPL/AGPL/FSL code copied.
 
 ## VISION-ECOSYSTEM-1 (Dec 25, 2026)
 Vision ⇄ team live ecosystem: team registry (Selena, Anthony Christopher, Alpha, Omega, Ghost, V.I.S.I.O.N., Rumi Lily), projects board, team task queue approve/deny/done, content draft queue (exact approval before post), routines, Selena-parity capability board.
@@ -68,3 +68,11 @@ Vision ⇄ team live ecosystem: team registry (Selena, Anthony Christopher, Alph
 - Name: **Vision**. Nickname: **Visio** (not Jarvis).
 - Wake phrases: **"Hello Vision"** and **"Hello Visio"** (both kept; hey/hi/ok variants too).
 - Team registry lists her as **Vision (Visio)**; `/api/vision/status` and `/api/ecosystem/status` return `name`, `nickname`, and `wakePhrases`.
+
+## MUSE-NETWORK-1 (Dec 25, 2026)
+Muse Network connector card at the top of the Vision connectors hub (inline SVG logo, no hotlinked image) with a Connect flow and a local approval-gated bridge protocol in `server.js`:
+- Status is honest **REVIEW PENDING / SETUP NEEDED**: big-three Muse connector submissions were submitted Dec 24, 2026 and are awaiting review (not approved); Vision itself has not been submitted. There is no live Muse Network connection yet and nothing is fake-connected.
+- `GET /api/muse-network/status` — connector/review/bridge status, `connected:false`.
+- `POST /api/muse-network/tasks {title,target?,detail?}` — creates a `PENDING_APPROVAL` task (in-memory, not durable). `GET /api/muse-network/tasks`, `GET /api/muse-network/tasks/:id`.
+- `POST /api/muse-network/tasks/:id/approve|deny` — approve marks `APPROVED_NOT_SENT` (still not sent while review pending); deny marks `DENIED`.
+- `POST /api/muse-network/tasks/:id/share` — `403` before approval, `503` after approval while review pending. Nothing is shared or executed without approval, and no secrets are stored.

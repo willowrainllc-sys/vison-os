@@ -14,6 +14,24 @@ const path = require('path');
 const { URL } = require('url');
 const { spawn } = require('child_process');
 
+// Host .env loader (zero-dep): Anthony pastes values into .env next to
+// server.js on HIS host only (.gitignore covers .env*). Allowlisted keys,
+// only fills unset vars, values never logged/returned. Real process env wins.
+(function loadHostEnv(){
+  const ALLOW=new Set(['PORT','OBSCURA_CDP_URL','HF_TOKEN_VISION_VISIO','HF_TOKEN',
+    'MY_1214_BASE_URL','MY_1214_MODEL','MY_1214_TOKEN','MY_1214_PROXY_URL',
+    'OWN_OLLAMA_BASE_URL','OWN_OLLAMA_MODEL','OWN_GATEWAY_TOKEN','OWN_OLLAMA_PROXY_URL']);
+  try{
+    const txt=fs.readFileSync(path.join(__dirname,'.env'),'utf8');
+    for(const line of txt.split(/\r?\n/)){
+      const m=line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+      if(!m||!ALLOW.has(m[1]))continue;
+      let v=m[2]; if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1);
+      if(v&&!String(process.env[m[1]]||'').trim())process.env[m[1]]=v;
+    }
+  }catch{/* no .env on host yet - env panel / shell env still works */}
+})();
+
 const DEFAULT_OBSCURA_CDP = process.env.OBSCURA_CDP_URL || 'http://127.0.0.1:9222';
 let obscuraProc = null;
 
@@ -359,6 +377,25 @@ const hfToken=()=>String(process.env[hfEnvName()]||'').trim();
 const hfSeated=()=>hfToken().length>0;
 const hfAuth=()=>hfSeated()?{Authorization:`Bearer ${hfToken()}`}:{};
 
+/* MUSE-NETWORK-1 bridge state: in-memory only (not durable), no secrets.
+   Approval-gated: tasks are created PENDING_APPROVAL and are never shared
+   or executed without an explicit approve; even approved tasks are NOT
+   sent while the Muse connector is REVIEW PENDING / SETUP NEEDED. */
+const museTasks=[];let museSeq=0;
+const MUSE_NET_STATUS={connector:'muse-network',name:'Muse Network',
+  status:'REVIEW PENDING / SETUP NEEDED',connected:false,
+  visionSubmitted:false,
+  bigThree:{apps:['Anthony Uncensored','FreeChat Uncensored','Anthony ASI'],
+    submitted:'2026-12-24',state:'submitted, awaiting review - not approved'},
+  approvalRequired:true,secretsStored:false,
+  note:'Vision itself has not been submitted as a Muse connector. No live Muse Network connection exists yet; this bridge is the local protocol surface ready for review/setup. Nothing is shared or executed without approval, and approved tasks stay unsent until a real connection is approved and seated.',
+  bridge:{protocol:'vision-muse-bridge/1',endpoints:[
+    'GET /api/muse-network/status','POST /api/muse-network/tasks',
+    'GET /api/muse-network/tasks','GET /api/muse-network/tasks/:id',
+    'POST /api/muse-network/tasks/:id/approve',
+    'POST /api/muse-network/tasks/:id/deny',
+    'POST /api/muse-network/tasks/:id/share']}};
+
 const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url || '/', `http://localhost:${PORT}`);
 
@@ -557,7 +594,11 @@ const server = http.createServer(async (req, res) => {
   // HF status: seated = HF_TOKEN_VISION_VISIO (or HF_TOKEN fallback) present; envName only, value never returned
   if (reqUrl.pathname === '/api/hf/status' && req.method === 'GET') {
     let hub=null; try{ const r=await fetchJson('https://huggingface.co/api/models?limit=1',{headers:hfAuth(),timeout:10000}); hub=r.status===200; }catch{hub=false;}
-    return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-tools',seated:hfSeated(),hostEnvSeated:hfSeated(),vault:{connector:'custom.vision-visio-hf',seatedInVault:true,verified:true,whoami:'Anthonyasi verified 2026-12-25',tokenName:'vision-visio-full'},envName:hfEnvName(),envNames:HF_ENV_NAMES,hubReachable:hub,
+    // hubReachable is keyless-public, NOT token proof. whoami-v2 is the proof.
+    let hostVerified=false,hostWhoami=null;
+    if(hfSeated()){try{const w=await fetchJson('https://huggingface.co/api/whoami-v2',{headers:hfAuth(),timeout:10000});
+      hostVerified=w.status===200; hostWhoami=hostVerified?(w.json?.name||null):null;}catch{}}
+    return sendJson(res,200,{ok:true,marker:'HF-LABELS-1',engine:'huggingface-tools',seated:hfSeated(),hostEnvSeated:hfSeated(),hostEnvVerified:hostVerified,hostWhoami,vault:{connector:'custom.vision-visio-hf',seatedInVault:true,verified:true,whoami:'Anthonyasi verified 2026-12-25',tokenName:'vision-visio-full'},envName:hfEnvName(),envNames:HF_ENV_NAMES,hubReachable:hub,
       defaultBrain:'my-uncensored',label:'HF tools/models lane only - Anthony uncensored model is default brain, no fallback relabel',
       routes:['GET /api/hf/search?type=models|datasets|spaces&q=','POST /api/hf/chat {model,prompt}'],
       error:hfSeated()?null:`${hfEnvName()} not seated - set HF_TOKEN_VISION_VISIO env on host (HF_TOKEN fallback also accepted; hub search still keyless)`});
@@ -613,7 +654,7 @@ const server = http.createServer(async (req, res) => {
     const slots=myModelSlots();const seated=slots.find(x=>x.seated);
     return sendJson(res,200,{ok:true,service:'VISION-ECOSYSTEM-1',
       name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:['Selena','Anthony Christopher','Alpha','Omega','Ghost','Vision (Visio)','Rumi Lily'],
-      projects:8,connectors:124,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:hfSeated(),hfHostEnvSeated:hfSeated(),hfVaultSeated:true,hfVaultVerified:false,hfEnvName:hfEnvName(),
+      projects:8,connectors:125,brain:seated?seated.model:GEN_X_9B_MODEL,brainSeated:!!seated,hfSeated:hfSeated(),hfHostEnvSeated:hfSeated(),hfVaultSeated:true,hfVaultVerified:true,hfEnvName:hfEnvName(),
       browser:'Vision opens/closes own tabs; Anthony tabs via extension bridge or Playwright CDP, authorized own computer',
       location:'geolocation consent tap only',crawler:'public/own/authorized, robots+rate-limit, no stealth',
       routes:['GET /api/ecosystem/status','GET /api/crawl?url=','GET /api/browser/status','POST /api/browser/run','GET /api/vision/status']});
@@ -666,15 +707,68 @@ const server = http.createServer(async (req, res) => {
     }catch(e){return sendJson(res,502,{ok:false,error:e.message});}
   }
 
+  /* MUSE-NETWORK-1: Muse Network connector bridge (honest, approval-gated).
+     Status is REVIEW PENDING / SETUP NEEDED - never fake-connected. */
+  if (reqUrl.pathname === '/api/muse-network/status' && req.method === 'GET') {
+    return sendJson(res,200,{ok:true,...MUSE_NET_STATUS,
+      tasks:{total:museTasks.length,
+        pending:museTasks.filter(t=>t.status==='PENDING_APPROVAL').length,
+        approvedNotSent:museTasks.filter(t=>t.status==='APPROVED_NOT_SENT').length,
+        denied:museTasks.filter(t=>t.status==='DENIED').length},
+      durable:false});
+  }
+  if (reqUrl.pathname === '/api/muse-network/tasks' && req.method === 'GET') {
+    return sendJson(res,200,{ok:true,connected:false,
+      status:MUSE_NET_STATUS.status,tasks:museTasks});
+  }
+  if (reqUrl.pathname === '/api/muse-network/tasks' && req.method === 'POST') {
+    let body={};try{body=JSON.parse(await readBody(req)||'{}');}catch{return sendJson(res,400,{ok:false,error:'Invalid JSON body'});}
+    const title=String(body.title||'').trim().slice(0,300);
+    if(!title)return sendJson(res,400,{ok:false,error:'title is required'});
+    const task={id:'muse-'+(++museSeq),title,
+      target:String(body.target||'Muse Network').trim().slice(0,120),
+      detail:String(body.detail||'').trim().slice(0,2000),
+      from:'Vision (Visio)',status:'PENDING_APPROVAL',
+      shared:false,executed:false,createdAt:new Date().toISOString(),
+      decidedAt:null};
+    museTasks.unshift(task);
+    return sendJson(res,201,{ok:true,task,
+      note:'Pending approval. Not shared or executed until approved; even then unsent while Muse connector is REVIEW PENDING / SETUP NEEDED.'});
+  }
+  const museMatch=reqUrl.pathname.match(/^\/api\/muse-network\/tasks\/([A-Za-z0-9-]+)(\/(approve|deny|share))?$/);
+  if (museMatch) {
+    const task=museTasks.find(t=>t.id===museMatch[1]);
+    if(!task)return sendJson(res,404,{ok:false,error:'Task not found'});
+    const action=museMatch[3]||'';
+    if(req.method==='GET'&&!action)return sendJson(res,200,{ok:true,connected:false,task});
+    if(req.method==='POST'&&(action==='approve'||action==='deny')){
+      if(task.status!=='PENDING_APPROVAL')
+        return sendJson(res,409,{ok:false,error:'Task already decided: '+task.status,task});
+      task.status=action==='approve'?'APPROVED_NOT_SENT':'DENIED';
+      task.decidedAt=new Date().toISOString();
+      return sendJson(res,200,{ok:true,task,shared:false,executed:false,
+        note:action==='approve'
+          ?'Approved locally, NOT sent: Muse connector is REVIEW PENDING / SETUP NEEDED, no live network connection.'
+          :'Denied. Nothing shared or executed.'});
+    }
+    if(req.method==='POST'&&action==='share'){
+      if(task.status==='PENDING_APPROVAL'||task.status==='DENIED')
+        return sendJson(res,403,{ok:false,error:'Approval required before share; task is '+task.status,task,shared:false});
+      return sendJson(res,503,{ok:false,error:'Cannot share: Muse connector REVIEW PENDING / SETUP NEEDED (big-three submitted 2026-12-24 awaiting review; Vision not submitted). Nothing sent.',task,shared:false,connected:false});
+    }
+    return sendJson(res,405,{ok:false,error:'Method not allowed for this bridge route'});
+  }
+
   if (reqUrl.pathname === '/api/vision/status' && req.method === 'GET') {
     const slots=myModelSlots();const seated=slots.find(s=>s.seated);
-    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:12,connectors:124,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:hfSeated(),hfEnvName:hfEnvName(),voice:'browser TTS+STT wake Hello Vision/Hello Visio + barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status']});
+    return sendJson(res,200,{ok:true,service:'VISION-MERGE-1',name:'Vision',nickname:'Visio',wakePhrases:['Hello Vision','Hello Visio'],team:12,connectors:125,brain:seated?seated.model:'eriktonon/deepseek-v4.1-flash-1017:latest',brainSeated:!!seated,hfSeated:hfSeated(),hfEnvName:hfEnvName(),voice:'browser TTS+STT wake Hello Vision/Hello Visio + barge-in, mic tap+permission required',routes:['GET /api/vision/status','GET /api/my-model','GET /api/hf/status','GET /api/muse-network/status','POST /api/muse-network/tasks (approval-gated)'],museNetwork:{status:'REVIEW PENDING / SETUP NEEDED',connected:false}});
   }
   // Safe static file serving inside ROOT only
   let filePath = reqUrl.pathname === '/' ? '/index.html' : reqUrl.pathname;
   const safePath = path.normalize(filePath).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(ROOT, safePath);
-  if (!fullPath.startsWith(ROOT)) {
+  // Never serve dotfiles (.env holds host secrets) or anything outside ROOT
+  if (safePath.split(/[\\/]/).some(seg=>seg.startsWith('.')) || !fullPath.startsWith(ROOT)) {
     res.writeHead(403);
     return res.end('Forbidden');
   }
