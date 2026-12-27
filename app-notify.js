@@ -15,30 +15,40 @@
     try{localStorage.setItem(RKEY, JSON.stringify(r.slice(0,50)));}catch(e){}
     renderReceipts();
   }
+  var ICONS = {master:'◉',tasks:'⚡',trading:'↗',news:'▶',team:'⬢',system:'⬣'};
+  var SUBS = {master:'Every alert, one switch',tasks:'Agents finish + receipts',trading:'Guardian stops + fills',news:'Live channels + headlines',team:'Missions + mentions',system:'Health + security'};
   var css = document.createElement('style');
   css.textContent = [
-    '#appNotifyBell{position:fixed;right:18px;bottom:158px;z-index:2147483000;width:52px;height:52px;border-radius:50%;border:1px solid rgba(216,255,61,.55);background:linear-gradient(145deg,rgba(20,16,40,.92),rgba(5,6,7,.94));color:#d8ff3d;font-size:22px;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px rgba(139,61,255,.35);backdrop-filter:blur(14px)}',
-    '#appNotifyBell .dot{position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:#ff2ea6;box-shadow:0 0 10px #ff2ea6;display:none}',
-    '#appNotifyPanel{position:fixed;right:18px;bottom:220px;z-index:2147483001;width:min(360px,calc(100vw - 36px));max-height:min(560px,78dvh);overflow:auto;border-radius:22px;padding:18px;color:#f7f8f2;background:linear-gradient(160deg,rgba(32,20,64,.96),rgba(5,6,7,.97));border:1px solid rgba(216,255,61,.4);box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 34px rgba(139,61,255,.3);backdrop-filter:blur(18px);font-family:system-ui,sans-serif;display:none}',
-    '#appNotifyPanel h3{margin:0 0 4px;font-size:19px;letter-spacing:.04em}#appNotifyPanel p{margin:0 0 12px;color:#c9cdd6;font-size:13px;line-height:1.45}',
-    '.an-row{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-top:1px solid rgba(255,255,255,.09);font-size:14px}',
-    '.an-sw{width:48px;height:27px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:#262a33;cursor:pointer;position:relative;flex:none}',
-    '.an-sw::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#f7f8f2;transition:.18s}',
-    '.an-sw[aria-checked="true"]{background:#d8ff3d}.an-sw[aria-checked="true"]::after{left:23px;background:#050607}',
-    '.an-btn{width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#d8ff3d,#14e0c8);color:#050607;font-weight:800;font-size:15px;cursor:pointer}',
-    '.an-btn.alt{background:rgba(255,255,255,.1);color:#f7f8f2;border:1px solid rgba(255,255,255,.2)}',
-    '#anStatus{font-size:12px;color:#14e0c8;margin-top:10px;min-height:16px}',
-    '#anReceipts{font-size:11px;color:#9aa1af;margin-top:8px;line-height:1.6;word-break:break-word}'
+    '#appNotifyBell{position:fixed;right:18px;bottom:158px;z-index:2147483000;width:58px;height:58px;border-radius:50%;border:1px solid rgba(216,255,61,.65);background:#050607 url(/images/orb-fuller-eye.jpg) center/cover;cursor:pointer;box-shadow:0 14px 36px rgba(0,0,0,.65),0 0 26px rgba(139,61,255,.55),inset 0 1px 0 rgba(255,255,255,.5);padding:0}',
+    '#appNotifyBell .dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#ff2ea6;border:2px solid #050607;box-shadow:0 0 12px #ff2ea6;display:none}',
+    '#appNotifyPanel{position:fixed;right:18px;bottom:226px;z-index:2147483001;width:min(384px,calc(100vw - 28px));max-height:min(640px,calc(100dvh - 244px));overflow:auto;border-radius:30px;padding:22px 20px 18px;color:#f7f8f2;font-family:system-ui,sans-serif;display:none;border:1px solid rgba(216,255,61,.45);background:radial-gradient(120% 70% at 15% 0%,rgba(139,61,255,.5),transparent 55%),radial-gradient(90% 60% at 100% 18%,rgba(20,224,200,.28),transparent 55%),radial-gradient(80% 55% at 85% 105%,rgba(255,46,166,.24),transparent 60%),linear-gradient(165deg,rgba(34,20,72,.97),rgba(5,6,7,.98) 62%);box-shadow:0 34px 90px rgba(0,0,0,.75),0 0 44px rgba(139,61,255,.4),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(216,255,61,.25);backdrop-filter:blur(22px) saturate(1.5)}',
+    '.an-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}',
+    '.an-orb{width:86px;height:86px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 12px 32px rgba(0,0,0,.7),0 0 30px rgba(139,61,255,.65);border:1px solid rgba(255,255,255,.35)}',
+    '#appNotifyPanel h3{margin:0;font-size:25px;line-height:1.05;letter-spacing:.02em;font-weight:900;background:linear-gradient(180deg,#fff 15%,#c9d4e8 42%,#7d8aa5 55%,#eef4ff 72%,#9fb2cc);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}',
+    '.an-chip{white-space:nowrap;display:inline-block;margin-top:7px;padding:4px 11px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.14em;color:#050607;background:linear-gradient(90deg,#d8ff3d,#b6ff2e);box-shadow:0 0 18px rgba(216,255,61,.55)}',
+    '#appNotifyPanel p{margin:8px 2px 14px;color:#d5d9e4;font-size:13px;line-height:1.5}',
+    '.an-ctl{margin-left:auto;align-self:flex-start;display:flex;gap:7px}.an-ctl button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04));color:#fff;font-size:15px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.45)}',
+    '.an-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;margin:8px 0;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px rgba(0,0,0,.35)}',
+    '.an-lab{display:flex;gap:11px;align-items:center;min-width:0}.an-ico{width:38px;height:38px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:17px;color:#050607;background:linear-gradient(145deg,#d8ff3d,#14e0c8);box-shadow:0 6px 16px rgba(20,224,200,.35),inset 0 1px 0 rgba(255,255,255,.7)}',
+    '.an-row b{display:block;font-size:14.5px}.an-row small{display:block;color:#aeb6c6;font-size:11px;margin-top:1px}',
+    '.an-sw{width:54px;height:30px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(180deg,#2b3040,#161a24);cursor:pointer;position:relative;flex:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}',
+    '.an-sw::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#c7cede 70%);transition:.2s;box-shadow:0 3px 9px rgba(0,0,0,.55)}',
+    '.an-sw[aria-checked="true"]{background:linear-gradient(90deg,#b6ff2e,#d8ff3d 55%,#14e0c8);box-shadow:0 0 18px rgba(216,255,61,.5),inset 0 1px 0 rgba(255,255,255,.7)}.an-sw[aria-checked="true"]::after{left:26px;background:radial-gradient(circle at 32% 28%,#3a4152,#050607 72%)}',
+    '.an-btn{width:100%;margin-top:12px;padding:15px;border:0;border-radius:18px;background:linear-gradient(180deg,#eaff7a,#d8ff3d 45%,#8fe81e);color:#050607;font-weight:900;font-size:15.5px;cursor:pointer;box-shadow:0 14px 34px rgba(182,255,46,.35),inset 0 1px 0 rgba(255,255,255,.85)}',
+    '.an-btn.alt{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));color:#f7f8f2;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.4)}',
+    '#anStatus{font-size:12px;color:#14e0c8;margin-top:12px;min-height:16px;font-weight:700}',
+    '@media(max-width:520px){#appNotifyPanel{bottom:118px;max-height:calc(100dvh - 136px);padding:16px 14px 14px}.an-orb{width:62px;height:62px}#appNotifyPanel h3{font-size:21px}.an-chip{font-size:8.5px;padding:3px 8px}#appNotifyPanel p{margin:6px 2px 8px;font-size:12px}.an-row{padding:8px 10px;margin:6px 0}.an-ico{width:32px;height:32px;border-radius:11px}.an-btn{padding:12px;margin-top:9px}}',
+    '#anReceipts{font-size:11px;color:#9aa1af;margin-top:6px;line-height:1.7;word-break:break-word}'
   ].join('');
   document.head.appendChild(css);
   var bell = document.createElement('button');
   bell.id = 'appNotifyBell'; bell.type = 'button'; bell.setAttribute('aria-label', APP + ' notifications');
-  bell.innerHTML = '&#128276;<span class="dot"></span>';
+  bell.innerHTML = '<span class="dot"></span>';
   var panel = document.createElement('section');
   panel.id = 'appNotifyPanel'; panel.setAttribute('aria-label', APP + ' notification center');
-  panel.innerHTML = '<h3>' + APP + ' Notifications</h3><p>Alerts for tasks, trading, news, team and system — only what you allow, per app.</p>' +
-    CATS.map(function(c){ return '<div class="an-row"><span>'+c[1]+'</span><button type="button" class="an-sw" role="switch" data-cat="'+c[0]+'" aria-checked="'+!!state[c[0]]+'" aria-label="'+c[1]+'"></button></div>'; }).join('') +
-    '<button type="button" class="an-btn" id="anEnable">Enable notifications</button>' +
+  panel.innerHTML = '<div class="an-head"><img class="an-orb" src="/images/orb-fuller-eye.jpg" alt=""><div><h3>' + APP + '<br>Notifications</h3><span class="an-chip">CRYSTAL EYE · WATCHING</span></div><div class="an-ctl"><button type="button" id="anMin" aria-label="Minimize">–</button><button type="button" id="anClose" aria-label="Close">✕</button></div></div><p>Alerts for tasks, trading, news, team and system — only what you allow, per app.</p>' +
+    CATS.map(function(c){ return '<div class="an-row"><span class="an-lab"><span class="an-ico">'+ICONS[c[0]]+'</span><span><b>'+c[1]+'</b><small>'+SUBS[c[0]]+'</small></span></span><button type="button" class="an-sw" role="switch" data-cat="'+c[0]+'" aria-checked="'+!!state[c[0]]+'" aria-label="'+c[1]+'"></button></div>'; }).join('') +
+    '<button type="button" class="an-btn" id="anEnable">✓ Enable notifications</button>' +
     '<button type="button" class="an-btn alt" id="anTest">Send test notification</button>' +
     '<div id="anStatus"></div><div id="anReceipts"></div>';
   function mount(){ document.body.appendChild(bell); document.body.appendChild(panel); wire(); refresh(); }
@@ -102,6 +112,8 @@
       });
     });
     document.getElementById('anEnable').addEventListener('click', enable);
+    document.getElementById('anClose').addEventListener('click', function(){ panel.style.display='none'; });
+    document.getElementById('anMin').addEventListener('click', function(){ panel.style.display='none'; });
     document.getElementById('anTest').addEventListener('click', test);
     registerSW().then(refresh).catch(function(){});
   }
