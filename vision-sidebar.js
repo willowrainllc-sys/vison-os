@@ -10,6 +10,7 @@ var ICONS={
  'second-brain':'<path d="M12 4a4 4 0 0 1 4 4c2.4.4 4 2.3 4 4.6 0 2.8-2 4.4-4 4.4a4 4 0 0 1-8 0c-2 0-4-1.6-4-4.4C4 10.3 5.6 8.4 8 8a4 4 0 0 1 4-4z"/><path d="M12 4v16"/>',
  bots:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M8.5 13h.01M15.5 13h.01M9 16.5h6"/>',
  agents:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+ skills:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
  browser:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/>',
  code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
  connectors:'<path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/>',
@@ -23,8 +24,8 @@ var ICONS={
  metrics:'<path d="M5 20V11M12 20V4M19 20v-7"/>',
  'news-live':'<rect x="3" y="6" width="14" height="12" rx="2.5"/><path d="M17 10.5l4-2.5v8l-4-2.5"/><circle cx="10" cy="12" r="2.2"/>',
  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'};
-var SLUGS=['overview','all-systems','team','studio','second-brain','bots','agents','browser','code','connectors','tasks','trading','stores','content','towers','location','live-log','metrics','news-live','settings'];
-var GROUPS={0:'Command',4:'Brain + Agents',11:'Work',15:'Comms',18:'System'};
+var SLUGS=['overview','all-systems','team','studio','second-brain','bots','agents','skills','browser','code','connectors','tasks','trading','stores','content','towers','location','live-log','metrics','news-live','settings'];
+var GROUPS={0:'Command',4:'Brain + Agents',12:'Work',16:'Comms',19:'System'};
 function build(){
  var nav=document.getElementById('nav');if(!nav||nav.dataset.polished)return;
  nav.dataset.polished='1';
