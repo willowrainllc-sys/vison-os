@@ -22,7 +22,7 @@ function pctCls(v){return v==null?'vt-dim':v>=0?'vt-up':'vt-dn'}
 function ageStr(ts){if(!ts)return'—';var s=Math.max(0,(Date.now()-ts)/1000);
  if(s<60)return Math.floor(s)+'s';if(s<3600)return Math.floor(s/60)+'m';
  if(s<86400)return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m';return Math.floor(s/86400)+'d'}
-function timeCT(d){return new Date(d).toLocaleTimeString('en-US',{hour12:false,timeZone:'America/Chicago'})+' CT'}
+function timeCT(d){var dt=new Date(d==null?Date.now():d);if(isNaN(dt))dt=new Date();return dt.toLocaleTimeString('en-US',{hour12:false,timeZone:'America/Chicago'})+' CT'}
 
 var state={coins:[],byMint:{},tab:'movers',sel:null,selKind:'coin',tf:'5m',
  ind:{ma:true,bb:true,fib:true,vprof:true,rsi:false,vol:true},draw:'none',activeSlot:0,layout:4,bottomTab:'screener',replay:false,replayIdx:0,replayTimer:null,news:[],drawings:[],fetchedAt:null,sourceNote:'',
@@ -768,7 +768,7 @@ async function fetchSlotCandles(sl){
    var j=await r.json();sl.candles=j.candles||[];
    var m=j.meta||{};
    if(sl.kind==='stock')state.stocks[sl.sym]={price:m.regularMarketPrice,chg:m.regularMarketChangePercent};
-   sl.meta='Yahoo chart · '+sl.sym+' · '+timeCT(j.fetched_at);
+   sl.meta='Yahoo chart · '+sl.sym+' · '+timeCT(j.fetched_at||Date.now())+(sl.candles.length?'':' · no candles yet, retrying');
   }else{
    var c=state.byMint[sl.mint];
    if(!c||!c.pair){sl.meta='No pool address yet — chart seats when GeckoTerminal indexes it.';sl.candles=[];return}

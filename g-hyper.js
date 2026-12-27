@@ -7,7 +7,7 @@ function imgDir(){return '/images/g-'+(document.body.dataset.mode||mode)+'/';}
 function swapImages(){
   document.querySelectorAll('img[src*="/images/"]').forEach(function(im){
     var m=im.getAttribute('src').match(/\/images\/(?:g-(?:day|night)\/)?([\w-]+\.jpg)/);
-    if(m)im.src=imgDir()+m[1];
+    if(m&&!/crystal|sample|fuller/.test(m[1]))im.src=imgDir()+m[1];
   });
   document.querySelectorAll('[data-hy-img]').forEach(function(el){
     el.style.backgroundImage='url('+imgDir()+el.dataset.hyImg+')';

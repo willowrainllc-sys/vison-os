@@ -187,7 +187,7 @@ function render(mount){
   });
 }
 function mountAll(){
-  render(document.querySelector('#w-connectors'));            // Vision deck
+  /* Vision: Connectors page mount handled by vision-live-faults.js (reachable, attached) */
   render(document.querySelector('#connectors .sheet')||document.querySelector('#connectors')); // ASI
   document.querySelectorAll('[data-saved-sites-mount]').forEach(render); // Anthony/FreeChat
 }

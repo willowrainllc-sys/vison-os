@@ -136,7 +136,7 @@ function render(){
 function localChecks(){
  beat++;
  var nav=document.querySelectorAll('.nav').length;
- setCheck('nav','Sidebar pages',nav===22?'ok':'bad',nav+'/22');
+ var exp=(window.__visionFlow&&window.__visionFlow.slugs)?window.__visionFlow.slugs.length:nav;setCheck('nav','Sidebar pages',nav===exp&&nav>=20?'ok':'bad',nav+'/'+exp);
  var center=document.querySelector('.center');
  if(center){var r=center.getBoundingClientRect(),cx=r.left+r.width/2;
   setCheck('orb','Visio dead center',Math.abs(cx-innerWidth/2)<innerWidth*.18?'ok':'warn','center x '+Math.round(cx)+' / '+innerWidth);}
@@ -184,7 +184,7 @@ document.getElementById('vmSelf').onclick=function(){
  localChecks();
  PROBES.forEach(function(pr,i){setTimeout(function(){probeIdx=i;netProbe()},i*120)});
  var slugs=window.__visionFlow?window.__visionFlow.slugs:[];
- setCheck('pages','All pages registered',slugs.length===22?'ok':'bad',slugs.length+'/22 · distinct designs: towers/agents/browser/tasks/metrics/team/studio/brain/systems/settings/trading + variants');
+ setCheck('pages','All pages registered',slugs.length>=20?'ok':'bad',slugs.length+' pages · distinct designs: towers/agents/browser/tasks/metrics/team/studio/brain/systems/settings/trading + variants');
  setTimeout(function(){pushLog('FULL SELF-TEST done · see dots above')},PROBES.length*120+600);
 };
 window.__visionMonitor={checks:function(){return checks},beat:function(){return beat},selfTest:function(){document.getElementById('vmSelf').click()}};

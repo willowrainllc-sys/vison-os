@@ -1,0 +1,88 @@
+/* LIVE FAULTS FIX 2026-12-26 19:47 — loaded LAST.
+   Floating stack, sidebar cutoff, white-on-white day pages, split headings,
+   plugins duplicate overflow, trading black chart. Our palette kept. */
+
+/* --- sidebar: full height, scrollable, readable in BOTH modes --- */
+.app{height:100dvh!important}
+.side{height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;
+ overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;
+ background:linear-gradient(165deg,rgba(24,16,52,.94),rgba(5,6,7,.96) 55%,rgba(10,24,20,.94))!important}
+body[data-mode="day"] .side{background:linear-gradient(165deg,rgba(24,16,52,.94),rgba(5,6,7,.96) 55%,rgba(10,24,20,.94))!important}
+.side .nav{color:#e9e4ff!important;padding:5px 8px!important}
+body[data-mode="day"] .side .nav{color:#e9e4ff!important}
+body[data-mode="day"] .side .nav i svg{stroke:#eaffb0!important}
+body[data-mode="day"] .side .nav-group{color:#b79cff!important}
+body[data-mode="day"] .side .logo b{background:linear-gradient(92deg,#fff,#d8ff3d 45%,#22d3ee 75%,#ff2ea6)!important;-webkit-background-clip:text;background-clip:text}
+.side .nav-group{padding:9px 10px 3px!important}
+.side .lvl{position:sticky;bottom:0;background:rgba(5,6,7,.92);backdrop-filter:blur(10px)}
+@media(max-width:980px){.side{height:auto!important;max-height:46dvh!important}}
+
+/* --- floating stack: ONE dock column bottom-right, no overlaps --- */
+#visionVoiceChip{bottom:12px!important;right:12px!important;max-width:min(420px,calc(100vw - 24px))!important;z-index:80!important}
+.vu-bar{bottom:56px!important;right:12px!important;z-index:79!important}
+#vu-fab{bottom:56px!important;right:12px!important}
+.vah-toast{top:auto!important;bottom:104px!important;right:12px!important;left:auto!important;transform:none!important;z-index:78!important}
+#appNotifyBell{bottom:150px!important;right:14px!important;z-index:77!important}
+body.vision-page-open .vah-toast,body.vision-page-open #appNotifyBell{display:none!important}
+/* help/unison drawers: single, capped, never stack over each other */
+.vu-drawer,#vgPopup{max-height:min(76dvh,700px)!important}
+body.vu-open #vgPopup{display:none!important}
+
+/* --- day mode inner pages: dark text on ultra-white, no white-on-white --- */
+body[data-mode="day"] #pageView{color:#14102a!important}
+body[data-mode="day"] #pageView h1,body[data-mode="day"] #pageView h2,body[data-mode="day"] #pageView h3,
+body[data-mode="day"] #pageView b,body[data-mode="day"] #pageView strong{color:#14102a!important}
+body[data-mode="day"] #pageView p,body[data-mode="day"] #pageView small,body[data-mode="day"] #pageView li,
+body[data-mode="day"] #pageView span,body[data-mode="day"] #pageView div{color:#2b3a52}
+body[data-mode="day"] #pageView .pv-head h1{color:#14102a!important}
+body[data-mode="day"] #pageView .pv-head h1 b{color:#6d28ff!important}
+body[data-mode="day"] #pageView .dp,body[data-mode="day"] #pageView .pv-card,
+body[data-mode="day"] #pageView .ag-card,body[data-mode="day"] #pageView .hy-person{
+ background:linear-gradient(160deg,#ffffff,#eef2f8)!important;color:#14102a!important;border-color:#dde5f0!important}
+body[data-mode="day"] #pageView .ag-card b{color:#14102a!important}
+body[data-mode="day"] #pageView .ag-card small{color:#5f718c!important}
+body[data-mode="day"] #pageView .pv-status,body[data-mode="day"] #pageView .st{color:#14102a!important}
+body[data-mode="day"] #pageView button{color:#14102a}
+body[data-mode="day"] #pageView .pv-back,body[data-mode="day"] #pageView .pv-chip{background:#fff!important;color:#14102a!important}
+/* settings cards day */
+body[data-mode="day"] #pageView .vs-card,body[data-mode="day"] #pageView [class*="set-"]{color:#14102a}
+body[data-mode="day"] #pageView label{color:#14102a!important}
+/* news day */
+body[data-mode="day"] #pageView .hy-chan,body[data-mode="day"] #pageView .nl-card{background:#fff!important;color:#14102a!important}
+body[data-mode="day"] #pageView .hy-chan h4,body[data-mode="day"] #pageView .hy-headlines a{color:#14102a!important}
+/* dark hero bands keep light text */
+#pageView .vs-hero,#pageView .vs-hero *,#pageView .vpl-hero,#pageView .vpl-hero *{color:#f7f8f2}
+#pageView .vs-hero h2,#pageView .vpl-hero h2{color:#fff!important}
+
+/* --- split headings: never break words, clamp size --- */
+#pageView h1,#pageView h2{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;
+ white-space:normal!important;text-wrap:balance}
+#pageView .pv-head h1{font-size:clamp(26px,3.4vw,44px)!important;line-height:1.05!important}
+#pageView h2{font-size:clamp(20px,2.6vw,34px)!important;line-height:1.1!important}
+
+/* --- plugins: attached in page only, no overflow stack --- */
+#w-connectors .vpl{display:none!important}
+#pageView .vpl{position:relative!important;overflow:hidden!important;max-width:100%!important}
+.vpl-sheet{position:absolute!important;inset:0!important;z-index:30!important}
+.vpl-sheet:not(.open){display:none!important}
+.saved-sites-panel{max-width:100%!important;overflow:hidden}
+#w-connectors .saved-sites-panel{display:none!important}
+
+/* --- trading charts: never black void in day, visible empty state --- */
+body[data-mode="day"] .vt-pane,body[data-mode="day"] .vt-lwwrap,body[data-mode="day"] .vt-canvas{background:#f7f8f2!important}
+.vt-lwwrap{min-height:272px}
+.vt-pane .vt-empty{position:absolute;inset:38px 0 0;display:grid;place-items:center;
+ color:#5a6472;font:700 13px system-ui;text-align:center;padding:16px;pointer-events:none}
+body[data-mode="night"] .vt-pane .vt-empty{color:#8a93a6}
+
+/* --- broken images: no broken-icon boxes --- */
+img.vf-imgfail{object-fit:cover;background:linear-gradient(150deg,#241048,#050607 60%,#0a2420)}
+
+/* round 2 visual */
+.side .logo b{background:none!important;-webkit-background-clip:initial!important;color:#fff!important}
+.side #visionWakePill,.side #vgToggle{position:static!important}
+body[data-mode="day"] #pageView .pv-head h1{color:#14102a!important;text-shadow:none!important}
+#pageView .vs-hero h2,#pageView .vs-hero h2 b,#pageView .vs-hero p{color:#fff!important}
+#pageView .lb-title,#pageView [class*="lb-"] h2{white-space:nowrap!important;font-size:clamp(22px,2.4vw,34px)!important}
+.vt-pane .vt-empty{z-index:5;background:rgba(247,248,242,.92)}
+body[data-mode="night"] .vt-pane .vt-empty{background:rgba(5,6,7,.92)}
