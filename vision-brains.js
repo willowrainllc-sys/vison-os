@@ -1,7 +1,7 @@
 /* Vision BRAINS page — Anthony 2026-12-26 20:28 CST:
    "My second brain is now my third from before. I want all the best brains
    on the brain page with the image of their logo and their brains info."
-   Hierarchy: 1 VISIO core · 2 KHOJ headless (new second brain) ·
+   Hierarchy: 1 VISIO core · 2 MEMORY ENGINE headless (new second brain) ·
    3 VISION MEMORY VAULT (the old second brain, now third) + full roster
    of the best brains, each with logo image, info, status and wiring.
    Dark onyx render, Anthony palette, fuller-eye standard. Logos: embedded
@@ -81,21 +81,21 @@ var CORE=[
   info:'Orb agent and main handler. Talks, executes, routes every task to the right brain, tool and tower — receipts, never echo.',
   chips:[['on','EXECUTION WIRED'],['','FULLER-EYE STANDARD'],['','MAN VOICE · HEY VISIO']],
   wire:'Front door for everything below: local router first, brain split (clean chat lane / uncensored execution lane), backend silent.'},
- {rank:'BRAIN 2 · NEW SECOND BRAIN',name:'Khoj',mark:'lantern',c1:'#ffb020',c2:'#ff7a18',
+ {rank:'BRAIN 2 · NEW SECOND BRAIN',name:'Vision Memory Engine',mark:'lantern',c1:'#ffb020',c2:'#ff7a18',
   info:'Personal AI second brain, headless backend: any LLM, knowledge index (Markdown/PDF/Word/Notion/GitHub/images/web), research loops, custom agents + MCP, automations, voice.',
-  chips:[['owed','SEAT OWED · DOCKER :42110'],['','AGPL-3.0 SEPARATE SERVICE'],['','OBSIDIAN FORCE SYNC']],
-  wire:'Bridge wired owner-only (/api/status?brain=vision). Seat: Khoj docker on gen-x/AWS + KHOJ_BASE_URL/KHOJ_API_KEY secure env. Until then honest Vision-memory fallback, labeled.'},
+  chips:[['owed','SEAT OWED · DOCKER :42110'],['','HEADLESS BACKEND'],['','VAULT FORCE SYNC']],
+  wire:'Bridge wired owner-only (/api/status?brain=vision). Seat: memory-engine service on gen-x/AWS + memory-engine secure env (backend names in seat report). Until then honest Vision-memory fallback, labeled.'},
  {rank:'BRAIN 3 · WAS SECOND, NOW THIRD',name:'Vision Memory Vault',mark:'crystal',c1:'#8b3dff',c2:'#22d3ee',
   info:'The old second brain: memory + topic files, strategy OS, client vault, ideas/sparks, team-synced sanitized bridge (16 items).',
   chips:[['on','LIVE · SEARCHABLE'],['','TEAM-SYNCED'],['','NO SECRETS IN BRIDGE']],
-  wire:'Feeds Khoj index + Visio answers today; durable DB seat still owed (in-memory index labeled durable:false).'}
+  wire:'Feeds the memory-engine index + Visio answers today; durable DB seat still owed (in-memory index labeled durable:false).'}
 ];
 /* status: on=wired/live · owed=seat owed · spend=spend-ack gated · cat=catalog */
 var BRAINS=[
  /* Knowledge brains */
- {cat:'KNOWLEDGE BRAINS',name:'Obsidian',mark:'crystal',c1:'#7c3aed',c2:'#c084fc',kind:'VAULT · MARKDOWN',st:'owed',info:'Local Markdown vault, graph view, community plugins. Khoj plugin Force Syncs the vault into Brain 2.',wire:'Install Khoj plugin → URL http://127.0.0.1:42110 (anonymous local) or kk- key → Force Sync.'},
+ {cat:'KNOWLEDGE BRAINS',name:'Obsidian',mark:'crystal',c1:'#7c3aed',c2:'#c084fc',kind:'VAULT · MARKDOWN',st:'owed',info:'Local Markdown vault, graph view, community plugins. vault-sync plugin Force Syncs the vault into Brain 2.',wire:'Install vault-sync plugin → URL http://127.0.0.1:42110 (anonymous local) or kk- key → Force Sync.'},
  {cat:'KNOWLEDGE BRAINS',name:'Notion',domain:'notion.so',kind:'WORKSPACE · DOCS',st:'owed',info:'Pages, databases, wikis. Brain index ingests Notion pages beside notes and repos.',wire:'NOTION_API_KEY secure env → Index tab → INDEX NOTION. Seat owed.'},
- {cat:'KNOWLEDGE BRAINS',name:'Logseq',mark:'nodes',c1:'#14e0c8',c2:'#22d3ee',kind:'OUTLINER · GRAPH',st:'cat',info:'Open-source outliner, daily journal, block graph. Markdown/Org files index straight into Khoj/Vision.',wire:'Point index at Logseq graph folder (Markdown) — no plugin needed.'},
+ {cat:'KNOWLEDGE BRAINS',name:'Logseq',mark:'nodes',c1:'#14e0c8',c2:'#22d3ee',kind:'OUTLINER · GRAPH',st:'cat',info:'Open-source outliner, daily journal, block graph. Markdown/Org files index straight into Vision.',wire:'Point index at Logseq graph folder (Markdown) — no plugin needed.'},
  {cat:'KNOWLEDGE BRAINS',name:'Anytype',mark:'cube',c1:'#ff2ea6',c2:'#8b3dff',kind:'LOCAL-FIRST · OBJECTS',st:'cat',info:'Local-first object workspace, encrypted sync, graph of types and relations.',wire:'Export Markdown → brain index ingest.'},
  {cat:'KNOWLEDGE BRAINS',name:'Capacities',mark:'grid',c1:'#22d3ee',c2:'#8b3dff',kind:'OBJECT NOTES',st:'cat',info:'Object-based notes with calendar and media libraries, clean daily capture.',wire:'Export/API → index ingest when seated.'},
  {cat:'KNOWLEDGE BRAINS',name:'Tana',mark:'spark',c1:'#d8ff3d',c2:'#14e0c8',kind:'SUPERTAGS · AI NODES',st:'cat',info:'Supertag knowledge graph with AI fields and voice capture.',wire:'Export → index; supertags map to brain kinds.'},
@@ -107,14 +107,14 @@ var BRAINS=[
  {cat:'KNOWLEDGE BRAINS',name:'GitHub',domain:'github.com',kind:'REPOS · CODE BRAIN',st:'on',info:'Every repo is knowledge: code, issues, docs. Brain indexes owner/repo files on demand.',wire:'Index tab → GitHub owner/repo. Vision/big-three repos private, originals stay private.'},
  /* Memory engines */
  {cat:'MEMORY ENGINES',name:'Mem0',mark:'rings',c1:'#8b3dff',c2:'#22d3ee',kind:'AGENT MEMORY LAYER',st:'cat',info:'Long-term memory layer for agents: extract, store, recall user facts across sessions.',wire:'Candidate durable memory store behind Visio; self-host or API key seat.'},
- {cat:'MEMORY ENGINES',name:'Letta (MemGPT)',mark:'cube',c1:'#ff7a18',c2:'#ffb020',kind:'STATEFUL AGENTS',st:'cat',info:'Stateful agents with core/archival memory tiers and self-editing context.',wire:'Self-host service beside Khoj; Visio routes long-memory agents to it.'},
+ {cat:'MEMORY ENGINES',name:'Letta (MemGPT)',mark:'cube',c1:'#ff7a18',c2:'#ffb020',kind:'STATEFUL AGENTS',st:'cat',info:'Stateful agents with core/archival memory tiers and self-editing context.',wire:'Self-host service beside the memory engine; Visio routes long-memory agents to it.'},
  {cat:'MEMORY ENGINES',name:'LlamaIndex',mark:'llama',c1:'#ff2ea6',c2:'#8b3dff',kind:'RAG FRAMEWORK',st:'cat',info:'Data framework for LLM apps: loaders, indexes, query engines over private data.',wire:'Python service on tower for heavy ingest; Vision index already covers light lane.'},
  {cat:'MEMORY ENGINES',name:'LangChain / LangGraph',mark:'parrot',c1:'#14e0c8',c2:'#d8ff3d',kind:'AGENT GRAPHS',st:'cat',info:'Agent orchestration graphs, tools, memory and tracing (LangSmith).',wire:'Optional graph lane for multi-step research; receipts stay in Vision.'},
  {cat:'MEMORY ENGINES',name:'Supabase pgvector',domain:'supabase.com',kind:'VECTOR DB · POSTGRES',st:'owed',info:'Postgres + pgvector embeddings — the durable home for the brain index.',wire:'Supabase connected; seat table + embeddings job, flip durable:true.'},
  {cat:'MEMORY ENGINES',name:'Qdrant',mark:'spark',c1:'#ff2ea6',c2:'#ff7a18',kind:'VECTOR SEARCH',st:'cat',info:'Rust vector database, fast filtered similarity search, self-hostable.',wire:'Docker on tower if index outgrows pgvector.'},
  {cat:'MEMORY ENGINES',name:'Weaviate',mark:'nodes',c1:'#14e0c8',c2:'#8b3dff',kind:'VECTOR DB · HYBRID',st:'cat',info:'Vector + keyword hybrid search with modules for embeddings and RAG.',wire:'Self-host candidate; hybrid search mirrors brain search.'},
  {cat:'MEMORY ENGINES',name:'Pinecone',mark:'pine',c1:'#14e0c8',c2:'#22d3ee',kind:'MANAGED VECTORS',st:'spend',info:'Managed vector database, serverless indexes at scale.',wire:'Paid lane — spend ack before any key seats.'},
- {cat:'MEMORY ENGINES',name:'Chroma',mark:'rings',c1:'#ffb020',c2:'#ff2ea6',kind:'EMBEDDINGS DB',st:'cat',info:'Open-source embeddings database, simple local-first RAG store.',wire:'Local tower service candidate for Khoj-side vectors.'},
+ {cat:'MEMORY ENGINES',name:'Chroma',mark:'rings',c1:'#ffb020',c2:'#ff2ea6',kind:'EMBEDDINGS DB',st:'cat',info:'Open-source embeddings database, simple local-first RAG store.',wire:'Local tower service candidate for memory-engine vectors.'},
  /* Model brains */
  {cat:'MODEL BRAINS',name:'Ollama · gen-x 9B',domain:'ollama.com',kind:'OWN-HOST · UNCENSORED LANE',st:'owed',info:'Own-host exact 9B (eriktonon/deepseek-v4.1-flash-1017, CPU) — the uncensored execution brain. Not 763B, never relabeled.',wire:'Permanent funnel owed: Lenovo Tailscale + Ollama tray, seat OWN_OLLAMA_BASE_URL/token x4.'},
  {cat:'MODEL BRAINS',name:'Jan',mark:'eye',c1:'#22d3ee',c2:'#14e0c8',kind:'LOCAL AI DESKTOP',st:'cat',info:'Free open-source local AI chat, offline models, OpenAI-compatible local API.',wire:'OPENAI_COMPAT_BASE_URL lane in brain registry — seat when running.'},
@@ -124,7 +124,7 @@ var BRAINS=[
  {cat:'MODEL BRAINS',name:'Gemini',domain:'ai.google.dev',kind:'CLOUD LLM · NANO BANANA',st:'spend',info:'Gemini + Nano Banana image brain. AI Pro is browser lane only — no API credits.',wire:'GEMINI_API_KEY + spend ack for API; Pro Flow/Gemini app manual lane tracked.'},
  {cat:'MODEL BRAINS',name:'DeepSeek',domain:'deepseek.com',kind:'CLOUD LLM',st:'spend',info:'Strong cheap reasoning/chat models, OpenAI-compatible API.',wire:'DEEPSEEK_API_KEY + BRAIN_PAID_ACK=1 — spend ack gated.'},
  {cat:'MODEL BRAINS',name:'Groq',domain:'groq.com',kind:'FAST INFERENCE',st:'cat',info:'LPU inference — very fast open-model chat lane.',wire:'Free-tier key seat candidate for basic chat speed.'},
- {cat:'MODEL BRAINS',name:'OpenRouter',domain:'openrouter.ai',kind:'MODEL ROUTER · FREE ONLY',st:'owed',info:'Free models only wired: openrouter/free + :free variants, $0 (20/min, 50/day on $0 account). Keys vision os api + ultron api exist, $0.000 never used.',wire:'OPENROUTER_API_KEY secure env x4. Paid model/fallback hard-blocked unless BRAIN_PAID_ACK=1 + OPENROUTER_ALLOW_PAID=1.'},
+ {cat:'MODEL BRAINS',name:'OpenRouter',domain:'openrouter.ai',kind:'MODEL ROUTER · FREE ONLY',st:'owed',info:'Free models only wired: openrouter/free + :free variants, $0 (20/min, 50/day on $0 account). Keys vision os api + spare key exist, $0.000 never used.',wire:'OPENROUTER_API_KEY secure env x4. Paid model/fallback hard-blocked unless BRAIN_PAID_ACK=1 + OPENROUTER_ALLOW_PAID=1.'},
  {cat:'MODEL BRAINS',name:'Together AI',domain:'together.ai',kind:'OPEN MODELS API',st:'spend',info:'Open-model inference + fine-tuning API.',wire:'No free API verified — spend ack gated.'},
  /* Capture + research */
  {cat:'CAPTURE + RESEARCH',name:'Granola',domain:'granola.ai',kind:'MEETING NOTES AI',st:'cat',info:'AI meeting notes that enhance your own notes from call audio.',wire:'Export notes → brain index.'},
@@ -148,14 +148,14 @@ function render(){
      &&(!query||(b.name+' '+b.kind+' '+b.info).toLowerCase().indexOf(query)>=0);});
  var html='<div class="br-hero"><div class="br-crumb">VISION · MASTER COMMAND OS · BRAIN PAGE</div>'
   +'<h1>ALL THE BEST BRAINS</h1><div class="br-sub">Second brain is now third: <b style="color:#d8ff3d">Visio</b> runs the show, '
-  +'<b style="color:#ffb020">Khoj</b> is the new second brain headless in the backend, and the old '
+  +'<b style="color:#ffb020">Vision Memory Engine</b> is the new second brain headless in the backend, and the old '
   +'<b style="color:#22d3ee">Vision Memory Vault</b> drops to third — with every best brain below it, logo, info, status and wiring. Tap a card for its wiring.</div>'
   +'<div class="br-core">'+CORE.map(function(c){
      return '<div class="br-corecard"><div class="br-rank">'+esc(c.rank)+'</div><div class="br-logoplate">'+logo(c)+'</div>'
       +'<h2>'+esc(c.name)+'</h2><p>'+esc(c.info)+'</p>'
-      +c.chips.map(function(ch){return '<span class="chip '+ch[0]+'"'+(c.name==='Khoj'&&ch[1].indexOf('SEAT')===0?' id="khojChip"':'')+'>'+esc(ch[1])+'</span>'}).join('')
+      +c.chips.map(function(ch){return '<span class="chip '+ch[0]+'"'+(c.name==='Vision Memory Engine'&&ch[1].indexOf('SEAT')===0?' id="memoryChip"':'')+'>'+esc(ch[1])+'</span>'}).join('')
       +'<p style="color:#9fe8dc;font-size:11.5px">'+esc(c.wire)+'</p></div>'}).join('')+'</div></div>'
-  +'<div class="br-tools"><input id="brSearch" placeholder="Search brains — Khoj, memory, vector, local…" value="'+esc(query)+'">'
+  +'<div class="br-tools"><input id="brSearch" placeholder="Search brains — memory engine, vector, vector, local…" value="'+esc(query)+'">'
   +['ALL','WIRED','SEAT OWED'].concat(cats).map(function(f){
      return '<button class="br-f'+(filter===f?' act':'')+'" data-f="'+esc(f)+'">'+esc(f)+'</button>'}).join('')
   +'<span class="chip on">'+shown.length+' / '+BRAINS.length+' BRAINS</span></div>';
@@ -164,7 +164,7 @@ function render(){
    if(rows.length)html+='<div class="br-cat">'+esc(cat)+' · '+rows.length+'</div><div class="br-grid">'+rows.map(card).join('')+'</div>';
  });
  if(!shown.length)html+='<div class="br-foot">No brains match — clear the search.</div>';
- html+='<div class="br-foot"><b>Honest seat list:</b> Khoj docker + env, Obsidian Force Sync, Notion key, Ollama permanent funnel, '
+ html+='<div class="br-foot"><b>Honest seat list:</b> memory-engine service + env, Obsidian Force Sync, Notion key, Ollama permanent funnel, '
   +'Supabase pgvector durable index, HF app env x4. Paid model brains stay spend-ack gated. Nothing here is claimed live until its receipt lands — hourly test lane verifies.</div>';
  return '<div id="brainsPage">'+html+'</div>';
 }
@@ -175,11 +175,11 @@ function wire(){
    b.onclick=function(){filter=b.getAttribute('data-f');refresh()}});
  document.querySelectorAll('#brainsPage .br-card').forEach(function(c){
    c.onclick=function(){c.classList.toggle('open')}});
- /* Live Khoj seat check — honest chip flip only on real health. */
+ /* Live Vision Memory Engine seat check — honest chip flip only on real health. */
  fetch('/api/status?brain=vision&action=health').then(function(r){return r.json()}).then(function(j){
-   var chip=document.getElementById('khojChip');if(!chip)return;
+   var chip=document.getElementById('memoryChip');if(!chip)return;
    var seated=j&&j.khoj_headless&&j.khoj_headless.seated;
-   if(seated){chip.className='chip on';chip.textContent='KHOJ HEADLESS SEATED';}
+   if(seated){chip.className='chip on';chip.textContent='MEMORY ENGINE SEATED';}
  }).catch(function(){});
 }
 function refresh(keepFocus){

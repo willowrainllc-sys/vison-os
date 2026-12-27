@@ -101,7 +101,9 @@ footer{padding:30px;text-align:center;color:#a9ad9e}footer a{color:#dfe3d6}
 .mcpstrip code,.honest code,.verify code{overflow-wrap:anywhere;word-break:break-word}
 main,.stats{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body><div class="bg"></div>
+</style><link rel="stylesheet" href="/vision-hitech.css?v=hitech-2130">
+<link rel="stylesheet" href="/vision-widget-bg.css?v=wbg-2149">
+</head><body><div class="bg"></div>
 <nav><a class="brand" href="/"><span class="v">V</span><span>VISION<small>AGENT OS</small></span></a>
 <div class="links"><a href="#product">Product</a><a href="#agents">Agents</a><a href="#connectors">Connectors</a><a href="/connector-docs">Docs</a><a href="#download">Changelog</a><a href="#download">Pricing</a></div>
 <div class="navright"><span class="chip">● v2.1.0 · <b>PORTABLE</b></span><a class="chip" href="/login">Log in</a><a class="get" href="#download">Get Vision →</a><a class="search" href="/owner?next=/command" aria-label="Open command deck">⌕ ⌘K</a></div></nav>
@@ -199,7 +201,7 @@ const GUIDE=[[/download|install|get vision|windows|mac|linux|android|iphone|apk/
 [/trading|pump|memecoin|ledger|wallet|bitcoin|phantom/i,'Vision Trading: live pump.fun/DexScreener charts, Ledger rug/signal scan, Visio Guardian stops bad plays, wallets connect per-user (keys never leave your wallet). Paper first — real trades need funded wallet + exact approval + risk limits.'],
 [/connector|gmail|github|google|login|sign in/i,'Vision seeds 125+ connectors with real logos; each user signs in with their own Google/GitHub/Firebase phone code and grants their own accounts. Owner deck stays owner-only — public chat never enters it.'],
 [/what (can|do)|who are you|visio|vision/i,'I am Visio, the orb agent of Vision — Anthony\'s agent harness/master command. I run browsers, tasks, trading, studio video, connectors and team lanes, with Allow/Deny gates (Ask only for money).'],
-[/studio|video|comfy|content/i,'Vision Studio edits video in-browser (timeline/captions/mixer) with ComfyUI generation behind it on our own GPU lanes — no weekly generation cap.'],
+[/studio|video|comfy|content/i,'Vision Studio edits video in-browser (timeline/captions/mixer) with Studio Engine generation behind it on our own GPU lanes — no weekly generation cap.'],
 [/privacy|safe|secure|data/i,'Public chat is inline only and never opens the owner system. Sessions are per-user, secrets stay in Secure Vault/official grants, never in chat.']];
 function guideAnswer(v){for(const [re,a] of GUIDE)if(re.test(v))return a;return null}
 document.getElementById('askform').addEventListener('submit',async e=>{e.preventDefault();
@@ -211,4 +213,5 @@ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),25000);const r=aw
 const j=await r.json();out.textContent=(j.result&&j.result.content&&j.result.content[0]&&j.result.content[0].text)||'Vision did not answer right now. No fallback faked.';}
 catch(_){out.textContent='Visio engine unreachable right now (own-host tunnel down — permanent funnel owed). No fallback faked. Try: download, trading, connectors, price — I answer those instantly.'}});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();location.href='/owner?next=/command';}});
-</script><script src="/vision-isolation.js"></script><script src="/vision-inapp.js"></script><script src="vision-orb-eye.js" defer></script><script src="brand-logos.js"></script><script>document.querySelectorAll("img[data-domain]").forEach(function(i){var u=window.BrandLogos&&BrandLogos.forDomain(i.dataset.domain);if(u){i.src=u;i.classList.remove("inv")}})</script><link rel="stylesheet" href="/vision-sample.css"><link rel="stylesheet" href="/vision-ours.css"><script src="/vision-agent.js"></script><script src="/vision-voice.js"></script><script src="/app-notify.js" data-app="Vision" defer></script></body></html>
+</script><script src="/vision-isolation.js"></script><script src="/vision-inapp.js"></script><script src="vision-orb-eye.js" defer></script><script src="brand-logos.js"></script><script>document.querySelectorAll("img[data-domain]").forEach(function(i){var u=window.BrandLogos&&BrandLogos.forDomain(i.dataset.domain);if(u){i.src=u;i.classList.remove("inv")}})</script><link rel="stylesheet" href="/vision-sample.css"><link rel="stylesheet" href="/vision-ours.css"><script src="/vision-agent.js"></script><script src="/vision-voice.js"></script><script src="/app-notify.js" data-app="Vision" defer></script><script src="/vision-widget-bg.js?v=wbg-2149" defer></script>
+</body></html>

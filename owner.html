@@ -46,7 +46,9 @@ details{margin-top:14px}
 summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:650;padding:8px 2px;text-align:center;list-style:none}
 summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:reduce){.bg,.glow{animation:none}}
-</style></head><body>
+</style><link rel="stylesheet" href="/vision-hitech.css?v=hitech-2130">
+<link rel="stylesheet" href="/vision-widget-bg.css?v=wbg-2149">
+</head><body>
 <div class=bg aria-hidden=true></div><div class=glow aria-hidden=true></div><div class=shade aria-hidden=true></div>
 <button id=mode type=button aria-label="Switch day / night">☀ Day</button>
 <main>
@@ -169,4 +171,5 @@ $('pcform').addEventListener('submit',async e=>{e.preventDefault();say('Checking
   if(r.ok&&j.ok)location.href=next;
   else say(j.hint||'Invalid passcode.','err');});
 refresh();
-</script><script src="/app-notify.js" data-app="Vision" defer></script></body></html>
+</script><script src="/app-notify.js" data-app="Vision" defer></script><script src="/vision-widget-bg.js?v=wbg-2149" defer></script>
+</body></html>

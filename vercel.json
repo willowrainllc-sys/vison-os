@@ -16,6 +16,19 @@
  },
  "headers": [
   {
+   "source": "/checkout",
+   "headers": [
+    {
+     "key": "Permissions-Policy",
+     "value": "payment=(self \"https://js.stripe.com\" \"https://hooks.stripe.com\")"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "no-store"
+    }
+   ]
+  },
+  {
    "source": "/(owner|login|workspace)",
    "headers": [
     {
@@ -89,6 +102,10 @@
   }
  ],
  "rewrites": [
+  {
+   "source": "/api/stripe-webhook",
+   "destination": "/api/status?pay=1&action=webhook"
+  },
   {
    "source": "/api/notify",
    "destination": "/api/status?notify=1"
