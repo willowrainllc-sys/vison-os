@@ -28,7 +28,9 @@ html[data-mode=day] .primary{background:#101013;color:#d8ff3d;border-color:#1010
 .home{position:fixed;top:16px;left:16px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.12em}
 .home b{color:var(--accent)}
 h2{font-size:16px;margin:20px 0 10px}
-</style></head><body>
+</style><link rel="stylesheet" href="/vision-hitech.css?v=hitech-2130">
+<link rel="stylesheet" href="/vision-widget-bg.css?v=wbg-2149">
+</head><body>
 <a class=home href=/>VISION <b>●</b></a>
 <button id=mode type=button aria-label="Switch day / night">☀ Day</button>
 <main>
@@ -84,4 +86,5 @@ async function load(){
 $('logout').onclick=async()=>{await post('logout');location.href='/login';};
 $('logoutall').onclick=async()=>{await post('logout-all');location.href='/login';};
 load();
-</script><script src="/vision-isolation.js"></script><link rel="stylesheet" href="/vision-sample.css"><link rel="stylesheet" href="/vision-ours.css"><script src="/vision-orb-crystal.js" defer></script><script src="/vision-agent.js"></script><script src="/vision-voice.js"></script><script src="/app-notify.js" data-app="Vision" defer></script></body></html>
+</script><script src="/vision-isolation.js"></script><link rel="stylesheet" href="/vision-sample.css"><link rel="stylesheet" href="/vision-ours.css"><script src="/vision-orb-crystal.js" defer></script><script src="/vision-agent.js"></script><script src="/vision-voice.js"></script><script src="/app-notify.js" data-app="Vision" defer></script><script src="/vision-widget-bg.js?v=wbg-2149" defer></script>
+</body></html>
