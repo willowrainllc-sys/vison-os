@@ -1,0 +1,164 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Vision — Log in</title>
+<meta name=description content="Log in to Vision with Google, GitHub, or a Firebase phone code. Your session and data stay yours.">
+<link rel=icon href=/images/vision-lime-512.png>
+<style>
+:root{--bg:#070708;--card:#101013;--text:#f5f5f7;--muted:#b9b9c0;--line:rgba(216,255,61,.35);--accent:#d8ff3d;--on-accent:#0a0a0a;--field:#0b0b0d;--err:#ffb4b4;--ok:#d8ff3d}
+html[data-mode=day]{--bg:#f7f7f5;--card:#ffffff;--text:#101013;--muted:#4b4b52;--line:rgba(20,20,20,.18);--accent:#4d7c0f;--field:#ffffff;--err:#b3261e;--ok:#4d7c0f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100%,440px);text-align:center}
+.orb-wrap{display:grid;place-items:center;margin:0 auto 18px}
+.orb{position:relative;width:92px;height:92px;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 38px rgba(216,255,61,.5),inset 0 0 26px rgba(216,255,61,.35);display:grid;place-items:center;font-size:34px;color:var(--accent)}
+.orb::before,.orb::after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%;inset:-14px;transform:rotateX(68deg)}
+.orb::after{inset:-22px;transform:rotateY(68deg);opacity:.6}
+h1{margin:0;letter-spacing:.14em;font-size:30px}h1 b{color:var(--accent)}
+.sub{color:var(--muted);line-height:1.55;margin:10px 0 22px}
+.card{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card);box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:left}
+.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn img,.btn svg{width:22px;height:22px;flex:none}
+html:not([data-mode=day]) .gh{filter:invert(1)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 8px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);font-size:17px;margin-bottom:12px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+#code{letter-spacing:.45em;text-align:center;font-size:24px;font-weight:800}
+.primary{background:#d8ff3d;color:#0a0a0a;border-color:#d8ff3d}
+html[data-mode=day] .primary{background:#101013;color:#d8ff3d;border-color:#101013}
+#msg{min-height:24px;margin:12px 0 0;line-height:1.45}#msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
+#mode{position:fixed;top:16px;right:16px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
+.home{position:fixed;top:16px;left:16px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.12em}
+.home b{color:var(--accent)}
+#signed{display:none;text-align:center}#signed .who{font-size:19px;font-weight:800;margin:6px 0}
+</style></head><body>
+<a class=home href=/>VISION <b>●</b></a>
+<button id=mode type=button aria-label="Switch day / night">☀ Day</button>
+<main>
+  <div class=orb-wrap><div class=orb aria-hidden=true>◎</div></div>
+  <h1>VISION <b>LOGIN</b></h1>
+  <p class=sub>Your own Vision account — your session and your data stay yours, separate from every other user.</p>
+  <section class=card id=card>
+    <div id=forms>
+      <a class=btn id=google href="/api/auth/google"><svg viewBox="0 0 48 48" aria-hidden=true><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Continue with Google</a>
+      <a class=btn id=github href="/api/auth/github"><img class=gh src=/icons/brands/github.svg alt="">Continue with GitHub</a>
+      <div class=divider>or Firebase phone code</div><div id=recaptcha-container></div>
+      <form id=phoneform>
+        <label for=phone>Mobile phone number</label>
+        <input id=phone type=tel autocomplete=tel inputmode=tel placeholder="314-555-0100">
+        <button class="btn primary" id=send type=submit>Text me a 6-digit code</button>
+      </form>
+      <form id=codeform hidden>
+        <label for=code>6-digit code from the text</label>
+        <input id=code inputmode=numeric autocomplete=one-time-code maxlength=6 pattern="[0-9]{6}" placeholder="------">
+        <button class="btn primary" type=submit>Verify &amp; log in</button>
+        <button class=btn id=resend type=button>Send a new code</button>
+      </form>
+    </div>
+    <div id=signed>
+      <p class=who id=who></p>
+      <p class=sub id=via></p>
+      <a class="btn primary" id=openmine href=/workspace>Open my workspace</a>
+      <a class=btn href=/download>Get Vision / Vision Mobile</a>
+      <button class=btn id=logout type=button>Log out</button>
+      <button class=btn id=logoutall type=button>Log out everywhere</button>
+    </div>
+    <p id=msg role=alert></p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),msg=$('msg');
+(function(){try{let d=localStorage.getItem('vision-device-id');
+if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem('vision-device-id',d)}
+document.cookie='vision_device='+encodeURIComponent(d)+'; Path=/; Max-Age=31536000; Secure; SameSite=Lax';}catch(_){}})();
+function say(t,cls){msg.textContent=t||'';msg.className=cls||''}
+const modeBtn=$('mode');
+function setMode(m){document.documentElement.dataset.mode=m;modeBtn.textContent=m==='day'?'☾ Night':'☀ Day';try{localStorage.setItem('vision-mode',m)}catch(_){}}
+setMode((()=>{try{return localStorage.getItem('vision-mode')}catch(_){return null}})()||'night');
+modeBtn.onclick=()=>setMode(document.documentElement.dataset.mode==='day'?'night':'day');
+const err=new URLSearchParams(location.search).get('error');
+if(err)say('That sign-in did not finish — try again, or use the Firebase phone code.','err');
+async function post(action,data){
+  const r=await fetch('/api/auth/'+action,{method:'POST',headers:{'content-type':'application/json','x-vision-auth':'1'},body:JSON.stringify(data||{})});
+  return {r,j:await r.json().catch(()=>({}))};
+}
+async function refresh(){
+  try{
+    const s=await (await fetch('/api/auth/status')).json();
+    const p=s.providers||{};
+    for(const id of ['google','github']){
+      const mode=p[id+'_mode'];
+      if(!p[id]||!p.session){$(id).setAttribute('aria-disabled','true');$(id).style.opacity=.45;
+        $(id).addEventListener('click',e=>{e.preventDefault();say((id==='google'?'Google':'GitHub')+' login is being seated — Firebase config still needed.','err')});}
+      else if(mode==='firebase'){
+        $(id).addEventListener('click',async e=>{e.preventDefault();say('Opening '+(id==='google'?'Google':'GitHub')+'…');
+          try{const {r,j}=await fbPopup(id,'user',null);
+            if(r.ok&&j.ok){say('Logged in.','ok');location.href=j.next||'/workspace';}
+            else say(j.hint||'Sign-in did not verify — try again.','err');}
+          catch(err){say('Sign-in was cancelled or blocked — allow the popup and retry.','err');}});}
+    }
+    if(!p.phone||!p.session){$('send').disabled=true;say('Firebase phone login is being seated — check back shortly.','err');}
+    const me=await fetch('/api/auth/me');
+    if(me.ok){const j=await me.json();
+      $('forms').style.display='none';$('signed').style.display='block';
+      $('who').textContent='Signed in as '+(j.user.name||j.user.email||'Vision user');
+      $('via').textContent='via '+j.user.provider+(j.user.email?' · '+j.user.email:'');
+      if(j.owner){$('openmine').href='/command';$('openmine').textContent='Open Vision';}
+      say('','ok');}
+  }catch(_){/* status is best-effort; buttons still fail closed server-side */}
+}
+
+let fbAuth=null,fbConfirm=null,fbRecaptcha=null;
+async function fbInit(){
+  if(fbAuth)return fbAuth;
+  const r=await fetch('/api/auth/firebase-config');const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.config)throw new Error('firebase_not_seated');
+  const appMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const authMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+  const app=appMod.initializeApp(j.config);
+  fbAuth=authMod.getAuth(app);
+  try{await authMod.setPersistence(fbAuth,authMod.browserLocalPersistence);}catch(_){} // stay logged in unless logged out
+  fbAuth._signInWithPhoneNumber=authMod.signInWithPhoneNumber;
+  fbAuth._RecaptchaVerifier=authMod.RecaptchaVerifier;
+  fbAuth._signInWithPopup=authMod.signInWithPopup;
+  fbAuth._GoogleAuthProvider=authMod.GoogleAuthProvider;
+  fbAuth._GithubAuthProvider=authMod.GithubAuthProvider;
+  return fbAuth;
+}
+
+async function fbPopup(id,intent,next){
+  const auth=await fbInit();
+  const prov=id==='google'?new auth._GoogleAuthProvider():new auth._GithubAuthProvider();
+  if(id==='github')prov.addScope('user:email');
+  if(id==='google')prov.setCustomParameters({prompt:'select_account'});
+  const cred=await auth._signInWithPopup(auth,prov);
+  const idToken=await cred.user.getIdToken();
+  return post('firebase-verify',{idToken,intent,next});
+}
+function fbPhone(raw){let p=String(raw||'').replace(/[\s().-]/g,'');if(/^\d{10}$/.test(p))p='+1'+p;else if(/^1\d{10}$/.test(p))p='+'+p;return p;}
+async function fbSendCode(rawPhone){
+  const auth=await fbInit();
+  if(!fbRecaptcha)fbRecaptcha=new auth._RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'});
+  fbConfirm=await auth._signInWithPhoneNumber(auth,fbPhone(rawPhone),fbRecaptcha);
+}
+async function fbConfirmCode(code){
+  if(!fbConfirm)throw new Error('no_confirmation');
+  const cred=await fbConfirm.confirm(String(code||'').trim());
+  return cred.user.getIdToken();
+}
+
+$('phoneform').addEventListener('submit',async e=>{e.preventDefault();say('Sending code…');
+  try{await fbSendCode($('phone').value);$('phoneform').hidden=true;$('codeform').hidden=false;$('code').focus();say('6-digit code texted by Firebase.','ok');}
+  catch(err){say('Could not send the Firebase code — check the number and retry.','err');}});
+$('resend').onclick=()=>{$('codeform').hidden=true;$('phoneform').hidden=false;say('');};
+$('codeform').addEventListener('submit',async e=>{e.preventDefault();say('Verifying…');
+  try{const idToken=await fbConfirmCode($('code').value);
+    const {r,j}=await post('firebase-verify',{idToken});
+    if(r.ok&&j.ok){say('Logged in.','ok');location.href=j.next||'/workspace';}
+    else say(j.hint||'That code did not match — request a new one.','err');}
+  catch(err){say('That code did not match — request a new one.','err');}});
+$('logout').onclick=async()=>{await post('logout');location.href='/login';};
+$('logoutall').onclick=async()=>{await post('logout-all');location.href='/login';};
+refresh();
+</script><script src="vision-orb-eye.js" defer></script></body></html>

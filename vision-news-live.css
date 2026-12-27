@@ -1,0 +1,67 @@
+/* NEWS LIVE — live TV wall. Distinct design: broadcast wall, not RSS cards.
+   Orb + sidebar hard-coded elsewhere; these widgets move/resize. */
+#pageView[data-design="news-live"]{--acc:#ff3355}
+.nl-wrap{display:grid;gap:12px}
+.nl-tickerbar{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#05070d}
+.nl-tickerbar iframe{width:100%;height:46px;border:0;display:block}
+.nl-headline-ticker{background:linear-gradient(90deg,#ff3355,#8b3dff);color:#fff;font-weight:800;font-size:12.5px;
+ padding:8px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;align-items:start}
+.nl-col{display:grid;gap:12px}
+.nl-w{position:relative;border:1px solid var(--line2);border-radius:16px;overflow:hidden;
+ background:linear-gradient(160deg,var(--g-card),var(--g-card2));color:var(--g-text);min-width:260px;min-height:120px}
+.nl-w.nl-free{position:fixed;z-index:70;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.nl-whead{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:grab;user-select:none;touch-action:none;
+ background:rgba(255,51,85,.10);border-bottom:1px solid var(--line2)}
+.nl-whead:active{cursor:grabbing}
+.nl-whead h4{margin:0;font-size:13px;letter-spacing:.06em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl-live{background:#ff3355;color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.14em;
+ border-radius:99px;padding:3px 8px;white-space:nowrap}
+.nl-live.tap{background:#ffb020;color:#1a1000}
+.nl-live.off{background:#5a6478}
+.nl-src{padding:6px 12px 0;color:var(--dim);font-size:10px;letter-spacing:.07em}
+.nl-chans{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}
+.nl-chan{border:1px solid var(--line2);background:transparent;color:var(--g-text);border-radius:99px;
+ padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer}
+.nl-chan.on{background:#ff3355;border-color:#ff3355;color:#fff}
+.nl-chan:hover{border-color:#ff3355}
+.nl-player{position:relative;aspect-ratio:16/9;background:#000}
+.nl-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.nl-facade{position:absolute;inset:0;display:grid;place-items:center;text-align:center;cursor:pointer;border:0;width:100%;
+ background:radial-gradient(circle at 50% 42%,rgba(255,51,85,.35),transparent 55%),radial-gradient(circle at 82% 88%,rgba(139,61,255,.4),transparent 50%),#05070d;color:#fff}
+.nl-facade .play{width:66px;height:66px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;
+ font-size:24px;margin:0 auto 8px;background:rgba(255,51,85,.85);box-shadow:0 0 34px rgba(255,51,85,.7)}
+.nl-facade b{font-size:15px}.nl-facade small{color:#c8d2e8;display:block;margin-top:3px}
+.nl-pbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;align-items:center}
+.nl-btn{border:1px solid var(--line2);background:transparent;color:var(--g-text);border-radius:99px;
+ padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer}
+.nl-btn:hover{border-color:var(--acc,#ff3355)}
+.nl-btn.hot{background:#d8ff3d;color:#0a1600;border-color:#d8ff3d}
+.nl-state{font-size:10.5px;color:var(--dim);margin-left:auto}
+.nl-headlines{list-style:none;margin:0;padding:4px 12px 10px;max-height:420px;overflow:auto}
+.nl-headlines li{padding:7px 0;border-top:1px dashed var(--line2)}
+.nl-story{display:flex;gap:10px;align-items:flex-start}
+.nl-thumb{width:96px;height:54px;flex:none;object-fit:cover;border-radius:9px;border:1px solid var(--line2);background:#05070d}
+.nl-thumb-none{display:grid;place-items:center;color:#ff3355;font-size:18px;background:radial-gradient(circle at 50% 45%,rgba(255,51,85,.4),transparent 60%),#05070d}
+.nl-story-t{flex:1;min-width:0}
+.nl-headlines a{color:var(--g-text);font-size:12.5px;line-height:1.35;text-decoration:none}
+.nl-headlines a:hover{color:#ff5c7a;text-decoration:underline}
+.nl-headlines small{display:block;color:var(--dim);font-size:10px;margin-top:2px}
+.nl-chart iframe{width:100%;height:300px;border:0;display:block}
+.nl-map iframe{width:100%;height:250px;border:0;display:block}
+.nl-wx{display:flex;gap:14px;align-items:center;padding:10px 12px;flex-wrap:wrap}
+.nl-wx .big{font-size:40px;font-weight:900;line-height:1}
+.nl-wx .cond{font-size:13px;font-weight:800}
+.nl-wx small{color:var(--dim);display:block}
+.nl-hours{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px}
+.nl-hour{flex:none;text-align:center;border:1px solid var(--line2);border-radius:10px;padding:6px 8px;font-size:10.5px;min-width:54px}
+.nl-hour b{display:block;font-size:12px}
+.nl-links{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 12px}
+.nl-links a{border:1px solid var(--line2);border-radius:99px;padding:5px 11px;font-size:11px;
+ font-weight:800;color:var(--g-text);text-decoration:none}
+.nl-links a:hover{border-color:#ff3355}
+.nl-grip{position:absolute;right:2px;bottom:2px;width:20px;height:20px;cursor:nwse-resize;touch-action:none;
+ background:linear-gradient(135deg,transparent 50%,#ff3355 50%,#ff3355 62%,transparent 62%,transparent 74%,#ff3355 74%);
+ border-radius:0 0 14px 0;opacity:.85;z-index:3}
+.nl-note{font-size:10.5px;color:var(--dim);padding:0 12px 10px;line-height:1.45}
+@media(max-width:900px){.nl-grid{grid-template-columns:1fr}.nl-chart iframe{height:240px}}

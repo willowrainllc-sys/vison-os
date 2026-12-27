@@ -1,0 +1,69 @@
+/* VISION SIDEBAR — hyper floating glass (Anthony: "side bar is ugly asf /
+   fucked up mixes"). Clean grouping, real icons, no clipped labels,
+   collapse to icon rail. Overview grid + orb untouched. */
+:root{--side-w:214px}
+.app{grid-template-columns:var(--side-w) 1fr!important;transition:grid-template-columns .28s ease}
+#pageView{left:var(--side-w)!important;transition:left .28s ease}
+.side{position:relative;margin:10px 0 10px 10px;border-radius:22px;overflow-y:auto;overflow-x:hidden;
+ background:linear-gradient(165deg,rgba(24,16,52,.82),rgba(5,6,7,.88) 55%,rgba(10,24,20,.82))!important;
+ backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+ border:1px solid rgba(139,61,255,.45)!important;
+ box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(139,61,255,.22),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -18px 34px rgba(34,211,238,.07);
+ padding:14px 10px 12px!important;scrollbar-width:thin;scrollbar-color:rgba(139,61,255,.6) transparent}
+.side::-webkit-scrollbar{width:5px}.side::-webkit-scrollbar-thumb{background:rgba(139,61,255,.55);border-radius:4px}
+body[data-mode="day"] .side{background:linear-gradient(165deg,rgba(255,255,255,.86),rgba(247,248,242,.9) 55%,rgba(224,255,246,.86))!important;
+ border-color:rgba(109,40,255,.35)!important;box-shadow:0 24px 60px rgba(40,20,90,.22),inset 0 1px 0 #fff}
+.side .logo{display:flex;align-items:center;gap:10px;padding:2px 6px 10px;border-bottom:1px solid rgba(139,61,255,.28)}
+.side .logo b{letter-spacing:.34em;font-size:17px;
+ background:linear-gradient(92deg,#fff,#d8ff3d 45%,#22d3ee 75%,#ff2ea6);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-mode="day"] .side .logo b{background:linear-gradient(92deg,#14102a,#6d28ff 50%,#0aa88f);-webkit-background-clip:text;background-clip:text}
+.side .logo small{display:block;letter-spacing:.24em;font-size:8.5px;opacity:.75;margin-top:2px}
+.side .ver{font-size:9px;letter-spacing:.22em;opacity:.65;padding:8px 8px 2px}
+#sideCollapse{position:absolute;top:12px;right:10px;width:26px;height:26px;border-radius:9px;cursor:pointer;
+ background:rgba(139,61,255,.18);border:1px solid rgba(139,61,255,.5);color:#d8ff3d;font:900 13px system-ui;
+ display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+#sideCollapse:hover{background:rgba(216,255,61,.85);color:#0a0f1c}
+.nav-group{font-size:8.5px;font-weight:900;letter-spacing:.3em;color:#b79cff;
+ padding:13px 10px 5px;text-transform:uppercase;white-space:nowrap}
+body[data-mode="day"] .nav-group{color:#6d28ff}
+.nav{display:flex!important;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;
+ background:transparent!important;border:1px solid transparent!important;color:#e9e4ff!important;
+ padding:7px 8px!important;border-radius:13px!important;font-size:12px!important;font-weight:650;
+ white-space:nowrap;overflow:hidden;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+body[data-mode="day"] .nav{color:#1b1633!important}
+.nav i{font-style:normal;width:24px;height:24px;flex:0 0 24px;display:flex;align-items:center;justify-content:center;
+ border-radius:9px;background:linear-gradient(150deg,rgba(139,61,255,.34),rgba(34,211,238,.16));
+ border:1px solid rgba(139,61,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.3)}
+.nav i svg{width:15px;height:15px;stroke:#eaffb0;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body[data-mode="day"] .nav i svg{stroke:#3b1d8f}
+.nav span{overflow:hidden;text-overflow:ellipsis}
+.nav:hover{background:linear-gradient(92deg,rgba(139,61,255,.30),rgba(34,211,238,.12))!important;
+ transform:translateX(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.nav.on{background:linear-gradient(92deg,#d8ff3d,rgba(20,224,200,.75))!important;color:#0a0f1c!important;
+ font-weight:900;box-shadow:0 8px 24px rgba(216,255,61,.30),inset 0 1px 0 #fff!important}
+.nav.on i{background:rgba(10,15,28,.88);border-color:rgba(10,15,28,.6)}
+.nav.on i svg{stroke:#d8ff3d}
+.nav em{margin-left:auto;font-style:normal;background:rgba(255,46,166,.22);color:#ffd7ef;
+ border:1px solid rgba(255,46,166,.45);border-radius:999px;font-size:8.5px;font-weight:900;padding:2px 7px;flex:0 0 auto}
+body[data-mode="day"] .nav em{color:#8f0f5c}
+.nav.on em{background:#0a0f1c;color:#d8ff3d;border-color:#0a0f1c}
+.side .lvl{border-top:1px solid rgba(139,61,255,.28);padding:11px 6px 2px;display:flex;gap:9px;align-items:center}
+.side .lvl .av{background:linear-gradient(140deg,#8b3dff,#ff2ea6);color:#fff;font-weight:900;
+ box-shadow:0 6px 18px rgba(255,46,166,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+/* collapsed icon rail */
+body.side-collapsed{--side-w:76px}
+body.side-collapsed .side .logo div,body.side-collapsed .side .ver,
+body.side-collapsed .nav span,body.side-collapsed .nav em,
+body.side-collapsed .nav-group,body.side-collapsed .side .lvl>div:last-child{display:none!important}
+body.side-collapsed .nav{justify-content:center;padding:7px 4px!important}
+body.side-collapsed .side .logo{justify-content:center}
+body.side-collapsed #sideCollapse{position:static;margin:6px auto 0}
+@media(max-width:980px){
+ .app{grid-template-columns:1fr!important}
+ .side{margin:8px;border-radius:18px;flex-direction:row!important;flex-wrap:wrap;align-items:center;overflow:visible}
+ #nav{display:flex;flex-wrap:wrap;gap:4px}
+ .nav{width:auto!important;padding:6px 9px!important}
+ .nav-group{display:none}
+ #pageView{left:0!important}
+ #sideCollapse{display:none}
+}

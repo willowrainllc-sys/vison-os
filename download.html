@@ -1,0 +1,177 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Download Vision — Agent OS</title><meta name=description content='Download Vision, the black lime orbital agent OS for Windows, macOS and Linux. Runs locally on your computer.'><link rel=icon href=/images/vision-lime-512.png><meta name=theme-color content='#d8ff3d'><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+a{color:#fff;text-decoration:none}.lime{color:#d8ff3d}.stars{position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 12% 22%,#d8ff3d,transparent),radial-gradient(1px 1px at 78% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 72%,#d8ff3d,transparent),radial-gradient(1px 1px at 32% 84%,#fff,transparent),radial-gradient(1px 1px at 90% 58%,#d8ff3d,transparent),radial-gradient(700px 420px at 50% 38%,rgba(216,255,61,.13),transparent 65%);opacity:.8}
+nav{position:relative;z-index:5;display:flex;align-items:center;gap:34px;padding:18px 34px;border-bottom:1px solid rgba(216,255,61,.22);background:rgba(0,0,0,.9)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em}.logo-mark{font-size:34px;color:#d8ff3d;text-shadow:0 0 18px #d8ff3d;line-height:1}.logo small{display:block;letter-spacing:.55em;font-size:9px;color:#e9ffa1}
+.navlinks{display:flex;gap:30px;margin:0 auto;font-size:15px}.navlinks a:first-child{border-bottom:2px solid #d8ff3d;padding-bottom:6px}
+.navright{display:flex;gap:12px;align-items:center}.stable{border:1px solid rgba(216,255,61,.45);border-radius:999px;padding:8px 14px;color:#e9ffa1;font-size:13px}.get{background:#d8ff3d;color:#000;font-weight:800;border-radius:10px;padding:11px 18px;box-shadow:0 0 24px rgba(216,255,61,.45)}
+.wrap{position:relative;z-index:2;max-width:1460px;margin:0 auto;padding:34px 34px 0}
+.pill{width:max-content;margin:8px auto 18px;border:1px solid rgba(216,255,61,.55);border-radius:999px;padding:9px 22px;letter-spacing:.22em;font-size:13px;background:#020500}.pill b{color:#d8ff3d}
+h1{margin:0;text-align:center;font-size:clamp(72px,11vw,168px);line-height:.9;letter-spacing:.015em;font-weight:900;text-shadow:0 0 42px rgba(255,255,255,.18)}
+h1 .o{display:inline-grid;place-items:center;width:.78em;height:.78em;border:.045em solid #d8ff3d;border-radius:50%;color:transparent;vertical-align:.02em;box-shadow:0 0 28px #d8ff3d,inset 0 0 24px rgba(216,255,61,.75);position:relative}
+h1 .o:after{content:"";position:absolute;width:120%;height:2px;background:#d8ff3d;transform:rotate(-38deg);box-shadow:0 0 14px #d8ff3d}
+.subbrand{text-align:center;letter-spacing:.62em;color:#d7d7d7;font-size:clamp(16px,2.4vw,30px);margin:18px 0 24px}.subbrand:before,.subbrand:after{content:"";display:inline-block;width:90px;height:1px;background:linear-gradient(90deg,transparent,#d8ff3d);vertical-align:middle;margin:0 24px}.subbrand:after{background:linear-gradient(90deg,#d8ff3d,transparent)}
+.tag{text-align:center;font-size:clamp(28px,3.4vw,44px);font-weight:650;margin:0}.lead{text-align:center;color:#d9d9d9;font-size:19px;line-height:1.55;margin:14px auto 26px}.lead b{color:#fff}
+.stage{display:grid;grid-template-columns:320px 1fr 320px;gap:26px;align-items:center;max-width:1380px;margin:10px auto 8px}
+.side{display:grid;gap:22px}.panel{background:rgba(2,7,1,.92);border:1px solid rgba(216,255,61,.42);border-radius:18px;padding:20px;box-shadow:0 0 28px rgba(216,255,61,.10),inset 0 1px 0 rgba(255,255,255,.06)}
+.panel h3{margin:0 0 8px;font-size:16px;letter-spacing:.06em}.panel h3 span{float:right;color:#d8ff3d;font-size:12px}.panel p{color:#cfcfcf;margin:0 0 16px}
+.mini{border:1px solid rgba(216,255,61,.28);border-radius:12px;padding:14px;background:#000;font-family:ui-monospace,monospace;font-size:13px;line-height:1.65;color:#e9ffa1}.mini .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#d8ff3d 62%,#1d3208 62%);margin:12px 0;box-shadow:0 0 14px rgba(216,255,61,.5)}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.logos div{background:#050d03;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 4px;text-align:center;font-size:12px}.logos b{display:block;font-size:20px;color:#d8ff3d;margin-bottom:5px}
+.tasks{list-style:none;padding:0;margin:0;line-height:2.15;color:#e8e8e8}.tasks li:before{content:"✓";color:#d8ff3d;margin-right:10px}.tasks li:nth-child(3):before{content:"◉"}.tasks li:nth-child(4):before{content:"○";color:#888}
+.progress{height:6px;background:#1c2b10;border-radius:99px;margin-top:14px}.progress i{display:block;width:75%;height:100%;background:#d8ff3d;border-radius:99px;box-shadow:0 0 14px #d8ff3d}
+.orbzone{text-align:center;position:relative;min-height:520px;display:grid;place-items:center}
+.orb{width:min(430px,72vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#fff 0 3%,#e9ffa1 13%,#76c90d 34%,#163d04 58%,#000 76%);border:3px solid #d8ff3d;box-shadow:0 0 34px #d8ff3d,0 0 120px rgba(216,255,61,.65),0 0 240px rgba(216,255,61,.32),inset 0 0 80px rgba(216,255,61,.8);animation:pulse 3.2s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:-58px;border:2px solid rgba(216,255,61,.85);border-radius:50%;transform:rotateX(68deg) rotateZ(-16deg);box-shadow:0 0 22px rgba(216,255,61,.8)}
+.orb:after{inset:-104px;border-color:rgba(216,255,61,.42);transform:rotateX(72deg) rotateZ(22deg)}
+.ring{position:absolute;inset:-150px;border:1px solid rgba(216,255,61,.28);border-radius:50%;transform:rotateX(74deg) rotateZ(-8deg)}
+.wave{display:flex;gap:5px;align-items:center;height:90px;z-index:2}.wave i{width:5px;border-radius:99px;background:#eaffc4;box-shadow:0 0 12px #d8ff3d;animation:w 1.1s ease-in-out infinite}.wave i:nth-child(odd){height:34px}.wave i:nth-child(even){height:72px;animation-delay:.15s}.wave i:nth-child(3n){height:52px;animation-delay:.3s}
+@keyframes pulse{50%{transform:scale(1.025)}}@keyframes w{50%{transform:scaleY(.45)}}
+.ask{max-width:680px;margin:-34px auto 8px;position:relative;z-index:4;background:rgba(0,0,0,.94);border:1px solid rgba(216,255,61,.5);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;gap:18px;box-shadow:0 0 34px rgba(216,255,61,.16)}
+.ask span{color:#aaa}.ask b{color:#d8ff3d}.ask-meta{max-width:680px;margin:10px auto 0;display:flex;justify-content:space-between;color:#bbb;font-size:13px}.ask-meta b{color:#d8ff3d}
+.download{padding:74px 0 30px;text-align:center}.kicker{color:#d8ff3d;letter-spacing:.35em}.download h2{font-size:clamp(40px,5vw,64px);margin:16px 0 10px}.download h2 span{color:#d8ff3d;text-shadow:0 0 28px rgba(216,255,61,.65)}.download>p{color:#d5d5d5;font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1380px;margin:42px auto 24px;text-align:left}
+.card{background:linear-gradient(160deg,#071207,#000);border:1px solid rgba(216,255,61,.38);border-radius:22px;padding:30px;position:relative;box-shadow:0 0 30px rgba(216,255,61,.08)}
+.card.hot{border-color:#d8ff3d;box-shadow:0 0 42px rgba(216,255,61,.35)}.badge{position:absolute;right:22px;top:22px;color:#d8ff3d;border:1px solid rgba(216,255,61,.6);border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.12em}
+.osicon{font-size:54px;line-height:1;color:#fff;text-shadow:0 0 22px rgba(216,255,61,.55)}.card h3{font-size:36px;margin:14px 0 6px}.card p{color:#cfcfcf;line-height:1.55}.ver{display:flex;justify-content:space-between;color:#bbb;margin:24px 0}.ver span{color:#d8ff3d;border:1px solid rgba(216,255,61,.55);border-radius:999px;padding:4px 12px}
+.btn{display:block;text-align:center;background:#d8ff3d;color:#000;font-weight:900;font-size:18px;padding:17px;border-radius:13px;box-shadow:0 0 30px rgba(216,255,61,.5)}.btn.ghost{background:#000;color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none}.file{text-align:center;color:#bbb;margin-top:16px;font-size:14px}
+.verify{max-width:1380px;margin:0 auto 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#ccc}.verify code{color:#e9ffa1;background:#071207;border:1px solid rgba(216,255,61,.4);padding:5px 9px;border-radius:7px}
+.shots{display:grid;grid-template-columns:2fr 1fr;gap:20px;max-width:1380px;margin:30px auto}figure{margin:0}figure img{width:100%;display:block;border-radius:20px;border:1px solid rgba(216,255,61,.45);box-shadow:0 0 36px rgba(216,255,61,.16)}figcaption{text-align:center;color:#bbb;margin-top:10px}
+.honest{max-width:1380px;margin:26px auto;border:1px solid rgba(216,255,61,.55);background:#050d03;border-radius:18px;padding:22px;line-height:1.65;color:#eaffea}
+.stats{border-top:1px solid rgba(216,255,61,.3);margin-top:56px;padding:30px 34px;display:grid;grid-template-columns:1.25fr repeat(4,.65fr) 1fr;gap:26px;align-items:center;background:#000;position:relative;z-index:2}
+.term{border:1px solid rgba(216,255,61,.4);border-radius:12px;padding:16px;font-family:ui-monospace,monospace;color:#e9ffa1;line-height:1.7}.stat{text-align:center;border-left:1px solid rgba(255,255,255,.16)}.stat b{font-size:38px;display:block}.stat span{color:#bbb;letter-spacing:.12em;font-size:12px}.shield{color:#e9ffa1;line-height:1.7}.shield b{color:#fff}
+footer{text-align:center;color:#aaa;padding:24px;line-height:2;position:relative;z-index:2}
+@media(max-width:1050px){.navlinks{display:none}.stage{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.orbzone{min-height:460px;order:-1}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr}}
+@media(max-width:640px){nav{padding:14px 18px}.stable{display:none}.wrap{padding:24px 18px 0}.side{grid-template-columns:1fr}.subbrand{letter-spacing:.34em}.subbrand:before,.subbrand:after{width:34px;margin:0 10px}.ask-meta{display:none}.stats{grid-template-columns:1fr;padding:24px 18px}}
+
+.ghcat{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(216,255,61,.45);border-radius:999px;padding:7px 14px;font-size:13px;color:#fff;background:#020500}
+.ghcat img{width:20px;height:20px;filter:invert(1)}
+.logos img{width:30px;height:30px;display:block;margin:0 auto 6px;background:#fff;border-radius:8px;padding:4px}
+.tasks li.open{color:#9a9a9a}.tasks li.open:before{content:"○ "}
+.ask input{background:transparent;border:0;outline:0;color:#fff;font:inherit;width:min(52vw,560px)}
+.ask input::placeholder{color:#cfcfcf}.ask button{background:#d8ff3d;border:0;border-radius:8px;width:34px;height:34px;font-weight:900;cursor:pointer}
+.mcpstrip{max-width:1380px;margin:26px auto 0;border:1px solid rgba(216,255,61,.42);border-radius:18px;padding:20px 24px;background:rgba(2,7,1,.92);display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.orb{background:radial-gradient(circle at 50% 50%,rgba(216,255,122,.95) 0 2%,rgba(118,201,13,.55) 12%,rgba(22,61,4,.35) 34%,rgba(0,0,0,.92) 62%,#000 76%)!important}
+.mcpstrip code{background:#071207;border:1px solid rgba(216,255,61,.4);color:#e9ffa1;padding:4px 10px;border-radius:8px}
+@media(max-width:900px){.navlinks{display:none}.stable{display:none}}
+.vl-wrap{position:relative;display:inline-block}
+#vision-lang-btn{cursor:pointer;font:inherit}
+#vision-lang-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(560px,92vw);max-height:72vh;overflow:auto;background:#020500;border:1px solid rgba(216,255,61,.55);border-radius:18px;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.8),0 0 34px rgba(216,255,61,.18);z-index:60;text-align:left}
+.vl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.vl-head span{color:#d8ff3d;font-size:12px;letter-spacing:.12em}
+#vision-lang-search{width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(216,255,61,.45);border-radius:12px;color:#fff;padding:11px 14px;font:inherit;outline:none;margin-bottom:12px}
+.vl-pop{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.vl-item{background:#000;border:1px solid rgba(216,255,61,.28);border-radius:12px;color:#fff;padding:9px 12px;text-align:left;cursor:pointer;font:inherit}
+.vl-item b{display:block;font-size:14px}.vl-item small{color:#bdbdbd;font-size:11px}
+.vl-item:hover,.vl-item.on{border-color:#d8ff3d;background:rgba(216,255,61,.12)}
+.goog-te-banner-frame{display:none!important}body{top:0!important}
+@media(max-width:700px){#vision-lang-menu{position:fixed;left:12px;right:12px;top:70px;width:auto}}
+
+/* G colors: onyx night / ultra-white day / highlighter accents, violet secondary */
+body{background:#0b0b0d;color:#fff}
+nav{background:rgba(11,11,13,.92)}
+.panel,.mcpstrip{background:rgba(18,18,21,.94)}
+.card{background:linear-gradient(160deg,#141417,#0b0b0d)}
+.logos div{background:#101013}.mini,.ask,.ghcat,#vision-lang-menu,.vl-item{background:#0b0b0d}
+.honest{background:#101013;color:#f2f2f2}.stats{background:#0b0b0d}
+.pill{background:#101013}.pill b{color:#8b5cff}
+.ring{border-color:rgba(139,92,255,.45)}
+html[data-mode=day] body{background:#fbfbfc;color:#111114}
+html[data-mode=day] a{color:#111114}
+html[data-mode=day] nav{background:rgba(251,251,252,.94);border-bottom-color:rgba(139,92,255,.35)}
+html[data-mode=day] .logo small,html[data-mode=day] .stable{color:#5b21b6}
+html[data-mode=day] .pill{background:#fff;color:#111114}
+html[data-mode=day] h1{text-shadow:none}
+html[data-mode=day] .subbrand,html[data-mode=day] .lead,html[data-mode=day] .download>p{color:#3f3f46}
+html[data-mode=day] .lead b{color:#111114}
+html[data-mode=day] .panel,html[data-mode=day] .mcpstrip{background:#fff;box-shadow:0 18px 44px rgba(17,17,20,.08)}
+html[data-mode=day] .panel p,html[data-mode=day] .card p,html[data-mode=day] .verify,html[data-mode=day] figcaption{color:#3f3f46}
+html[data-mode=day] .mini{background:#111114}
+html[data-mode=day] .logos div{background:#f4f4f5}
+html[data-mode=day] .tasks{color:#27272a}
+html[data-mode=day] .orb{background:radial-gradient(circle at 50% 50%,rgba(216,255,61,.95) 0 3%,rgba(139,92,255,.28) 16%,rgba(255,255,255,.9) 46%,#fff 72%)!important}
+html[data-mode=day] .wave i{background:#5b21b6}
+html[data-mode=day] .ask{background:#fff}html[data-mode=day] .ask input{color:#111114}
+html[data-mode=day] .ask input::placeholder{color:#52525b}
+html[data-mode=day] .ask-meta,html[data-mode=day] .ver,html[data-mode=day] .file,html[data-mode=day] footer{color:#52525b}
+html[data-mode=day] .card{background:#fff;box-shadow:0 18px 44px rgba(17,17,20,.08)}
+html[data-mode=day] .osicon{color:#111114;text-shadow:none}
+html[data-mode=day] .btn.ghost{background:#fff;color:#111114;border-color:#d4d4d8}
+html[data-mode=day] .honest{background:#fff;color:#27272a}
+html[data-mode=day] .stats{background:#fbfbfc}
+html[data-mode=day] .term{background:#111114}
+html[data-mode=day] .stat{border-left-color:#e4e4e7}html[data-mode=day] .stat span{color:#52525b}
+html[data-mode=day] .shield{color:#5b21b6}html[data-mode=day] .shield b{color:#111114}
+html[data-mode=day] .ghcat{background:#fff;color:#111114}
+html[data-mode=day] .ghcat img{filter:none}
+html[data-mode=day] #vision-lang-menu{background:#fff;color:#111114}
+html[data-mode=day] #vision-lang-search{background:#fff;color:#111114}
+html[data-mode=day] .vl-item{background:#fff;color:#111114}
+html[data-mode=day] .vl-item small{color:#52525b}
+html[data-mode=day] .stars{opacity:.25}
+html[data-mode=day] .mcpstrip code,html[data-mode=day] .verify code{background:#f4f4f5;color:#3f6212}
+html[data-mode=day] .panel h3 span,html[data-mode=day] .kicker,html[data-mode=day] .download h2 span,html[data-mode=day] .badge,html[data-mode=day] .ver span,html[data-mode=day] .ask b,html[data-mode=day] .ask-meta b{color:#4d7c0f}
+nav{flex-wrap:wrap}.navright{flex-wrap:wrap;justify-content:flex-end}.wrap{overflow-x:clip}
+.mcpstrip code,.verify code,.honest code{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:1280px){.stable{display:none}}
+@media(max-width:640px){nav{gap:10px;padding:12px 14px}.navright{gap:8px}.ghcat{padding:6px 10px;font-size:12px}.get{padding:9px 12px}.logo small{letter-spacing:.3em}}
+</style></head><body><div class=stars></div>
+<nav><a class=logo href=/><span class=logo-mark>V</span><span>VISION<small>AGENT OS</small></span></a><div class=navlinks><a href="/owner?next=/command">Product</a><a href="/command#page/agents">Agents</a><a href=/connector-docs>Connectors</a><a href=/connector-docs>Docs</a><a href=#install>Install</a><a href=/privacy>Privacy</a></div><div class=navright><span class=stable>● v2.1.0 · LOCAL</span><a class=ghcat href=/download title="Vision source — private repo" aria-label="Vision on GitHub (private repo)"><img src=/icons/brands/github.svg alt="GitHub"> Private repo</a><a class=ghcat href="/owner?next=/command" title="Open Command Deck">⌕ ⌘K</a><a class=ghcat href=/login title="Log in to your Vision account">Log in</a><a class=get href=#download>Get Vision →</a></div></nav>
+<main class=wrap>
+<div class=pill>● <b>VISION</b> — AGENT OS</div>
+<h1>VISI<span class=o>O</span>N</h1><div class=subbrand>AGENT OS</div>
+<p class=tag>One command. Infinite agents.</p><p class=lead>The premium command OS for <b>autonomous work</b>.<br>Voice, vision and execution — unified on your desktop.</p>
+<section class=stage id=agents>
+<div class=side>
+<article class=panel><h3>◎ BROWSER AGENT <span>● AUTHORIZED</span></h3><p>Real browsing. Real actions.</p><div class=mini>localhost:8787<div class=bar></div>Open tabs · read pages · act: Allow/Deny</div><p style='margin-top:14px'>Own-tab control · public / own pages</p></article>
+<article class=panel><h3>&lt;/&gt; CODE AGENT <span>● PRIVATE</span></h3><p>Write, run, ship. In your repo.</p><div class=mini>01 // vision task<br>02 agent.run({<br>03&nbsp;&nbsp;mode: 'build',<br>04&nbsp;&nbsp;permission: 'allow/deny'<br>05 })<br>✓ Tests before deploy claims</div></article>
+</div>
+<div class=orbzone><div class=orb><div class=ring></div><div class=wave><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class=side>
+<article class=panel><h3>⌘ CONNECTORS <span>125</span></h3><p>Your tools. One brain.</p><div class=logos><div><img src=/icons/brands/slack.svg alt="Slack">Slack</div><div><img src=/icons/brands/github.svg alt="GitHub">GitHub</div><div><img src=/icons/brands/notion.svg alt="Notion">Notion</div><div><img src=/icons/brands/figma.svg alt="Figma">Figma</div><div><img src=/icons/brands/gmail.svg alt="Gmail">Gmail</div><div><img src=/icons/brands/googledrive.svg alt="Drive">Drive</div><div><img src=/icons/brands/stripe.svg alt="Stripe">Stripe</div><div><img src=/icons/brands/huggingface.svg alt="Hugging Face">Hugging Face</div><div><b>+</b>117 more</div></div><p style='margin-top:14px'>Wired only when really wired — no fake-connected.</p></article>
+<article class=panel><h3>☑ TASKS <span>● LIVE</span></h3><p>Plan. Delegate. Done.</p><ul class=tasks><li>Vision connector in Muse review</li><li>Gateway bridges seated</li><li class=open>Persona keys seat</li><li class=open>Connector OAuth taps</li></ul><div class=progress><i></i></div><p style='text-align:right;margin-top:8px'>Approval-gated writes</p></article>
+</div>
+</section>
+<form class=ask id=askform><span><b>▥</b>&nbsp; <input id=askinput autocomplete=off placeholder="Ask Visio to do anything…" aria-label="Ask Visio"></span><span><a href=/mobile title="Vision Mobile voice" style="color:#fff">🎙</a>&nbsp; <button type=submit aria-label="Send to Vision">↑</button></span></form><div class=ask-meta><span><b>●</b> Say “Hey Visio”</span><span>ORBITAL VOICE · LOCAL HOST</span></div>
+
+<section class=download id=download><div class=kicker>— DOWNLOAD —</div><h2>Get Vision on <span>your machine.</span></h2><p>Free portable package. Private by design. Runs locally. Allow/Deny — Ask only for money.</p>
+<div class=cards>
+<article class=card><div class=osicon>⊞</div><h3>Windows</h3><p>Windows 10 / 11 · unzip and double-click <b>Start-Vision.bat</b></p><div class=ver>v2.1.0 · 173 KB <span>PORTABLE</span></div><a class=btn href=# data-dl="Vision-2.1.0-windows.zip" data-parts=4>⬇ Download for Windows</a><div class=file>Vision-2.1.0-windows.zip · Node.js 18+</div></article>
+<article class="card hot"><span class=badge>RECOMMENDED</span><div class=osicon>●</div><h3>macOS</h3><p>Extract and run <b>./start-vision.sh</b> · opens localhost:8787</p><div class=ver>v2.1.0 · 164 KB <span>PORTABLE</span></div><a class=btn href=# data-dl="Vision-2.1.0-macos-linux.tar.gz" data-parts=4>⬇ Download for macOS</a><div class=file>Vision-2.1.0-macos-linux.tar.gz · Node.js 18+</div></article>
+<article class=card><div class=osicon>◉</div><h3>Linux</h3><p>Ubuntu, Debian, Fedora, Arch · extract and run <b>./start-vision.sh</b></p><div class=ver>v2.1.0 · 164 KB <span>PORTABLE</span></div><a class="btn ghost" href=# data-dl="Vision-2.1.0-macos-linux.tar.gz" data-parts=4>⬇ Download for Linux</a><div class=file>Same verified tar.gz package · Node.js 18+</div></article>
+</div>
+<div class=cards style="grid-template-columns:1fr;max-width:900px"><article class="card hot" id=mobile-widget><span class=badge>MOBILE APP · ANDROID + iPHONE</span><div class=osicon>▯</div><h3>Vision Mobile — the app</h3><p>Plain chat UI, big <b>LIVE</b> button and the still orb, wired to Vision's live team bridge. <b>Android:</b> download the app and tap it to install (allow “install from this browser” if Android asks). <b>iPhone:</b> open Vision Mobile, then Share → <b>Add to Home Screen</b> — it installs as an app. App only, no source code, no passwords. Pairing-code check is a UI step until the host pairing endpoint is seated.</p><div class=ver>v1.0 · 45 KB <span>ANDROID APP (.APK)</span></div><a class=btn href=/downloads/Vision-Mobile.apk download>⬇ Download Android App</a> <a class="btn ghost" href=/mobile>▯ Open Vision Mobile (iPhone / web)</a><div class=file>Vision-Mobile.apk · sha256 03f242e1…5d2ef2 · vision.anthonyasi.com/mobile</div></article></div>
+<div class=verify><span>Verify before running: <a class=lime href=/downloads/SHA256SUMS.txt download>SHA256SUMS.txt</a></span><span>Windows <code>598e9b56…1604f7</code></span><span>macOS/Linux <code>0bb99860…bb1c5e</code></span></div>
+</section>
+
+<div class=shots><figure><img src=/images/vision-desktop.jpg alt='Vision command OS desktop, black lime orbital core and agent branches'><figcaption>Command OS — orbital core, agent branches, live log</figcaption></figure><figure><img src=/images/vision-phone.jpg alt='Vision phone companion, black lime orbital call core'><figcaption>Phone companion — call Vision, approve tasks</figcaption></figure></div>
+<figure style='max-width:1380px;margin:0 auto'><img src=/images/vision-hub.jpg alt='Vision connectors hub, black lime cards and connect buttons'><figcaption>Connectors hub — 125 connectors, honest wired / setup-needed status</figcaption></figure>
+
+<section class=honest id=install><b>Install in 60 seconds:</b> install Node.js 18+, download, unzip/extract, run the launcher, open <code>http://localhost:8787</code> in Chrome/Edge and allow the mic. Optional model: copy <code>.env.example</code> to <code>.env</code> and seat your own engine there — values stay on your computer.<br><br><b>Honest status:</b> portable local package, not a signed native installer yet — no .exe/.dmg/.deb and no code-signing certificate, so your OS may warn about scripts. Vision binds <code>127.0.0.1</code> only; never expose port 8787 raw. Without a seated model, UI/tasks/connectors load and model calls return honest not-seated errors — no silent fallback.</section>
+</main>
+<section class=stats><div class=term>vision --status<br>✓ core local · v2.1.0<br>✓ voice orb online<br>✓ 12 agent lanes<br>✓ connectors catalog synced</div><div class=stat><b>19</b><span>MCP TOOLS</span></div><div class=stat><b>125</b><span>CONNECTORS</span></div><div class=stat><b>12</b><span>AGENT LANES</span></div><div class=stat><b>8787</b><span>LOCALHOST ONLY</span></div><div class=shield>🛡 <b>ALLOW/DENY</b><br>Owner writes run; Ask only money.<br></div></section>
+<footer>Vision by Willow Rain Company LLC · <a href='mailto:willow.rain.llc@gmail.com'>willow.rain.llc@gmail.com</a><br><a href=/>Home</a> · <a href=/connector-docs>Connector docs</a> · <a href=/privacy>Privacy</a> · <a href=/terms>Terms</a></footer>
+<script>
+document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();const name=a.dataset.dl,n=+a.dataset.parts,old=a.textContent;a.textContent='Preparing download…';
+try{let b64='';for(let i=0;i<n;i++){const r=await fetch('/downloads/parts/'+name+'.b64.'+i);if(!r.ok)throw new Error(r.status);b64+=await r.text()}
+const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'})),l=document.createElement('a');l.href=url;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(url),4000);a.textContent=old}
+catch(err){a.textContent='Download failed — retry'}}));
+</script><script>
+const GUIDE=[[/download|install|get vision|windows|mac|linux|android|iphone|apk/i,'Download Vision free on this page: Windows/macOS/Linux portable packages + Vision Mobile Android APK / iPhone web app. Install Node 18+, unzip, run the launcher, open http://localhost:8787 — your machine only, never expose 8787 raw.'],
+[/price|cost|pay|subscription|pro/i,'Vision download is free. Anthony/FreeChat: 10 chats + 5 images/day free, then $15/mo. Anthony ASI $10/mo separate. No trial, no card to start.'],
+[/trading|pump|memecoin|ledger|wallet|bitcoin|phantom/i,'Vision Trading: live pump.fun/DexScreener charts, Ledger rug/signal scan, Visio Guardian stops bad plays, wallets connect per-user (keys never leave your wallet). Paper first — real trades need funded wallet + exact approval + risk limits.'],
+[/connector|gmail|github|google|login|sign in/i,'Vision seeds 125+ connectors with real logos; each user signs in with their own Google/GitHub/Firebase phone code and grants their own accounts. Owner deck stays owner-only — public chat never enters it.'],
+[/what (can|do)|who are you|visio|vision/i,'I am Visio, the orb agent of Vision — Anthony\'s agent harness/master command. I run browsers, tasks, trading, studio video, connectors and team lanes, with Allow/Deny gates (Ask only for money).'],
+[/studio|video|comfy|content/i,'Vision Studio edits video in-browser (timeline/captions/mixer) with ComfyUI generation behind it on our own GPU lanes — no weekly generation cap.'],
+[/privacy|safe|secure|data/i,'Public chat is inline only and never opens the owner system. Sessions are per-user, secrets stay in Secure Vault/official grants, never in chat.']];
+function guideAnswer(v){for(const [re,a] of GUIDE)if(re.test(v))return a;return null}
+document.getElementById('askform')?.addEventListener('submit',async e=>{e.preventDefault();
+const v=document.getElementById('askinput').value.trim();if(!v)return;
+let out=document.getElementById('askout');
+if(!out){out=document.createElement('div');out.id='askout';out.style.cssText='max-width:680px;margin:14px auto;padding:16px 18px;border:1px solid rgba(216,255,61,.4);border-radius:16px;line-height:1.55;white-space:pre-wrap';document.getElementById('askform').after(out);}
+const g=guideAnswer(v);out.textContent=g?('Visio: '+g+'\n\n(public chat — inline only, never enters the owner system)'):'Visio is thinking on our own engine… (public chat — inline only, never enters the owner system)';if(g){document.getElementById('askinput').value='';return}
+try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),25000);const r=await fetch('/api/connector/mcp',{signal:ctl.signal,method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'ask_vision',arguments:{message:v}}})});
+const j=await r.json();out.textContent=(j.result&&j.result.content&&j.result.content[0]&&j.result.content[0].text)||'Vision did not answer right now. No fallback faked.';}
+catch(_){out.textContent='Visio engine unreachable right now (own-host tunnel down — permanent funnel owed). No fallback faked. Try: download, trading, connectors, price — I answer those instantly.'}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();location.href='/owner?next=/command';}});
+</script><script src=/vision-lang.js defer></script><script src=/vision-theme.js defer></script></body></html>

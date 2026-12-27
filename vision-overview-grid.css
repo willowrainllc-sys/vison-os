@@ -1,0 +1,62 @@
+/* OVERVIEW GRID REFLOW 2026-12-26 — widgets live IN grid slots.
+   Resize pushes/shrinks neighbours, drag swaps slots. No fixed overlay,
+   no stacking. Orb dead-center + sidebar hard-coded. */
+@media(min-width:1024px){
+ main{grid-template-rows:var(--vw-main-rows,42px minmax(0,1fr) 252px 96px)!important}
+ .mid{grid-template-columns:var(--vw-mid-cols,404px minmax(0,1fr) 628px)!important}
+}
+::selection{background:#d8ff3d;color:#0a0f1c}
+main .card.vw{position:relative!important;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;
+ container-type:inline-size;
+ box-shadow:inset 0 1px 0 rgba(216,255,61,.35),inset 0 0 0 1px rgba(91,61,245,.10),0 14px 34px rgba(10,15,28,.20)!important;
+ transition:box-shadow .18s ease,outline-color .18s ease}
+.colL{grid-template-rows:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.74fr)!important}
+.colR{grid-template-rows:minmax(0,1.22fr) minmax(0,.98fr) minmax(0,.8fr)!important}
+.split{min-height:0}
+main .card.vw>*{max-width:100%}
+main .card.vw img,main .card.vw svg,main .card.vw canvas{max-width:100%}
+main .card.vw>h2,main .card.vw>.phoneTabs{user-select:none;-webkit-user-select:none;cursor:grab}
+main .card.vw.vw-dragging{cursor:grabbing;z-index:60;outline:2px solid #d8ff3d;outline-offset:-2px;
+ box-shadow:0 26px 60px rgba(10,15,28,.45),0 0 0 2px rgba(91,61,245,.7)!important;transition:none}
+main .card.vw.vw-target{outline:3px dashed #5b3df5;outline-offset:-3px}
+body.vw-busy{user-select:none;-webkit-user-select:none}
+body.vw-busy iframe{pointer-events:none!important}
+.vw-grip{background:none;border:0;color:var(--dim);cursor:grab;font-size:13px;line-height:1;padding:2px 4px;margin-right:2px;touch-action:none;flex:none}
+.vw-grip:hover,.vw-grip:focus-visible{color:#5b3df5;outline:2px solid #d8ff3d;border-radius:4px}
+.vw-grip:active{cursor:grabbing}
+.vw-h{position:absolute;z-index:30;touch-action:none;background:transparent;border:0;padding:0}
+.vw-h:focus-visible{outline:2px solid #d8ff3d;outline-offset:-2px}
+.vw-c{width:22px;height:22px}
+.vw-c:after{content:"⤡";position:absolute;font-size:14px;line-height:1;color:#5b3df5;opacity:.45;
+ text-shadow:0 0 6px #d8ff3d;transition:opacity .15s}
+main .card.vw:hover .vw-c:after,main .card.vw:focus-within .vw-c:after{opacity:1}
+.vw-nw{left:0;top:0;cursor:nwse-resize}.vw-nw:after{left:3px;top:2px;transform:rotate(180deg)}
+.vw-ne{right:0;top:0;cursor:nesw-resize}.vw-ne:after{right:3px;top:2px;transform:rotate(-90deg)}
+.vw-sw{left:0;bottom:0;cursor:nesw-resize}.vw-sw:after{left:3px;bottom:2px;transform:rotate(90deg)}
+.vw-se{right:0;bottom:0;cursor:nwse-resize}.vw-se:after{right:3px;bottom:2px}
+.vw-e{top:22px;bottom:22px;right:0;width:10px;cursor:ew-resize}
+.vw-w{top:22px;bottom:22px;left:0;width:10px;cursor:ew-resize}
+.vw-n{left:22px;right:22px;top:0;height:10px;cursor:ns-resize}
+.vw-s{left:22px;right:22px;bottom:0;height:10px;cursor:ns-resize}
+#vwReset{border:1px solid var(--line);background:var(--g-card,#fff);border-radius:16px;padding:6px 12px;
+ font-size:10px;font-weight:800;letter-spacing:.1em;white-space:nowrap;color:var(--g-text,#0a0f1c)}
+#vwReset:hover{border-color:#d8ff3d;box-shadow:0 0 12px rgba(216,255,61,.55)}
+/* content fits + shrinks inside its slot instead of bursting out */
+@container (max-width:260px){
+ .boxes{grid-template-columns:1fr 1fr!important}
+ .browserGrid{grid-template-columns:1fr!important}
+ .mgrid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .tiles{grid-template-columns:1fr 1fr!important}
+ .hero h1{font-size:30px}
+}
+@container (max-width:180px){
+ .boxes,.tiles{grid-template-columns:1fr!important}
+ .callRow{flex-direction:column}
+}
+/* bad-ass centre: Visio orb glow day + night, still, dead-center */
+.center{background:radial-gradient(460px 340px at 50% 38%,rgba(216,255,61,.20),transparent 62%),
+ radial-gradient(620px 460px at 50% 42%,rgba(91,61,245,.20),transparent 68%),
+ radial-gradient(300px 220px at 78% 20%,rgba(0,201,255,.16),transparent 65%)!important}
+@media(max-width:980px){.vw-c{width:28px;height:28px}.vw-c:after{font-size:17px;opacity:.8}
+ main .card.vw{overflow:visible}}
+@media(prefers-reduced-motion:reduce){main .card.vw{transition:none}}

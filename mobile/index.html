@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>Vision — Mobile</title>
+<link rel="manifest" href="/mobile/manifest.webmanifest">
+<link rel="icon" href="/mobile/icon-192.png">
+<link rel="apple-touch-icon" href="/mobile/icon-192.png">
+<style>
+:root{--hl:#d8ff3d;--vio:#8b5cff;--bg:#050505;--panel:#101010;--panel2:#171717;--text:#f5f5f2;--mut:#a8a8a2;--line:#262626;--bubble:#1b1b1b;--mine:#d8ff3d;--mine-t:#0a0a0a}
+html[data-theme="day"]{--bg:#f7f7f4;--panel:#ffffff;--panel2:#efefea;--text:#111110;--mut:#5c5c56;--line:#dddcd4;--bubble:#ffffff;--mine:#111110;--mine-t:#d8ff3d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px calc(10px);border-bottom:1px solid var(--line);background:var(--panel)}
+.mini-orb{width:38px;height:38px;border-radius:50%;flex:0 0 auto;position:relative;background:radial-gradient(circle at 38% 34%,#fff8 0 8%,#8b5cff88 26%,#14101f 62%,#000);border:2px solid var(--hl);box-shadow:0 0 18px #d8ff3d55}
+.mini-orb:after{content:"";position:absolute;inset:9px 5px;border:1px solid #ffffff55;border-radius:50%;transform:rotate(-18deg)}
+h1{font-size:19px;margin:0;letter-spacing:.14em}
+.sub{font-size:11px;color:var(--mut);letter-spacing:.08em}
+.spacer{flex:1}
+.icon-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}
+#liveBtn{background:#2a0d0d;color:#ff6b6b;border:1px solid #5c1a1a;border-radius:999px;padding:9px 14px;font-weight:900;letter-spacing:.1em;cursor:pointer}
+#liveBtn.on{background:var(--hl);color:#0a0a0a;border-color:var(--hl);box-shadow:0 0 18px #d8ff3d66}
+#liveBtn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px}
+#liveBtn.on .dot{animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+main{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px}
+#hero{text-align:center;padding:6px 0 2px;position:relative}
+#orb{width:104px;height:104px;margin:0 auto;border-radius:50%;position:relative;cursor:pointer;
+ background:radial-gradient(circle at 38% 32%,#ffffffcc 0 5%,#b79cff99 20%,#3b2a6e 48%,#0b0817 72%,#000);
+ border:2px solid var(--hl);box-shadow:0 0 34px #d8ff3d44,0 0 80px #8b5cff33}
+#orb:before,#orb:after{content:"";position:absolute;border:1.5px solid #ffffff44;border-radius:50%}
+#orb:before{inset:26px -16px;transform:rotate(-16deg)}
+#orb:after{inset:-14px 30px;transform:rotate(24deg);border-color:#d8ff3d55}
+#wave{position:absolute;left:18%;right:18%;top:50%;transform:translateY(-50%);display:flex;gap:3px;align-items:center;justify-content:center;height:44px}
+#wave i{width:3px;background:var(--hl);border-radius:2px;height:8px;transition:height .18s}
+body.live #wave i{animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{from{height:6px}to{height:38px}}
+#status{margin-top:10px;font-size:12px;color:var(--mut);letter-spacing:.06em}
+#status b{color:var(--text)}
+.msg{max-width:84%;padding:10px 13px;border-radius:18px;background:var(--bubble);border:1px solid var(--line);font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.msg .who{font-size:10px;letter-spacing:.12em;color:var(--mut);margin-bottom:3px;font-weight:800}
+.msg.me{align-self:flex-end;background:var(--mine);color:var(--mine-t);border-color:transparent;border-bottom-right-radius:6px}
+.msg.me .who{color:inherit;opacity:.65}
+.msg.vision{align-self:flex-start;border-bottom-left-radius:6px}
+.msg.sys{align-self:center;background:transparent;border:none;color:var(--mut);font-size:12px;text-align:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+.chip{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+footer{padding:8px 12px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+#composer{display:flex;gap:8px;align-items:flex-end}
+#input{flex:1;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:13px 16px;font-size:16px;resize:none;max-height:120px;font-family:inherit}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:19px;cursor:pointer;flex:0 0 auto}
+#send{background:var(--hl);color:#0a0a0a;border-color:var(--hl);font-weight:900}
+#mic.listening{background:#ff3b30;color:#fff;border-color:#ff3b30}
+#wakeRow{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;color:var(--mut)}
+#wakeRow button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+#wakeRow button.on{color:#0a0a0a;background:var(--hl);border-color:var(--hl);font-weight:800}
+/* pairing sheet */
+#pair{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:14px}
+#pair.hide{display:none}
+#pair .big-orb{width:128px;height:128px}
+#pair h2{margin:0;letter-spacing:.16em}
+#pair p{color:var(--mut);font-size:14px;line-height:1.5;margin:0;max-width:320px}
+#code{display:flex;gap:8px}
+#code input{width:44px;height:56px;text-align:center;font-size:26px;font-weight:800;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px}
+#code input:focus{outline:2px solid var(--hl)}
+#deviceName{width:100%;max-width:320px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:16px;text-align:center}
+.primary{background:var(--hl);color:#0a0a0a;border:none;border-radius:999px;padding:15px 34px;font-size:16px;font-weight:900;letter-spacing:.08em;cursor:pointer;width:100%;max-width:320px}
+.ghost{background:none;border:none;color:var(--mut);font-size:13px;cursor:pointer;text-decoration:underline}
+.fine{font-size:11px!important}
+#shot{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--hl);box-shadow:0 0 16px var(--hl);pointer-events:none;z-index:30;display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="mini-orb"></div>
+  <div><h1>VISION</h1><div class="sub" id="pairLabel">MOBILE · NOT PAIRED</div></div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" title="Day / night">☀ DAY</button>
+  <button id="liveBtn"><span class="dot"></span>LIVE</button>
+</header>
+
+<main id="chat">
+  <section id="hero">
+    <div id="orb" title="Tap to talk"><div id="wave"></div></div>
+    <div id="status"><b>Vision</b> · tap LIVE, then talk or type</div>
+  </section>
+</main>
+
+<div class="chips">
+  <button class="chip">Status?</button>
+  <button class="chip">What are you working on?</button>
+  <button class="chip">Open the browser</button>
+  <button class="chip">Show my tasks</button>
+  <button class="chip">Team update</button>
+</div>
+
+<footer>
+  <div id="composer">
+    <button class="round" id="mic" title="Talk">🎙</button>
+    <textarea id="input" rows="1" placeholder="Message Vision…"></textarea>
+    <button class="round" id="send" title="Send">↑</button>
+  </div>
+  <div id="wakeRow">
+    <button id="wakeBtn">“Hey Visio” wake: OFF</button>
+    <button id="installBtn" hidden>⬇ INSTALL APP</button>
+    <span id="netLabel"></span>
+  </div>
+</footer>
+
+<section id="pair">
+  <div id="orb2" class="big-orb" style="border-radius:50%;position:relative;background:radial-gradient(circle at 38% 32%,#ffffffcc 0 5%,#b79cff99 20%,#3b2a6e 48%,#0b0817 72%,#000);border:2px solid var(--hl);box-shadow:0 0 34px #d8ff3d44"></div>
+  <h2>PAIR THIS PHONE</h2>
+  <p>On the Vision deck open <b>Phone</b> and enter the 6-digit pairing code here. This phone becomes a Vision lane — chat, live voice, tasks.</p>
+  <div id="code">
+    <input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
+    <input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
+  </div>
+  <input id="deviceName" placeholder="Device name (e.g. Anthony's phone)">
+  <button class="primary" id="pairBtn">PAIR WITH VISION</button>
+  <button class="ghost" id="skipPair">Continue without pairing (chat only)</button>
+  <p class="fine">Pairing-code check is a mockup until the host pairing endpoint is seated. Chat + LIVE bridge below are real. No passwords, ever.</p>
+</section>
+
+<div id="shot"></div>
+
+<script>
+const BASE = location.hostname.endsWith('anthonyasi.com') ? '' : 'https://vision.anthonyasi.com';
+const $ = s => document.querySelector(s);
+const chat = $('#chat'), input = $('#input');
+let live=false, es=null, lastSeq=0, pollTimer=null, beat=0;
+
+// waveform bars
+const wave=$('#wave'); for(let i=0;i<17;i++){const b=document.createElement('i');b.style.animationDelay=(i*0.07)+'s';b.style.animationDuration=(0.6+Math.random()*0.7)+'s';wave.appendChild(b);}
+
+// theme day/night (G ultra white / onyx)
+const themeBtn=$('#themeBtn');
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.visionTheme=t;themeBtn.textContent=t==='day'?'☾ NIGHT':'☀ DAY';document.querySelector('meta[name=theme-color]').content=t==='day'?'#f7f7f4':'#050505';}
+const QS=new URLSearchParams(location.search);
+setTheme(QS.get('theme')||localStorage.visionTheme||'night');
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='day'?'night':'day');
+
+// pairing
+const pairEl=$('#pair'), codeInputs=[...document.querySelectorAll('#code input')];
+codeInputs.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,'');if(el.value&&i<5)codeInputs[i+1].focus();};el.onkeydown=e=>{if(e.key==='Backspace'&&!el.value&&i>0)codeInputs[i-1].focus();};});
+function paired(name){pairEl.classList.add('hide');$('#pairLabel').textContent='MOBILE · '+(name||'PAIRED').toUpperCase();sys('Paired. Tap LIVE to connect to Vision.');}
+if(localStorage.visionPaired||QS.get('demo')==='chat') paired(localStorage.visionDevice||"Anthony's phone");
+$('#pairBtn').onclick=()=>{
+  const code=codeInputs.map(i=>i.value).join('');
+  if(code.length<6){sys('Enter the 6-digit code from the Vision deck.');codeInputs[code.length].focus();return;}
+  const name=$('#deviceName').value.trim()||"Anthony's phone";
+  localStorage.visionPaired='1';localStorage.visionDevice=name;paired(name);heartbeat();
+};
+$('#skipPair').onclick=()=>{pairEl.classList.add('hide');$('#pairLabel').textContent='MOBILE · CHAT ONLY';sys('Chat only — not paired. Tap LIVE to connect.');};
+
+function bubble(who,text,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML='<div class="who"></div><div></div>';d.children[0].textContent=who;d.children[1].textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function sys(t){bubble('',t,'sys');}
+bubble('VISIO','Hey Anthony. I’m Visio — your orb agent and main handler. Tap LIVE and tell me what to do. I’ll shoot it to the right lane and report back here.','vision');
+
+async function heartbeat(){try{await fetch(BASE+'/api/team',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'heartbeat',lane:'ANTHONY-MOBILE'})});}catch(e){}}
+async function status(){try{const r=await fetch(BASE+'/api/status');const j=await r.json();const eng=j.engine||{};$('#status').innerHTML='<b>Vision</b> · engine '+(eng.tunnel_ok?'gen-x 9B live':'blocked — tunnel down, no fallback faked')+' · heartbeat '+beat;}catch(e){$('#status').textContent='Vision · bridge unreachable from here';}}
+
+// LIVE toggle: SSE team stream + heartbeat + status
+const liveBtn=$('#liveBtn');
+liveBtn.onclick=()=>live?stopLive():startLive();
+function startLive(){
+  live=true;document.body.classList.add('live');liveBtn.classList.add('on');liveBtn.innerHTML='<span class="dot"></span>LIVE ON';
+  sys('LIVE — connected to the team bridge. Vision sees this chat.');
+  heartbeat();status();
+  try{
+    es=new EventSource(BASE+'/api/team?stream=1');
+    es.onmessage=e=>{try{const m=JSON.parse(e.data);handleStream(m);}catch(_){}};
+    es.onerror=()=>{ /* poll fallback below keeps data flowing */ };
+  }catch(e){}
+  pollTimer=setInterval(async()=>{beat++;heartbeat();if(beat%3===0)status();poll();},7000);
+  poll();
+}
+function stopLive(){
+  live=false;document.body.classList.remove('live');liveBtn.classList.remove('on');liveBtn.innerHTML='<span class="dot"></span>LIVE';
+  if(es)es.close();clearInterval(pollTimer);sys('LIVE off. Chat still works — replies may be slower.');
+}
+function handleStream(m){
+  if(m.type==='heartbeat'){beat=m.beat||beat+1;return;}
+  const msg=m.message||m;
+  if(msg&&msg.seq&&msg.seq>lastSeq){lastSeq=msg.seq;showTeam(msg);}
+}
+async function poll(){
+  try{const r=await fetch(BASE+'/api/team?since='+lastSeq);const j=await r.json();
+    (j.messages||j.items||[]).forEach(m=>{if(m.seq>lastSeq){lastSeq=m.seq;showTeam(m);}});
+  }catch(e){}
+}
+const seen=new Set();
+function showTeam(m){
+  if(seen.has(m.seq))return;seen.add(m.seq);
+  const from=(m.from||'TEAM').toUpperCase();
+  if(from==='ANTHONY'||from==='ANTHONY-MOBILE')return; // own echo already shown
+  bubble(from,m.text||'','vision');
+  if(from==='VISIO'||from==='VISION')speak(m.text||'');
+}
+
+// send: real bridge post, Vision replies in-stream
+async function send(text){
+  text=(text||input.value).trim();if(!text)return;
+  input.value='';bubble('ANTHONY',text,'me');shootOrb();
+  if(!live)startLive();
+  const wait=bubble('VISIO','Working on it…','vision');
+  try{
+    const r=await fetch(BASE+'/api/team',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({from:'ANTHONY',text,vision_reply:true})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.ok===false){wait.children[1].textContent='Not sent — Vision bridge needs owner sign-in on this device (open /owner first). Nothing faked.';return;}
+    if(j.message&&j.message.seq)lastSeq=Math.max(lastSeq,j.message.seq);
+    if(j.seq)lastSeq=Math.max(lastSeq,j.seq);
+    wait.children[1].textContent='Sent to Vision — reply streams in here. (Engine answers when gen-x tunnel is up; nothing faked.)';
+    setTimeout(poll,4000);setTimeout(poll,15000);
+  }catch(e){wait.children[1].textContent='Bridge unreachable from this network — message not sent. Open from vision.anthonyasi.com/mobile once deployed.';}
+}
+$('#send').onclick=()=>send();
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>send(c.textContent));
+$('#orb').onclick=()=>startMic();
+
+// little orb shot on send (orb itself stays still)
+function shootOrb(){
+  const o=$('#orb').getBoundingClientRect(),s=$('#shot');
+  s.style.display='block';s.style.left=(o.left+o.width/2-7)+'px';s.style.top=(o.top+o.height/2-7)+'px';
+  s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate(90px,120px) scale(.4)',opacity:0}],{duration:750,easing:'ease-out'})
+   .onfinish=()=>s.style.display='none';
+}
+
+// voice out: adult female natural first, never blind male fallback
+function speak(text){
+  if(!text||!speechSynthesis)return;
+  const vs=speechSynthesis.getVoices();
+  const rank=v=>{const n=v.name.toLowerCase();let s=0;
+    if(/aria|jenny|samantha|zira|sofia|female|woman/.test(n))s+=5;
+    if(/natural|online|neural/.test(n))s+=3;
+    if(/david|mark|guy|male|man\b/.test(n))s-=10;return s;};
+  const v=vs.slice().sort((a,b)=>rank(b)-rank(a))[0];
+  const u=new SpeechSynthesisUtterance(text.slice(0,320));
+  if(v&&rank(v)>-10)u.voice=v;
+  u.pitch=1.02;u.rate=0.98;speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+if(speechSynthesis)speechSynthesis.getVoices();
+
+// voice in + Hey Visio wake
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,wakeOn=false;
+function listen(onResult,continuous){
+  if(!SR){sys('Voice-in needs Chrome/Edge on this device — type instead.');return null;}
+  const r=new SR();r.lang='en-US';r.continuous=!!continuous;r.interimResults=false;
+  r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ').trim();if(t)onResult(t);};
+  r.onend=()=>{$('#mic').classList.remove('listening');if(wakeOn&&continuous)setTimeout(()=>{try{r.start();}catch(e){}},400);};
+  r.onerror=()=>$('#mic').classList.remove('listening');
+  try{r.start();}catch(e){}
+  return r;
+}
+function startMic(){
+  $('#mic').classList.add('listening');sys('Listening…');
+  rec=listen(t=>{input.value=t;send(t);},false);
+}
+$('#mic').onclick=startMic;
+const wakeBtn=$('#wakeBtn');
+wakeBtn.onclick=()=>{
+  wakeOn=!wakeOn;wakeBtn.classList.toggle('on',wakeOn);
+  wakeBtn.textContent='“Hey Visio” wake: '+(wakeOn?'ON':'OFF');
+  if(wakeOn){sys('Wake on — say “Hey Visio …” (one mic tap was the browser grant; no buttons after).');
+    rec=listen(t=>{const m=t.toLowerCase().match(/hey (?:visio|vision)[,.]?\s*(.*)/);if(m)send(m[1]||'Status?');},true);
+  }else if(rec){try{rec.stop();}catch(e){}}
+};
+
+// installable PWA
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').hidden=false;});
+$('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').hidden=true;}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/mobile/sw.js',{scope:'/mobile/'}).catch(()=>{});
+$('#netLabel').textContent=navigator.onLine?'':'offline';
+addEventListener('online',()=>$('#netLabel').textContent='');
+addEventListener('offline',()=>$('#netLabel').textContent='offline');
+</script>
+</body>
+</html>

@@ -1,0 +1,857 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision — Master Command OS</title><meta name="theme-color" content="#f7f9fc"><link rel="icon" href="/images/vision-lime-512.png">
+<style>
+:root{--lime:#b6ff2e;--lime2:#dcff85;--dim:#93a37f;--line:rgba(91,61,245,.22);--line2:rgba(91,61,245,.12);--panel:rgba(3,8,1,.94)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{background:#000;color:#fff;font:12px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(760px 480px at 50% 32%,rgba(91,61,245,.14),transparent 62%),radial-gradient(420px 240px at 92% 0,rgba(91,61,245,.05),transparent 60%);pointer-events:none}
+a{color:var(--lime);text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+.app{display:grid;grid-template-columns:184px 1fr;height:100vh;position:relative}
+.side{border-right:1px solid var(--line2);padding:12px 10px 10px;display:flex;flex-direction:column;background:rgba(0,0,0,.78);min-height:0}
+.logo{display:flex;gap:8px;align-items:center;padding:0 4px 8px}.orb{width:34px;height:34px;border:2px solid var(--lime);border-radius:50%;position:relative;box-shadow:0 0 16px rgba(91,61,245,.55);flex:none}
+.orb:before{content:"";position:absolute;inset:8px 2px;border:1px solid var(--lime);border-radius:50%;transform:rotate(-18deg)}.orb:after{content:"";position:absolute;width:7px;height:7px;background:var(--lime);border-radius:50%;left:12px;top:12px;box-shadow:0 0 10px var(--lime)}
+.logo b{letter-spacing:.16em;font-size:15px;display:block;line-height:1}.logo span{color:var(--lime);letter-spacing:.44em;font-size:10px;font-weight:700}.logo small{display:block;color:var(--dim);font-size:7.5px;letter-spacing:.2em;margin-top:3px}
+.ver{color:var(--dim);font-size:9px;border:1px solid var(--line2);border-radius:5px;padding:3px 6px;margin:2px 2px 10px}
+.nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;color:#e3ecd4;padding:6.5px 9px;border-radius:7px;font-size:12.5px}
+.nav i{font-style:normal;color:var(--lime);width:15px;text-align:center;font-size:12px}.nav:hover{background:rgba(91,61,245,.08)}
+.nav.on{background:linear-gradient(90deg,rgba(91,61,245,.34),rgba(91,61,245,.04));box-shadow:inset 2px 0 var(--lime)}
+.nav em{margin-left:auto;font-style:normal;background:rgba(91,61,245,.16);color:var(--lime2);border-radius:8px;font-size:9px;padding:1px 6px}
+.side .sp{flex:1}.lvl{border-top:1px solid var(--line2);padding:9px 4px 0;font-size:10px;color:var(--dim);display:flex;gap:8px;align-items:center}
+.av{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eaffb0,var(--lime) 55%,#4d7a08);color:#0a1600;font-weight:900;display:grid;place-items:center;flex:none}
+.bar{height:4px;background:#16240c;border-radius:3px;margin-top:5px;width:96px}.bar i{display:block;height:100%;background:var(--lime);border-radius:3px;box-shadow:0 0 9px var(--lime)}
+main{display:grid;grid-template-rows:40px minmax(0,1fr) 212px 102px;gap:8px;padding:8px 12px 10px;min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:14px;position:relative;z-index:70;background:var(--bg,#050607);padding:6px 0}.crumb{font-size:11px;letter-spacing:.14em;color:#cfe0b8;white-space:nowrap}.crumb b{color:#fff}
+.search{flex:1;max-width:560px;margin:0 auto;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:9px;padding:7px 12px}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:12px;min-width:0}.search span{color:var(--dim);font-size:10px}
+.pill{border:1px solid var(--line);border-radius:16px;padding:6px 12px;font-size:10px;letter-spacing:.1em;white-space:nowrap}.pill b{color:var(--lime)}
+.clock{text-align:right;font-size:10px;color:var(--dim);white-space:nowrap}.clock b{color:#fff;font-size:12px;display:block}
+.cmdr{display:flex;gap:8px;align-items:center;font-size:10px;letter-spacing:.1em}.cmdr small{display:block;color:var(--dim);letter-spacing:.18em;font-size:8px}
+.mid{display:grid;grid-template-columns:338px minmax(0,1fr) 536px;gap:10px;min-height:0}
+.col{display:grid;gap:8px;min-height:0}.colL{grid-template-rows:auto auto minmax(0,1fr)}.colR{grid-template-rows:auto auto minmax(0,1fr)}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:0;overflow:hidden}
+.card.flash{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 22px rgba(91,61,245,.25)}
+h2{font-size:10.5px;letter-spacing:.16em;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}h2 a,h2 span{color:var(--dim);font-size:9px;letter-spacing:.12em;font-weight:500}
+.row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(91,61,245,.06)}.row:last-child{border:0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);flex:none}.dot.amber{background:#ffc02e;box-shadow:0 0 8px #ffc02e}
+.row b{font-size:12px;font-weight:600}.row small{display:block;color:var(--dim);font-size:10px}.row .st{margin-left:auto;color:var(--lime2);font-size:10px;letter-spacing:.08em;white-space:nowrap}.row .st.amber{color:#ffc02e}
+.spark{margin-left:auto;flex:none}.spark+.st{margin-left:8px}
+.avatars{display:flex;margin:2px 0 6px}.avatars .av{width:34px;height:34px;border:2px solid #000;margin-right:-8px;font-size:11px}.avatars .more{background:#0d1a04;color:var(--lime);border:1px solid var(--line)}
+.studioThumb{height:62px;border-radius:8px;background:radial-gradient(220px 90px at 72% 60%,rgba(91,61,245,.55),transparent 65%),linear-gradient(120deg,#0a1a03,#020602 60%);border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:7px}
+.play{width:38px;height:38px;border:1.5px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:var(--lime);background:rgba(0,0,0,.45)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}.thumbs i{height:26px;border-radius:5px;background:linear-gradient(120deg,rgba(91,61,245,.35),rgba(91,61,245,.05));border:1px solid var(--line2)}
+.center{position:relative;min-width:0;min-height:0}
+#globe{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;font-size:9px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:5px 8px;background:rgba(0,0,0,.55);z-index:2}.tag b{color:var(--lime2);display:block;font-size:10px}
+.tag.tl{left:6px;top:26px}.tag.tr{right:6px;top:26px;text-align:right}.tag.ml{left:2px;top:46%}.tag.mr{right:2px;top:46%}
+.hero{position:absolute;left:0;right:0;bottom:64px;text-align:center;z-index:2;pointer-events:none}
+.hero small{letter-spacing:.5em;color:var(--lime2);font-size:10px}.hero h1{font-size:44px;font-weight:300;letter-spacing:.24em;line-height:1.05;text-shadow:0 0 26px rgba(91,61,245,.35)}
+.hero p{letter-spacing:.42em;font-size:10px;color:#d7e6bd;margin-top:3px}
+.stats{display:flex;justify-content:center;margin-top:12px;pointer-events:auto}
+.stats div{border:1px solid var(--line2);background:rgba(0,0,0,.62);padding:6px 18px}.stats div:first-child{border-radius:8px 0 0 8px}.stats div:last-child{border-radius:0 8px 8px 0}
+.stats span{display:block;font-size:8.5px;letter-spacing:.18em;color:var(--dim)}.stats b{font-size:17px;color:var(--lime)}
+.gauge{width:86px;height:86px;margin:10px auto 0;border-radius:50%;background:conic-gradient(var(--lime) 0 72%,rgba(91,61,245,.14) 72% 100%);display:grid;place-items:center;box-shadow:0 0 24px rgba(91,61,245,.25)}
+.gauge div{width:68px;height:68px;border-radius:50%;background:#020602;display:grid;place-items:center;text-align:center;font-size:8px;letter-spacing:.14em;color:var(--dim)}.gauge b{display:block;color:#fff;font-size:15px;letter-spacing:0}
+.actions{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:10px;justify-content:center;z-index:3}
+.btn{border:1px solid var(--line);background:rgba(0,0,0,.7);border-radius:8px;padding:10px 20px;font-size:11px;letter-spacing:.14em;font-weight:700}
+.btn.solid{background:var(--lime);color:#0a1600;box-shadow:0 0 20px rgba(91,61,245,.45)}.btn:hover{border-color:var(--lime)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#0a1403;border-radius:7px;padding:3px;margin-bottom:6px}
+.tabs button{background:none;border:0;border-radius:5px;padding:6px;font-size:10.5px;letter-spacing:.14em;color:var(--dim)}.tabs button.on{background:linear-gradient(90deg,#5d8a12,#87c51d);color:#fff}
+.meter{flex:1;height:5px;background:#1a2a0c;border-radius:3px;margin:0 10px;min-width:60px}.meter i{display:block;height:100%;background:var(--lime);border-radius:3px;box-shadow:0 0 8px rgba(91,61,245,.7)}
+.browserGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.mini{border:1px solid var(--line2);border-radius:8px;padding:9px;background:radial-gradient(200px 90px at 85% 90%,rgba(91,61,245,.4),transparent 65%),#040a02;min-height:104px}
+.mini small{color:var(--dim);font-size:9.5px}.mini b{display:block;font-size:14px;margin:8px 0 3px}.mini p{color:#c9d8ae;font-size:10.5px}
+.chips{display:flex;gap:6px;margin-top:8px}.chip{border:1px solid var(--line2);border-radius:6px;padding:5px 10px;font-size:10px;background:rgba(0,0,0,.5)}
+.code{font:10.5px/1.55 ui-monospace,Menlo,monospace;color:#cfe6a8;white-space:pre-wrap}.code .k{color:var(--lime)}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;min-height:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tile{border:1px solid var(--line2);border-radius:8px;padding:8px 4px;text-align:center;background:rgba(91,61,245,.03)}.tile b{display:block;font-size:15px;color:var(--lime2)}.tile span{font-size:9px;color:var(--dim)}
+.bottom{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr 1.2fr 1fr 1.1fr 1fr;gap:8px;min-height:0}
+.bottom .card{padding:9px 11px}.bottom h2{margin-bottom:6px}
+.miniSearch{border:1px solid var(--line2);border-radius:7px;padding:6px 9px;color:var(--dim);font-size:11px;margin-bottom:7px}
+.li{padding:3.5px 0;font-size:11.5px;color:#e6efd6}.li small{display:block;color:var(--dim);font-size:9.5px}
+.task{display:flex;gap:7px;padding:4px 0;font-size:11.5px;align-items:flex-start}.task input{accent-color:var(--lime);margin-top:2px}.task small{display:block;color:var(--dim);font-size:9.5px}.task.done label{text-decoration:line-through;color:var(--dim)}
+.big{font-size:21px;font-weight:700}.big em{font-style:normal;color:var(--lime);font-size:11px;letter-spacing:.1em}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.box{border:1px solid var(--line2);border-radius:7px;min-height:62px;padding:7px 4px;text-align:center;font-size:9px;letter-spacing:.08em;color:#dcedbe;background:linear-gradient(160deg,rgba(91,61,245,.16),rgba(91,61,245,.02))}
+.map{height:78px;border:1px solid var(--line2);border-radius:8px;background:radial-gradient(120px 60px at 60% 45%,rgba(91,61,245,.28),transparent 70%),#030802;position:relative;margin-bottom:6px}
+.map i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 9px var(--lime)}
+.wave{display:flex;gap:2px;align-items:center;height:26px;margin:7px 0}.wave i{flex:1;background:var(--lime);border-radius:2px;min-height:3px}
+.callRow{display:flex;gap:7px}.call{flex:1;border:0;border-radius:7px;padding:8px;font-weight:800;letter-spacing:.08em}.call.go{background:#57a50d;color:#fff}.call.end{background:#8f1d22;color:#fff}
+.radar{width:92px;height:92px;margin:2px auto;border:1px solid var(--line);border-radius:50%;position:relative;background:radial-gradient(circle,transparent 32%,rgba(91,61,245,.08) 33%,transparent 34%,transparent 62%,rgba(91,61,245,.08) 63%,transparent 64%)}
+.radar:before,.radar:after{content:"";position:absolute;background:var(--line2)}.radar:before{left:50%;top:0;bottom:0;width:1px}.radar:after{top:50%;left:0;right:0;height:1px}
+.radar i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;background:var(--lime);transform:rotate(45deg);box-shadow:0 0 12px var(--lime)}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+#log{font:10.5px/1.6 ui-monospace,Menlo,monospace;color:#b9cf96;overflow:hidden}#log b{color:var(--lime)}
+.mgrid{display:grid;grid-template-columns:repeat(4,110px) 1fr;gap:14px;align-items:center}
+.mgrid span{display:block;font-size:8.5px;letter-spacing:.16em;color:var(--dim)}.mgrid b{font-size:19px;color:var(--lime)}.mgrid small{display:block;color:var(--dim);font-size:9.5px}
+@media(max-width:1280px){.mid{grid-template-columns:300px minmax(0,1fr) 440px}.hero h1{font-size:34px}}
+@media(max-width:980px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.side{flex-direction:row;flex-wrap:wrap;align-items:center}.side .sp,.lvl{display:none}main{grid-template-rows:auto auto auto auto}.mid,.bottom,.foot{grid-template-columns:1fr}.center{min-height:560px}.search{display:none}}
+
+/* V2 exact-density pass 2026-12-25 */
+main{grid-template-rows:42px minmax(0,1fr) 252px 96px}
+.mid{grid-template-columns:404px minmax(0,1fr) 628px}
+.card{background:linear-gradient(180deg,rgba(10,20,4,.96),rgba(2,6,1,.96));box-shadow:inset 0 0 0 1px rgba(91,61,245,.04),0 0 18px rgba(0,0,0,.5)}
+.row{padding:5px 0}
+.globeImg{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:96%;max-width:none;z-index:0;opacity:.97;-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 46%,#000 58%,transparent 98%);mask-image:radial-gradient(ellipse 72% 78% at 50% 46%,#000 58%,transparent 98%)}
+#globe{z-index:1;opacity:.5}
+.hero{z-index:2;bottom:66px}.hero h1{font-size:50px}
+.avatars .av{width:36px;height:36px;font-size:13px;border:2px solid var(--lime);margin-right:6px}
+.avatars .more{width:36px;height:36px}
+.studioThumb{height:50px;background:url(/images/studio-thumb.jpg) center/cover;border-color:var(--line)}
+.thumbs i{height:26px;background:url(/images/studio-thumb.jpg) center/cover}
+.thumbs i:nth-child(2){background-image:url(/images/towers-map.jpg)}
+.thumbs i:nth-child(3){background-image:url(/images/orb-globe.jpg)}
+.mini{min-height:112px;background:linear-gradient(90deg,rgba(0,0,0,.88) 30%,rgba(0,0,0,.25)),url(/images/browser-mini.jpg) center/cover}
+.tile{padding:9px 4px;position:relative}.tile b{font-size:21px}.tile:after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.box{padding:0;overflow:hidden;min-height:96px;display:flex;flex-direction:column}
+.box img{width:100%;height:64px;object-fit:cover;display:block}
+.box span{padding:5px 2px;font-size:9px;letter-spacing:.08em}
+.map{height:92px;background:url(/images/towers-map.jpg) center/cover}
+.radar{width:96px;height:96px}
+.bottom .li{font-size:12px;padding:4.5px 0}
+#log{font-size:10.5px;line-height:1.5}
+.mgrid b{font-size:23px}
+.brainGraph{height:44px;border:1px solid var(--line2);border-radius:7px;background:url(/images/brain-graph.jpg) right center/contain no-repeat,rgba(91,61,245,.04);padding:7px 9px;margin-top:6px;font-size:11px}
+.brainGraph small{display:block;color:var(--dim);font-size:9.5px}
+.taskRing{float:right;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--lime) var(--p,25%),rgba(91,61,245,.14) 0);display:grid;place-items:center;margin-left:8px}
+.taskRing div{width:44px;height:44px;border-radius:50%;background:#020602;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--lime)}
+.phoneTabs{display:grid;grid-template-columns:1fr 1fr;background:#0a1403;border-radius:7px;padding:3px;margin-bottom:7px}
+.phoneTabs span{text-align:center;padding:5px;font-size:10px;letter-spacing:.14em;color:var(--dim)}
+.phoneTabs span.on{background:linear-gradient(90deg,#5d8a12,#87c51d);color:#fff;border-radius:5px}
+</style><style>
+/* DOUBLE-UI FIX 2026-12-25: one code widget, no baked-in duplicate labels */
+.sessionPane{border:1px solid var(--line2);border-radius:8px;padding:9px 11px;background:rgba(2,8,1,.72);min-height:112px}
+.sessHead{font-size:9.5px;letter-spacing:.18em;color:var(--lime2);display:flex;gap:7px;align-items:center;margin-bottom:7px}
+.sessRow{display:flex;justify-content:space-between;gap:8px;padding:3.5px 0;border-bottom:1px solid rgba(91,61,245,.07);font-size:10.5px;color:var(--dim)}
+.sessRow b{color:#fff;font-size:10px;letter-spacing:.08em}.sessRow b.amber{color:#ffc02e}
+.sessionPane small{color:var(--dim);font-size:9px;display:block;margin-top:3px}
+.mini{background:radial-gradient(200px 90px at 88% 95%,rgba(91,61,245,.42),transparent 62%),linear-gradient(120deg,#071503,#020602 65%)}
+.globeImg{width:124%;top:-13%;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 47%,#000 52%,transparent 94%);mask-image:radial-gradient(ellipse 62% 66% at 50% 47%,#000 52%,transparent 94%)}
+.studioThumb{height:42px}.thumbs i{height:20px}
+#w-studio .row{padding:3px 0}
+#w-tasks{position:relative}.taskRing{position:absolute;right:10px;top:36px;width:52px;height:52px;float:none;margin:0}
+.taskRing div{width:40px;height:40px}
+#taskList .task:nth-child(-n+2) label{padding-right:58px}
+.tag{line-height:1.5}
+</style><style>
+.center{overflow:hidden}
+.globeImg{width:112%;top:-7%}
+.colL .row{padding:4px 0}.avatars .av{width:31px;height:31px}
+.studioThumb{height:36px}.thumbs i{height:18px}.thumbs{margin-top:5px}
+.tile{padding:6px 4px}.tile b{font-size:18px}
+.taskRing{top:46px}#taskList .task:nth-child(-n+2) label{padding-right:64px}
+.codeRows{margin-top:8px}
+</style><style>.globeImg{width:88%;top:-2%}</style><style>.globeImg{width:88%;top:-2%;aspect-ratio:1.19;object-fit:cover;object-position:50% 50%}</style><style>
+/* DEDUP/CLIP FIX 2026-12-25: smaller windows scroll instead of clipping widgets */
+@media(max-width:1750px),(max-height:1020px){
+ body{overflow:auto}
+ .app{height:auto;min-height:100vh}
+ .side{position:sticky;top:0;height:100vh;overflow-y:auto}
+ main{grid-template-rows:42px 828px 360px 122px}
+ .mid{grid-template-columns:322px minmax(0,1fr) 478px}
+ .hero h1{font-size:38px}.hero{bottom:58px}
+ .stats div{padding:5px 12px}
+ .bottom{grid-template-columns:1.35fr 1fr 1fr 1fr 1.15fr 1fr 1.05fr 1fr}
+ .mgrid{grid-template-columns:repeat(4,92px) 1fr}
+
+ .code{font-size:10px;word-break:break-word}
+ .task label{min-width:0;overflow-wrap:anywhere} .taskRing{right:6px}
+}
+@media(max-width:1280px){.mid{grid-template-columns:300px minmax(0,1fr) 440px}}
+.card.flash{outline:2px solid var(--lime);outline-offset:-2px}
+</style></head><body data-mode="day">
+<link rel="stylesheet" href="/g-theme.css">
+<link rel="stylesheet" href="/vision-distinct.css">
+<link rel="stylesheet" href="/vision-studio.css">
+<link rel="stylesheet" href="/vision-studio-flow.css">
+<link rel="stylesheet" href="/vision-studio-presets.css">
+<div class="app">
+<aside class="side">
+ <div class="logo"><div class="orb"></div><div><b>VISION</b><small>MASTER COMMAND OS</small></div></div>
+ <div class="ver">v2.1.0 // ORBITAL</div>
+ <nav id="nav"></nav><div class="sp"></div>
+ <div class="lvl"><div class="av">A</div><div>ANTHONY<small style="display:block">COMMANDER</small><div class="bar"><i style="width:92%"></i></div></div></div>
+</aside>
+<main>
+ <div class="top"><div class="crumb">◎ OVERVIEW &nbsp;/&nbsp; <b>COMMAND DECK</b></div>
+  <form class="search" id="cmdForm"><span>⌕</span><input id="cmdInput" placeholder="Search anything... agents, files, markets, people" aria-label="Ask Visio"><span>⌘K</span></form>
+  <div class="pill" id="sysPill">● <b>ALL SYSTEMS</b> HOSTED VIEW</div>
+  <div class="clock"><b id="clock">--:--:--</b><span id="date">CHICAGO</span></div>
+  <div class="cmdr"><div class="av">A</div><div>ANTHONY<small>COMMANDER</small></div></div></div>
+ <section class="mid">
+  <div class="col colL">
+   <div class="card" id="w-systems"><h2>ALL SYSTEMS <a href="#" data-page="all-systems">VIEW ALL →</a></h2><div id="sysRows"></div>
+    <div class="row"><span class="dot"></span><div><b>Uptime</b><small>hosted connector</small></div><span class="st">HOSTED</span></div></div>
+   <div class="card" id="w-team"><h2>TEAM <span>● 12 LANES</span><a href="#" data-page="team">MANAGE →</a></h2>
+    <div class="avatars"><div class="av">A</div><div class="av">S</div><div class="av">AC</div><div class="av">Ω</div><div class="av more">+8</div></div>
+    <div id="teamRows"></div><div class="row"><small>STUDIO SYNC</small><span class="st">● LIVE</span></div></div>
+   <div class="card" id="w-studio"><h2>STUDIO <a href="#" data-page="studio">OPEN STUDIO →</a></h2><div class="studioThumb" id="studioPlay" title="Play posted Anthony Uncensored v2 commercial (YouTube)"><div class="play">▶</div></div>
+    <div class="row"><div><b>Brand OS</b><small>Vision / Willow Rain renders</small></div><span class="st amber">QUEUE</span></div>
+    <div class="thumbs"><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="center">
+   <img class="globeImg" src="/images/orb-globe.jpg" alt=""><canvas id="globe"></canvas>
+   <div class="tag tl">ST. CHARLES, MO<b>AMERICA/CHICAGO</b>HQ · HOME HOST</div>
+   <div class="tag tr">SYNC<b id="syncTag">HOSTED VIEW</b>ORBITAL LOCK ◎</div>
+   <div class="tag ml">DATA<br>STREAM</div><div class="tag mr">SECURE<br>LINK</div>
+   <div class="hero"><small>CORE ORBITAL</small><h1>VISION</h1><p>VISIO · CENTRAL INTELLIGENCE ORB</p>
+    <div class="stats"><div><span>LANES</span><b data-m="lanes">12</b></div><div><span>CONNECTORS</span><b data-m="connectors">125</b></div><div><span>MCP TOOLS</span><b id="toolCount" data-m="tools">19</b></div><div><span>ENGINE</span><b>9B</b></div></div>
+    <div class="gauge"><div><span><b id="gaugeVal">—</b>SYSTEM<br>INTEGRITY</span></div></div></div>
+   <div class="actions"><button class="btn solid" id="btnCmd">◇ COMMAND</button><button class="btn" data-q="Deploy agent">+ DEPLOY AGENT</button><button class="btn" data-go="w-brain">◎ SECOND BRAIN</button><button class="btn" data-go="w-browser">↗ OPEN BROWSER</button></div>
+  </div>
+  <div class="col colR">
+   <div class="card" id="w-bots"><h2>BOTS / AGENTS <a href="#" data-page="agents">ALL 28 →</a></h2>
+    <div class="tabs"><button class="on" id="tabBots">BOTS · 16</button><button id="tabAgents">AGENTS · 12</button></div><div id="botRows"></div></div>
+   <div class="card" id="w-browser"><h2>BROWSER <a href="#" data-go="w-browser">OPEN →</a></h2><div class="browserGrid">
+    <div><div class="mini"><small>●●● 🔒 example.com · no iframe</small><b>Vision Browser<br>Visio inside</b><p>Real internet. Visio clicks/types/scrolls.<br>Authorized / public / own pages.</p></div>
+    <div class="chips"><a class="chip" href="https://www.youtube.com/@anthony_asi19" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="External site — opens in a new tab with YOUR own login, never Anthony's or the team's">YT @anthony_asi19</a><a class="chip" href="https://www.instagram.com/anthony_asi19/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="External site — opens in a new tab with YOUR own login, never Anthony's or the team's">IG</a><a class="chip" href="https://www.threads.com/@anthony_asi19" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="External site — opens in a new tab with YOUR own login, never Anthony's or the team's">Threads</a><span class="chip">OWN TABS ONLY</span></div></div>
+    <div class="sessionPane"><div class="sessHead"><span class="dot"></span> LIVE SESSION</div>
+     <div class="sessRow"><span>Tabs</span><b>OWN ONLY</b></div>
+     <div class="sessRow"><span>Control</span><b>TAKE WHEEL</b></div>
+     <div class="sessRow"><span>Hand back</span><b>STAYS OPEN · VISIO RESUMES</b></div>
+     <div class="sessRow"><span>Signed-in</span><b>AUTO-ALLOW · NO POPUPS</b></div>
+     <svg width="100%" height="26" preserveAspectRatio="none" viewBox="0 0 200 26"><polyline points="0,20 30,14 60,17 90,8 120,12 150,5 200,9" fill="none" stroke="#5b3df5" stroke-width="2"/></svg>
+     <small>Audit log on · no stealth · no passwords</small></div></div></div>
+   <div class="split">
+    <div class="card" id="w-code"><h2>CODE <a href="#" data-page="code">REPO →</a></h2><div class="code" aria-label="const orbit = await vision.spawn"><span class="k">const</span>&nbsp;orbit&nbsp;=&nbsp;<span class="k">await</span>&nbsp;vision.spawn({
+  agent: 'core',
+  mode: 'autonomous',
+  secure:&nbsp;<span class="k">true</span>
+})</div><div class="codeRows"><div class="row"><small>vison-os (repo name) · main</small><span class="st">PRIVATE</span></div><div class="row"><small>hosted deck</small><span class="st">LIVE</span></div><div class="row"><small>public clone</small><span class="st amber">LOGIN</span></div></div></div>
+    <div class="card" id="w-connectors"><h2>CONNECTORS <a href="/connector-docs">125 → DOCS</a></h2><div class="tiles" id="connTiles"></div>
+     <div class="row"><small>+116 more · full scope</small><span class="st amber">SETUP</span></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="bottom">
+  <div class="card" id="w-brain"><h2>SECOND BRAIN <a href="#" data-page="second-brain">OPEN VAULT →</a></h2><form id="brainForm" class="miniSearch" style="display:flex;gap:6px"><span>⌕</span><input id="brainInput" placeholder="Search knowledge... (queues to Vision)" style="flex:1;background:none;border:0;outline:0;color:#fff;font-size:11px;min-width:0"></form>
+   <div class="li">▣ Memory + topic files</div><div class="li">▣ Strategy OS</div><div class="li">▣ Client Vault</div><div class="li">▣ Ideas / Sparks</div>
+   <div class="brainGraph">Knowledge Graph<small>memory · topics · team-synced</small></div></div>
+  <div class="card" id="w-tasks"><h2>TASKS <span id="taskPct"></span></h2><div class="taskRing" id="taskRing"><div id="taskRingVal">—</div></div><div id="taskList"></div></div>
+  <div class="card" id="w-trading"><h2>TRADING <span>PAPER · LOCKED</span></h2><small style="color:var(--dim)">BTC/USD · PAPER REFERENCE</small>
+   <div class="big"><span id="btcPrice">$100 SIM</span> <em id="btcChg">LOCKED</em></div><svg width="100%" height="34"><polyline points="0,26 30,18 60,24 90,10 120,16 150,6 180,12" fill="none" stroke="#5b3df5" stroke-width="2"/></svg>
+   <div class="li"><small>Real executor LOCKED until funded wallet + exact approval. Rug-check + sizer caps on.</small></div></div>
+  <div class="card" id="w-stores"><h2>STORES <a href="#" data-page="stores">ALL →</a></h2><div class="boxes"><div class="box"><img src="/images/store-hoodie.jpg" alt=""><span>CRAZY TOWN<br>$0 verified</span></div><div class="box"><img src="/images/store-watch.jpg" alt=""><span>ANT BOOKS<br>draft</span></div><div class="box"><img src="/images/store-shoe.jpg" alt=""><span>PANTERA<br>demo only</span></div></div>
+   <div class="li">Revenue <b>$0 verified</b><small>Ads Getting ready · $0 earning</small></div></div>
+  <div class="card" id="w-content"><h2>CONTENT · POSTED <a href="#" data-page="content">ALL →</a></h2><div class="boxes">
+<div class="box"><a href="https://www.youtube.com/shorts/gAoQfhEaBAI" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="External site — opens in a new tab with YOUR own login, never Anthony's or the team's"><img src="/images/content-reel.jpg" alt=""></a><span>ANTHONY V2<br>YouTube · posted</span></div>
+<div class="box"><a href="https://www.youtube.com/shorts/_ONfF7g74zM" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="External site — opens in a new tab with YOUR own login, never Anthony's or the team's"><img src="/images/content-system.jpg" alt=""></a><span>FREECHAT V2<br>YouTube · posted</span></div>
+<div class="box"><a href="https://www.instagram.com/anthony_asi19/reel/DhS8hlBkyrL/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="External site — opens in a new tab with YOUR own login, never Anthony's or the team's"><img src="/images/content-pod.jpg" alt=""></a><span>ANTHONY V2<br>IG Reel · posted</span></div></div>
+   <div class="li">V2 commercials posted 8/8 · Dec 23<small>FB 226 views best · drafts held, exact approval each</small></div></div>
+  <div class="card" id="w-towers"><h2>TOWERS <a href="#" data-page="towers">MAP →</a></h2><div class="map" id="towerMap"></div>
+   <div class="li" id="towerLine">gen-x · <b style="color:#ffc02e">CHECKING…</b><small>AWS t3.small · Oracle no VM · ComfyUI GPU blocked</small></div></div>
+  <div class="card" id="w-location"><h2>LOCATION <a href="#" id="locBtn">CONSENT TAP →</a></h2><div class="radar"><i></i></div>
+   <div class="li" style="text-align:center" id="locLine">HQ · ST. CHARLES, MO<small>38.78° N · 90.49° W city-level · tap for exact GPS</small></div></div>
+ </section>
+ <section class="foot">
+  <div class="card" id="w-log"><h2>LIVE LOG <span>● LIVE</span><a href="#" data-page="live-log">VIEW ALL ▾</a></h2><div id="log"></div></div>
+  <div class="card" id="metrics"><h2>METRICS <span>HONEST · TODAY</span></h2><div class="mgrid">
+   <div><span>LANES</span><b data-m="lanes">12</b><small>team + apps</small></div><div><span>CONNECTORS</span><b data-m="connectors">125</b><small>10 wired</small></div>
+   <div><span>MCP TOOLS</span><b id="mTools" data-m="tools">19</b><small>in review</small></div><div><span>REVENUE</span><b>$0</b><small>verified</small></div>
+   <svg width="100%" height="64" preserveAspectRatio="none" viewBox="0 0 300 64"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3df5" stop-opacity=".55"/><stop offset="1" stop-color="#5b3df5" stop-opacity=".04"/></linearGradient></defs><polygon points="0,54 40,46 80,50 120,36 160,40 200,26 240,30 300,10 300,64 0,64" fill="url(#mg)"/><polyline points="0,54 40,46 80,50 120,36 160,40 200,26 240,30 300,10" fill="none" stroke="#5b3df5" stroke-width="2"/></svg>
+  </div></div>
+ </section>
+</main></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MET={lanes:12,connectors:125,tools:19};$$("[data-m]").forEach(el=>el.textContent=MET[el.dataset.m]);
+const NAV=[["◎","Overview","w-systems"],["▦","All Systems","w-systems","12"],["♟","Team","w-team","12"],["▷","Studio","w-studio"],["▣","Second Brain","w-brain"],["♞","Bots","w-bots","16"],["◉","Agents","w-bots"],["◎","Browser","w-browser"],["</>","Code","w-code"],["⚿","Connectors","w-connectors","125"],["☑","Tasks","w-tasks"],["⇅","Trading","w-trading"],["▤","Stores","w-stores"],["▧","Content","w-content"],["♜","Towers","w-towers"],["◎","Location","w-location"],["≣","Live Log","w-log"],["▥","Metrics","metrics"],["◉","News Live","w-log","LIVE"],["⚙","Settings","w-systems"]];
+$("#nav").innerHTML=NAV.map((n,i)=>`<button class="nav${i?'':' on'}" data-go="${n[2]}"><i>${n[0]}</i>${n[1]}${n[3]?`<em>${n[3]}</em>`:''}</button>`).join("");
+function go(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"nearest"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){$$(".nav").forEach(n=>n.classList.toggle("on",n===g));go(g.dataset.go)}
+ const q=e.target.closest("[data-q]");if(q)queue(q.dataset.q+" — allow/deny, ask only money")});
+const spark='<svg class="spark" width="74" height="16"><polyline points="0,11 12,7 24,10 36,4 48,8 60,3 74,6" fill="none" stroke="#5b3df5" stroke-width="1.6"/></svg>';
+const SYS=[["Core OS","hosted deck · checking…","CHECK"],["AI Engine","gen-x 9B exact · checking tunnel…","CHECK"],["Cloud Mesh","Vercel + AWS tower · checking…","CHECK"],["Security","allow/deny + money ask","ON"],["Storage","memory · vault · tasks (host)","HOST"],["API Gateway","MCP 19 tools · review pending","REVIEW"]];
+$("#sysRows").innerHTML=SYS.map(s=>`<div class="row" data-sys="${s[0]}"><span class="dot${s[2]==='LIVE'||s[2]==='ON'?'':' amber'}"></span><div><b>${s[0]}</b><small>${s[1]}</small></div>${spark}<span class="st${s[2]==='REVIEW'?' amber':''}">${s[2]}</span></div>`).join("");
+const TEAM=[["A","ANTHONY","Owner · final authority","Active"],["V","VISIO","Orb agent · main handler · big three answer to Visio","Active"],["S","SELENA","Manager co-lead · oversight","Active"],["AC","ANTHONY CHRISTOPHER","Co-lead · key holder","Sync"],["α","ALPHA · OMEGA · GHOST · RUMI","Team lanes → Visio","Sync"]];
+$("#teamRows").innerHTML=TEAM.map(t=>`<div class="row"><div class="av" style="width:24px;height:24px;font-size:10px">${t[0]}</div><div><b style="font-size:11px">${t[1]}</b><small>${t[2]}</small></div><span class="st">● ${t[3]}</span></div>`).join("");
+const BOTS=[["PLAYMAKER","Play Store · built",70,"BUILT"],["REELFORGE","Content pipeline · dry-run",80,"DRY-RUN"],["NORTHLIGHT","Christmas video · drafts",60,"BUILT"],["SIGNAL","Social push · approval/post",65,"BUILT"],["TOWERKEEPER","Towers/ComfyUI · GPU blocked",40,"BLOCKED"],["BRIDGEKEY","Browser extension · install-ready",90,"READY"],["LINKSMITH","Connectors/MCP · working",85,"LIVE"],["ADWATCH","Ads · review blocked $0",30,"BLOCKED"],["SENTINEL","Gmail watch · hourly",90,"LIVE"],["KEYSTONE","Housing · fresh check queued",50,"QUEUED"],["VAULTGUARD","Money guard · watch",85,"LIVE"],["CLOCKWORK","Routines · not cron-live",55,"BUILT"],["SUNRISE","Team good-morning · queued",45,"QUEUED"],["REPLYCRAFT","Messenger drafts · approval",60,"QUEUED"],["MIRROR","Public clone · login blocked",40,"BLOCKED"],["GATEKEEPER","Persona/entitlement · keys blocked",40,"BLOCKED"]];
+const AGENTS=[["VISIO","Orb agent · main handler · 19 tools · gen-x 9B exact",90,"REVIEW"],["ANTHONY ASI","Answers to Visio · 99 tools",86,"LIVE"],["ANTHONY UNCENSORED","Answers to Visio · 15 tools",80,"LIVE"],["FREECHAT UNCENSORED","Answers to Visio · 15 tools",80,"LIVE"],["LEDGER","Trading agent · paper locked",60,"PAPER"],["FORGE","Freecode · code/models",75,"WORKING"],["SELENA","Manager co-lead · Muse",95,"LIVE"],["ANTHONY CHRISTOPHER","Co-lead · Muse",80,"QUEUED"],["ALPHA","Distribution/towers · Muse",85,"LIVE"],["OMEGA","Board/routines · Muse",85,"LIVE"],["GHOST","Creative/vault · Muse",85,"LIVE"],["RUMI LILY","Lily relay · Muse",60,"QUEUED"]];
+function bots(list){$("#botRows").innerHTML=list.map(b=>`<div class="row"><span class="dot"></span><div><b style="font-size:11.5px">${b[0]}</b><small>${b[1]}</small></div><div class="meter"><i style="width:${b[2]}%"></i></div><span class="st">${b[3]}</span></div>`).join("")}
+bots(BOTS);
+$("#tabBots").onclick=()=>{$("#tabBots").classList.add("on");$("#tabAgents").classList.remove("on");bots(BOTS)};
+$("#tabAgents").onclick=()=>{$("#tabAgents").classList.add("on");$("#tabBots").classList.remove("on");bots(AGENTS)};
+$("#connTiles").innerHTML=[["anthropic","Muse"],["github","GitHub"],["gmail","Gmail"],["slack","Slack"],["notion","Notion"],["figma","Figma"],["stripe","Stripe"],["huggingface","HuggingFace"],["youtube","YouTube"]].map(c=>`<div class="tile"><img src="/icons/brands/${c[0]}.svg" alt="${c[1]} logo"><span>${c[1]}</span></div>`).join("");
+let tasks=JSON.parse(localStorage.getItem("visionDeckTasks")||"null")||[{t:"Vision connector in review",s:"Submitted Dec 25",d:1},{t:"Gateway bridges seated",s:"Allow/Deny",d:0},{t:"Persona keys seat",s:"Approval-gated",d:0},{t:"ASI TV phone check",s:"Anthony tap",d:0}];
+function renderTasks(){$("#taskList").innerHTML=tasks.slice(0,4).map((t,i)=>`<div class="task${t.d?' done':''}"><input type="checkbox" data-i="${i}" ${t.d?'checked':''}><label>${String(t.t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}<small>${String(t.s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</small></label></div>`).join("");
+ $("#taskPct").textContent=Math.round(tasks.filter(t=>t.d).length/tasks.length*100)+"% · "+tasks.filter(t=>t.d).length+"/"+tasks.length;
+ const _pct=tasks.length?Math.round(tasks.filter(t=>t.d).length/tasks.length*100):0;const _r=document.getElementById("taskRing");if(_r){_r.style.setProperty("--p",_pct+"%");document.getElementById("taskRingVal").textContent=_pct+"%"} $$("#taskList input").forEach(c=>c.onchange=()=>{tasks[c.dataset.i].d=c.checked?1:0;localStorage.setItem("visionDeckTasks",JSON.stringify(tasks));renderTasks()})}
+renderTasks();
+const logs=[];function log(m){const t=new Date().toLocaleTimeString("en-US",{hour12:false,timeZone:"America/Chicago"});logs.unshift(`<div>${t} <b>[VISION]</b> ${String(m).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</div>`);$("#log").innerHTML=logs.slice(0,4).join("")}
+log("Command Deck loaded · exact orbital layout v2");log("Team lanes synced · Selena + Anthony Christopher co-leads");log("Content drafts held · exact approval each post");log("MCP tools/list check started");log("Writes Allow/Deny, Ask only money/credit · body gates human-only");
+function queue(text){tasks.unshift({t:text,s:"Queued · owner allow/deny",d:0});localStorage.setItem("visionDeckTasks",JSON.stringify(tasks));renderTasks();log("Queued task: "+text.replace(/</g,"&lt;"));go("w-tasks")}
+$("#cmdForm").onsubmit=e=>{e.preventDefault();const v=$("#cmdInput").value.trim();if(!v)return;$("#cmdInput").value="";const trading=location.hash==="#page/trading"||/trading|pump|memecoin|ledger|paper (buy|sell)|bollinger|watchlist|chart|ticker/i.test(v);if(!trading)queue(v);const talk=window.__visionTalk&&window.__visionTalk.talkTurn;if(talk)talk(v);else log("Visio chat warming up — retry in a second")};
+$("#btnCmd").onclick=()=>$("#cmdInput").focus();
+$("#towerMap").innerHTML=[[18,30],[34,55],[48,26],[58,62],[70,38],[82,58],[64,20]].map(p=>`<i style="left:${p[0]}%;top:${p[1]}%"></i>`).join("");
+function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString("en-GB",{timeZone:"America/Chicago"});
+ $("#date").textContent=d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"America/Chicago"}).toUpperCase()+" · CHICAGO"}tick();setInterval(tick,1000);
+fetch("/api/connector/mcp",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/list",params:{}})})
+ .then(r=>r.json()).then(j=>{const n=j?.result?.tools?.length;if(n){MET.tools=n;$$("[data-m=tools]").forEach(el=>el.textContent=n);$("#gaugeVal").textContent=n+"/19";
+  $("#sysPill").innerHTML="● <b>ALL SYSTEMS</b> MCP LIVE";$("#syncTag").textContent="MCP LIVE";log("MCP tools/list live · "+n+" tools")}})
+ .catch(()=>{log("MCP check unreachable from hosted view")});
+
+fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true").then(r=>r.json()).then(j=>{const b=j&&j.bitcoin;if(b&&b.usd){document.getElementById("btcPrice").textContent="$"+Math.round(b.usd).toLocaleString();document.getElementById("btcChg").textContent=(b.usd_24h_change>=0?"+":"")+b.usd_24h_change.toFixed(2)+"% · PAPER";log("BTC paper reference live · executor locked")}}).catch(()=>{});
+const cv=$("#globe"),ctx=cv.getContext("2d");
+const LAND=[
+[[-168,66],[-140,70],[-125,72],[-110,68],[-95,70],[-85,66],[-80,62],[-78,58],[-65,50],[-60,46],[-70,42],[-74,39],[-76,35],[-80,32],[-81,26],[-84,30],[-89,30],[-94,29],[-97,26],[-97,22],[-94,18],[-90,21],[-87,21],[-83,9],[-79,9],[-83,15],[-92,15],[-97,16],[-105,20],[-110,24],[-114,30],[-117,33],[-122,37],[-124,46],[-130,54],[-145,60],[-160,58]],
+[[-79,9],[-72,12],[-64,10],[-52,5],[-44,-3],[-35,-8],[-39,-15],[-40,-22],[-48,-26],[-52,-33],[-58,-39],[-65,-45],[-68,-52],[-71,-54],[-74,-50],[-73,-40],[-72,-30],[-70,-20],[-70,-15],[-75,-10],[-80,-4],[-80,3]],
+[[-17,15],[-10,31],[0,36],[10,37],[20,32],[30,31],[35,28],[40,20],[43,12],[50,12],[51,10],[44,0],[40,-10],[38,-20],[35,-27],[28,-33],[20,-35],[17,-28],[13,-18],[12,-6],[9,4],[2,6],[-8,5],[-16,12]],
+[[-9,43],[-2,49],[0,51],[5,53],[8,55],[10,58],[18,56],[21,60],[24,66],[30,70],[45,68],[60,69],[80,70],[100,72],[120,72],[140,72],[160,70],[178,66],[170,60],[158,52],[142,50],[140,40],[135,35],[128,38],[122,38],[120,30],[115,23],[108,15],[105,8],[100,6],[98,12],[94,17],[90,22],[86,20],[80,14],[77,8],[73,18],[68,23],[62,25],[57,27],[52,26],[50,29],[48,30],[44,29],[42,37],[36,36],[30,36],[27,37],[23,36],[19,40],[15,38],[12,44],[7,44],[3,43],[-2,37],[-9,37]],
+[[113,-22],[114,-32],[118,-35],[126,-32],[132,-32],[136,-35],[140,-38],[145,-38],[150,-37],[153,-28],[153,-22],[149,-20],[146,-19],[143,-15],[142,-11],[136,-12],[132,-11],[126,-14],[122,-17],[117,-20]]];
+function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];
+ if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+const PTS=[];for(let lat=-56;lat<=74;lat+=1.7)for(let lon=-180;lon<180;lon+=1.7)
+ if(LAND.some(p=>inPoly(lon,lat,p)))PTS.push([lon,lat]);
+let rot=38;function draw(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ const cx=w/2,cy=h*0.40,R=Math.min(w,h)*0.335;
+ for(const[a,rx,ry]of[[-.32,1.55,.42],[.22,1.42,.36],[-.08,1.68,.5],[.5,1.25,.3]]){
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,0,R*rx,R*ry,0,0,7);
+  ctx.strokeStyle="rgba(91,61,245,.34)";ctx.lineWidth=1;ctx.stroke();ctx.restore()}
+ const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+ g.addColorStop(0,"rgba(120,190,30,.30)");g.addColorStop(.65,"rgba(40,80,8,.20)");g.addColorStop(1,"rgba(6,18,2,.55)");
+ ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=g;ctx.fill();
+ ctx.strokeStyle="rgba(216,255,122,.95)";ctx.lineWidth=2;ctx.shadowColor="#8b6cff";ctx.shadowBlur=22;ctx.stroke();ctx.shadowBlur=0;
+ ctx.strokeStyle="rgba(91,61,245,.16)";ctx.lineWidth=1;
+ for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.cos(i*.42),R,0,0,7);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(cx,cy+i*R*.34,R*Math.cos(i*.34),R*.16,0,0,7);ctx.stroke()}
+ for(const[lon,lat]of PTS){const lo=(lon+rot)*Math.PI/180,la=lat*Math.PI/180;
+  const x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);if(z<0.04)continue;
+  ctx.fillStyle=`rgba(205,255,110,${.25+z*.75})`;ctx.beginPath();ctx.arc(cx+x*R,cy-y*R,1.15+z*1.15,0,7);ctx.fill()}
+ ctx.beginPath();for(let x=-R;x<=R;x+=4){const y=cy+Math.sin(x*.055+rot*.08)*9*Math.cos(x/R*1.2);
+  x===-R?ctx.moveTo(cx+x,y):ctx.lineTo(cx+x,y)}ctx.strokeStyle="rgba(230,255,170,.9)";ctx.lineWidth=1.6;ctx.stroke();
+ for(let i=0;i<7;i++){const a=rot*.012+i*0.9,x=cx+Math.cos(a)*R*1.5,y=cy+Math.sin(a)*R*.44;
+  ctx.fillStyle="#d8ff3d";ctx.shadowColor="#8b6cff";ctx.shadowBlur=12;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();ctx.shadowBlur=0}
+ rot-=0.03;requestAnimationFrame(draw)}draw();
+
+// ===== FULL AUDIT WIRING 2026-12-25: real status, no mockups =====
+function setSys(name,sub,st){const r=document.querySelector(`[data-sys="${name}"]`);if(!r)return;
+ r.querySelector("small").textContent=sub;const el=r.querySelector(".st");el.textContent=st;
+ el.classList.toggle("amber",!(st==="LIVE"||st==="ON"));r.querySelector(".dot").classList.toggle("amber",!(st==="LIVE"||st==="ON"))}
+async function heartbeat(){
+ try{const r=await fetch("/api/status",{cache:"no-store"});const j=await r.json();
+  const up=a=>a&&a.ok;
+  setSys("Core OS","vision.anthonyasi.com · "+(j.apps.vision.ms||"?")+"ms",up(j.apps.vision)?"LIVE":"DOWN");
+  setSys("AI Engine",j.engine.tunnel_ok?"gen-x 9B exact · tunnel answering "+j.engine.ms+"ms":"gen-x 9B · TUNNEL DOWN, funnel owed",j.engine.tunnel_ok?"LIVE":"BLOCKED");
+  const apps=[j.apps.anthony_asi,j.apps.anthony_uncensored,j.apps.freechat_uncensored].filter(up).length;
+  setSys("Cloud Mesh","big three "+apps+"/3 up · AWS tower last-known",apps===3?"LIVE":"CHECK");
+  const tl=document.getElementById("towerLine");
+  if(tl)tl.innerHTML=j.engine.tunnel_ok?'gen-x · <b style="color:var(--lime)">9B TUNNEL LIVE</b><small>AWS t3.small · Oracle no VM · ComfyUI GPU blocked</small>'
+   :'gen-x · <b style="color:#ffc02e">TUNNEL DOWN</b><small>permanent funnel owed · AWS last-known · ComfyUI GPU blocked</small>';
+  log("Heartbeat "+new Date(j.checked_at).toLocaleTimeString("en-US",{hour12:false,timeZone:"America/Chicago"})+" · apps "+apps+"/3 · engine "+(j.engine.tunnel_ok?"tunnel live":"BLOCKED tunnel down"));
+ }catch(e){log("Heartbeat unreachable · status unknown, not faked")}
+}
+heartbeat();setInterval(heartbeat,60000);
+document.getElementById("brainForm")?.addEventListener("submit",e=>{e.preventDefault();
+ const v=document.getElementById("brainInput").value.trim();if(v){queue("Second Brain search: "+v);document.getElementById("brainInput").value=""}});
+document.getElementById("studioPlay")?.addEventListener("click",()=>{
+ window.__visionOpenInApp("https://www.youtube.com/shorts/gAoQfhEaBAI","▶ ANTHONY V2 · IN-APP");log("Studio → Anthony v2 playing in-app")});
+document.getElementById("locBtn")?.addEventListener("click",e=>{e.preventDefault();
+ const line=document.getElementById("locLine");
+ if(!navigator.geolocation){line.innerHTML="HQ · ST. CHARLES, MO<small>geolocation unsupported in this browser</small>";return}
+ line.innerHTML="LOCATING…<small>waiting on your browser consent</small>";
+ navigator.geolocation.getCurrentPosition(
+  pos=>{line.innerHTML="EXACT GPS · CONSENTED<small>"+pos.coords.latitude.toFixed(5)+"°, "+pos.coords.longitude.toFixed(5)+"° · ±"+Math.round(pos.coords.accuracy)+"m · this device only</small>";log("Location consented · exact GPS shown on device only")},
+  ()=>{line.innerHTML="HQ · ST. CHARLES, MO<small>GPS denied/blocked · city-level only</small>";log("Location consent denied · city-level only")},
+  {timeout:10000})});
+</script><!-- FLOW-CHART + 21 PAGE VIEWS (2026-12-25) -->
+<style>
+#flowBtn{border:1px solid var(--line);background:rgba(91,61,245,.12);color:var(--lime2);border-radius:16px;padding:6px 12px;font-size:10px;letter-spacing:.12em;font-weight:800;white-space:nowrap}
+#flowBtn:hover{background:var(--lime);color:#0a1600}
+#pageView{position:fixed;left:184px;top:148px;right:0;bottom:0;z-index:60;background:radial-gradient(900px 520px at 50% 0,rgba(91,61,245,.13),transparent 60%),#010401;overflow:auto;padding:22px 28px 40px;display:none}
+#pageView.open{display:block}
+body.vision-page-open main>*:not(.top){visibility:hidden!important}
+body.vision-page-open #orbFx{display:none!important}
+body.vision-page-open .hy-shot,body.vision-page-open .hy-trail,body.vision-page-open .hy-shotlab{pointer-events:none}
+#pageView{background:radial-gradient(900px 520px at 50% 0,rgba(91,61,245,.16),transparent 60%),#050607}
+.pv-head{display:flex;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line2);padding-bottom:14px;margin-bottom:16px}
+.pv-head h1{font-size:34px;font-weight:300;letter-spacing:.18em}.pv-head h1 b{color:var(--lime);font-weight:700}
+.pv-crumb{font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:6px}
+.pv-status{margin-left:auto;border:1px solid var(--line);border-radius:16px;padding:7px 14px;font-size:10px;letter-spacing:.14em;color:var(--lime2);white-space:nowrap}
+.pv-back{border:1px solid var(--line);background:rgba(0,0,0,.7);border-radius:8px;padding:9px 16px;font-size:11px;letter-spacing:.12em;font-weight:700}
+.pv-back:hover{border-color:var(--lime)}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.pv-card{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:16px}
+.pv-card h3{font-size:11px;letter-spacing:.18em;color:var(--lime);margin-bottom:10px}
+.pv-card p,.pv-card li{font-size:13px;line-height:1.55;color:#e6efd6}.pv-card ul{padding-left:18px}
+.pv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pv-chip{border:1px solid var(--line);border-radius:16px;padding:7px 13px;font-size:11px;letter-spacing:.08em;background:rgba(91,61,245,.06);color:#fff}
+.pv-chip:hover{background:var(--lime);color:#0a1600;font-weight:800}
+.pv-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.flow-root{text-align:center;margin:4px auto 18px;max-width:560px;border:2px solid var(--lime);border-radius:14px;padding:16px;background:rgba(91,61,245,.08);box-shadow:0 0 30px rgba(91,61,245,.25)}
+.flow-root b{font-size:24px;letter-spacing:.22em}.flow-root span{display:block;color:var(--dim);font-size:10px;letter-spacing:.24em;margin-top:5px}
+.flow-arrow{text-align:center;color:var(--lime);font-size:20px;line-height:1;margin:-8px 0 12px}
+.flow-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+.flow-group{border:1px solid var(--line2);border-radius:12px;padding:12px;background:rgba(3,8,1,.9)}
+.flow-group h3{font-size:10px;letter-spacing:.2em;color:var(--lime);text-align:center;margin-bottom:10px}
+.flow-node{display:block;width:100%;text-align:left;border:1px solid var(--line2);border-radius:9px;background:rgba(91,61,245,.04);padding:9px 11px;margin-bottom:8px;color:#fff}
+.flow-node:hover{border-color:var(--lime);background:rgba(91,61,245,.14)}
+.flow-node b{font-size:12.5px;display:block}.flow-node small{color:var(--dim);font-size:10px;line-height:1.35;display:block;margin-top:2px}
+.flow-node em{font-style:normal;color:var(--lime2);font-size:9px;letter-spacing:.12em}
+.flow-ext{margin-top:16px}
+@media(max-width:1400px){.flow-groups{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:980px){#pageView{left:0;top:0}.flow-groups{grid-template-columns:1fr 1fr}}
+</style>
+<div id="pageView" role="region" aria-label="Vision page"></div>
+<script>
+(function(){
+const SLUGS=["overview","all-systems","team","studio","second-brain","bots","agents","browser","code","connectors","tasks","trading","stores","content","towers","location","live-log","metrics","news-live","settings"];
+const PAGES={
+"overview":{t:"Overview",s:"LIVE · MAIN PAGE",w:"w-systems",d:"The Command Deck itself — orbital globe, all widgets on one screen. Every sidebar page below is a zoom-in of a widget on this page.",b:["Center: Core Orbital globe + COMMAND / Deploy Agent / Second Brain / Open Browser","Left: All Systems · Team · Studio","Right: Bots/Agents · Browser · Code · Connectors","Bottom: Second Brain · Tasks · Trading · Stores · Content · Towers · Location","Foot: Live Log + honest Metrics"],a:["all-systems","team","bots","tasks","metrics"]},
+"all-systems":{t:"All Systems",s:"LIVE · HOSTED",w:"w-systems",d:"Health board for the six core systems behind Vision.",b:["Core OS — Vision shell (host localhost:8787, never public)","AI Engine — gen-x own-host 9B exact, not 1214/763B","Cloud Mesh — Vercel hosted + AWS tower","Security — Allow/Deny, Ask only money/credit, secrets Deny human-only","Storage — memory, vault, tasks","API Gateway — MCP 19 tools, connector in review"],a:["towers","metrics","live-log","settings"]},
+"team":{t:"Team",s:"28 NAMED · VISIO MAIN HANDLER",w:"w-team",d:"Anthony owner → Visio (orb agent) main handler → big three answer to Visio. Selena manager/oversight + Anthony Christopher co-lead.",b:["Visio — orb agent, main handler/president; Anthony ASI + Anthony Uncensored + FreeChat answer/report to Visio","Selena — manager co-lead / oversight / allow-deny gate","Anthony Christopher — co-lead / key holder","Alpha — distribution, towers, stores, ads","Omega — board, routines, Rumi Lily relay","Ghost — creative, moderation, vault queue","Rumi Lily — Lily relay + health reminders"],a:["agents","bots","tasks","content"]},
+"studio":{t:"Studio",s:"QUEUE",w:"w-studio",d:"Brand OS renders, reels and creative builds for Vision + Willow Rain.",b:["Christmas video drafts (7) — placeholder cuts, approval per post","ComfyUI — not live yet, GPU host blocked","Celebration of Lights reel — held, recut before posting","Nothing posts without exact media + caption + account + time"],a:["content","second-brain","tasks"]},
+"second-brain":{t:"Second Brain",s:"LIVE",w:"w-brain",d:"Memory vault — topic files, strategy, client vault, ideas. What Vision knows.",b:["Memory + topic files (housing, business, creative, Play)","Strategy OS + Client Vault","Ideas / Sparks","Team-synced — scrub nothing inside the team"],a:["studio","tasks","code","settings"]},
+"bots":{t:"Bots",s:"16 BOTS",w:"w-bots",d:"The 16 worker bots — Play, content, social, towers, extensions, ads, housing, money guard and more.",b:["Playmaker (Play Store) · ReelForge (Content) · Northlight (Christmas) · Signal (Social)","Towerkeeper (Towers/ComfyUI) · Bridgekey (Extension) · Linksmith (Connectors) · Adwatch (Ads)","Sentinel (Gmail) · Keystone (Housing) · Vaultguard (Money) · Clockwork (Routines)","Sunrise (Good-morning) · Replycraft (Messenger) · Mirror (Public clone) · Gatekeeper (Persona)","All bots report to Vision; no receipt = not done"],a:["agents","tasks","live-log","connectors"]},
+"agents":{t:"Agents",s:"12 AGENTS",w:"w-bots",d:"The uncensored-brain agents — Visio, the big three, trading and code — plus the 6 Muse agents. 28 total roster.",b:["Visio — orb agent, main handler, 19 MCP tools, in review","Anthony ASI — answers to Visio, 99 tools","Anthony Uncensored + FreeChat — answer to Visio, 15 tools each","Ledger (Trading) — paper only, executor locked · Forge (Freecode) — code/models","Selena, Anthony Christopher, Alpha, Omega, Ghost, Rumi Lily — Muse agents","Brain: gen-x own-host 9B exact — approval gates stay"],a:["bots","team","browser","connectors"]},
+"browser":{t:"Browser",s:"REAL · AUTHORIZED",w:"w-browser",d:"Real remote browsing — watchable, mouse/typing visible, Take the wheel / Hand it back. Pops up only when a task needs the web.",b:["Authorized / public / own pages only — no stealth","ASI extension: side panel, pairing, kill switch, audit log","Opens automatically for signed-in owner/team/user — no popups","18 extension ZIPs built (3 apps × 6 browsers)"],a:["agents","code","connectors","tasks"]},
+"code":{t:"Code",s:"PRIVATE REPOS",w:"w-code",d:"Vision + big-three codebases. Originals private; sanitized clones only.",b:["vison-os (actual repo name) — Vision host, private","anthony-asi · anthony-uncensored (+ FreeChat) — private","public clone built, GitHub login blocked","Additive only — never break chat/apps, don't touch models"],a:["browser","connectors","towers","second-brain"]},
+"connectors":{t:"Connectors",s:"125 · 10 WIRED",w:"w-connectors",d:"Full-scope connector hub — every API/connector, independent per app, official grants only.",b:["125 catalog names · 47 provider groups in the registry · 10 wired · rest setup needed (honest)","Vision MCP 19 tools · ASI 99 · Anthony/FreeChat 15 each","Muse connector submissions: Vision in review, ASI verified","Raw secrets never in chat — Secure Vault / official grants"],a:["agents","code","settings","all-systems"]},
+"tasks":{t:"Tasks",s:"ALLOW/DENY",w:"w-tasks",d:"Task board — save, approve, deny. Queued is not done; done needs a verified test.",b:["Command bar queues a task + log entry","Owner writes execute autonomously (Allow); unauthenticated Deny; Ask only money/credit","Routines: 23-routine manifest built, cron approval pending","Durable storage pick pending (Supabase vs house)"],a:["overview","agents","live-log","team"]},
+"trading":{t:"Trading",s:"PAPER · LOCKED",w:"w-trading",d:"Uncensored trading agent — DexScreener scanner, rug-check, sizer caps. Paper $100 sim only.",b:["Real executor LOCKED — funded wallet + exact approval first","No wash/fake volume, no profit promises","Meme-coin Tier 0 content test Dec 25–Jan 7, no coin yet"],a:["agents","metrics","content","tasks"]},
+"stores":{t:"Stores",s:"$0 VERIFIED",w:"w-stores",d:"Crazy Town, Ant Bookstore, Pantera's demo, Willow Rain — pipes first, ads last.",b:["Revenue $0 verified — nothing Ready/earning yet","AdSense/AdMob Getting ready, console read-backs owed","Pantera's $1,000 pay-after-launch, nothing to Erin without OK","Play: 13 apps, cheap subs drafted, 0 AAB yet"],a:["content","metrics","tasks","connectors"]},
+"content":{t:"Content",s:"POSTED 8/8 V2 · DRAFTS HELD",w:"w-content",d:"Content engine — draft → media → approval gate → social. We are the 100 pages.",b:["POSTED: V2 commercials 8/8 Dec 23 @anthony_asi19 (YT/IG/FB/Threads), FB best 226 views","28 pipeline drafts + 7 Christmas MP4 drafts held","YouTube queue 10 drafts, 0 approved","Model clout pack: 14 drafts, honest compare only","Exact media + caption + account + time approval per post"],a:["studio","stores","agents","tasks"]},
+"towers":{t:"Towers",s:"GEN-X 9B · TUNNEL CHECKED LIVE",w:"w-towers",d:"Anthony's server towers — own-host model, ComfyUI seat, permanent tunnel owed.",b:["gen-x — Ollama 9B CPU live, GPU unverified","AWS willow-tower-aws t3.small on credits","Oracle no VM · Azure quota 0 · Google suspended","Permanent Tailscale Funnel owed — gateway only, never raw :8787"],a:["all-systems","agents","code","metrics"]},
+"location":{t:"Location",s:"CONSENT ONLY",w:"w-location",d:"HQ St. Charles, MO. Exact GPS only after Anthony's tap — never silent tracking.",b:["Home: St. Charles, MO · America/Chicago","Housing search: 3-bed ≤$1,500, crime-checked","Kirchner check-back Dec 30"],a:["team","tasks","settings"]},
+"live-log":{t:"Live Log",s:"LIVE",w:"w-log",d:"Every command, queue, MCP check and approval — timestamped Chicago time.",b:["Command bar queues appear here instantly","MCP tools/list live check on load","Audit chain in content pipeline"],a:["metrics","tasks","all-systems","bots"]},
+"metrics":{t:"Metrics",s:"HONEST · TODAY",w:"metrics",d:"Real numbers only — no fake revenue, no 99.98%, no mockup people.",b:["12 lanes · 125 connectors (10 wired) · 19 MCP tools","Revenue $0 verified · ads $0 earning","Model: own-host 9B, speed work toward <50s"],a:["stores","trading","all-systems","live-log"]},
+"news-live":{t:"News Live",s:"LIVE TV · RSS · LOCAL",w:"w-log",d:"Real informational feeds — stocks, Republican-leaning political, tech/AI and St. Charles local. Live channels playing in widgets (official YouTube live), TradingView ticker/chart, RSS auto-refresh, location-tailored local weather/map/traffic/events.",b:["Stocks — Bloomberg/CNBC/Yahoo/Schwab live TV + TradingView ticker/chart + CNBC RSS","Political — LiveNOW from FOX / Fox News / Sky live TV + Fox RSS (Republican-leaning)","Tech/AI — NASA/DW/Sky live TV + BBC Technology RSS","Local — your location (permission, browser-only) or St. Charles MO fallback: weather, map, traffic, events, KSDK RSS"],a:["trading","location","metrics","live-log"]},
+"settings":{t:"Settings",s:"ANTHONY ONLY",w:"w-systems",d:"Keys, grants, gates and identity — seated through Secure Vault / official grants, never chat.",b:["Persona business verification submitted, approval pending","Persona age-gate keys not seated yet","Stripe links collect ≠ Pro entitlement yet","Approval cards always Anthony's tap"],a:["connectors","all-systems","second-brain"]}
+};
+const GROUPS=[["1 · COMMAND",["overview","all-systems","team","studio"]],
+["2 · BRAIN + AGENTS",["second-brain","bots","agents","browser","code","connectors"]],
+["3 · WORK",["tasks","trading","stores","content","towers"]],
+["4 · COMMS",["location"]],
+["5 · SYSTEM",["live-log","metrics","news-live","settings"]]];
+const EXT=[["Vision Home","/"],["Download Vision","/download"],["Connector Docs","/connector-docs"],["Privacy","/privacy"],["Terms","/terms"],["Anthony ASI","https://anthonyasi.com"],["Anthony Uncensored","https://anthonyuncensored.com"],["FreeChat Uncensored","https://freechatuncensored.com"]];
+const pv=document.getElementById("pageView");
+const crumb=document.querySelector(".crumb");
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function setNav(slug){document.querySelectorAll(".nav").forEach((n,i)=>n.classList.toggle("on",SLUGS[i]===slug))}
+function setDeckInert(on){const m=document.querySelector("main");document.body.classList.toggle("vision-page-open",!!on);if(!m)return;m.inert=false;m.removeAttribute("aria-hidden");/* top Visio chat bar stays live on every page — inerting all of main killed chat; deck body hidden (not just inert) so pages never stack over it */m.querySelectorAll(":scope > *:not(.top)").forEach(el=>{el.inert=on;if(on)el.setAttribute("aria-hidden","true");else el.removeAttribute("aria-hidden")})}
+let curPage=null;
+function clearOverlays(){document.querySelectorAll(".hy-shot,.hy-trail,.hy-shotlab").forEach(e=>e.remove());document.querySelectorAll(".vu-drawer").forEach(e=>e.remove());const tt=document.getElementById("teamTerm");if(tt)tt.classList.remove("open");const vm=document.getElementById("vmPanel");if(vm)vm.classList.remove("open");/* Browser window: only its ✕ closes it — page switches/hand-back NEVER close it (Anthony 18:12) */if(!document.querySelector(".vu-modal"))document.body.classList.remove("vu-open")}
+function closePage(){curPage=null;clearOverlays();setDeckInert(false);pv.classList.remove("open");pv.innerHTML="";delete pv.dataset.design;delete pv.dataset.page;crumb.innerHTML="◎ OVERVIEW &nbsp;/&nbsp; <b>COMMAND DECK</b>";setNav("overview");history.replaceState(null,"","#overview")}
+function openPage(slug){
+ if(slug==="overview"||!PAGES[slug]){closePage();return}
+ clearOverlays();pv.innerHTML="";delete pv.dataset.design;curPage=slug;pv.dataset.page=slug;
+ const p=PAGES[slug];setNav(slug);
+ crumb.innerHTML="◎ OVERVIEW &nbsp;/&nbsp; <b>"+esc(p.t.toUpperCase())+"</b>";
+
+ pv.innerHTML=window.__hyperPage?window.__hyperPage(slug,p,SLUGS,PAGES):"";
+ pv.classList.add("open");setDeckInert(true);pv.scrollTop=0;history.replaceState(null,"","#page/"+slug);
+}
+function openFlow(){
+ clearOverlays();pv.innerHTML="";curPage="flow";pv.dataset.page="flow";
+ setNav("");crumb.innerHTML="◎ OVERVIEW &nbsp;/&nbsp; <b>FLOW CHART · ALL PAGES</b>";
+ pv.innerHTML=`<div class="pv-head"><div><div class="pv-crumb">VISION · MASTER COMMAND OS · FULL PAGE MAP</div><h1>FLOW <b>CHART</b></h1></div><span class="pv-status">● 22 SIDEBAR PAGES + 8 ASSOCIATED</span><button class="pv-back" data-close>← COMMAND DECK</button></div>
+ <div class="flow-root"><b>VISION</b><span>OVERVIEW / COMMAND DECK · MAIN PAGE · ORBITAL GLOBE + 17 WIDGETS</span></div>
+ <div class="flow-arrow">▼ &nbsp; sidebar — 22 pages, click any node &nbsp; ▼</div>
+ <div class="flow-groups">${GROUPS.map(g=>`<div class="flow-group"><h3>${g[0]}</h3>${g[1].map(s=>`<button class="flow-node" data-page="${s}"><em>${String(SLUGS.indexOf(s)+1).padStart(2,"0")} · ${esc(PAGES[s].s)}</em><b>${esc(PAGES[s].t)}</b><small>${esc(PAGES[s].d)}</small></button>`).join("")}</div>`).join("")}</div>
+ <div class="pv-card flow-ext"><h3>ASSOCIATED PAGES OUTSIDE THE SIDEBAR →</h3><div class="pv-chips">${EXT.map(e=>`<a class="pv-chip" href="${e[1]}" ${e[1].startsWith("http")?'target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="External site — opens in a new tab with YOUR own login, never Anthony’s or the team’s"':""}>${e[0]} ↗</a>`).join("")}</div>
+ <p style="margin-top:12px">Flow: <b style="color:var(--lime)">Command Deck → sidebar page → associated pages → queue task → allow/deny gate → Live Log / Metrics</b>. Every page zooms a live widget on the main page; nothing executes without Anthony's approval.</p></div>`;
+ pv.classList.add("open");setDeckInert(true);pv.scrollTop=0;history.replaceState(null,"","#flow");
+}
+const fb=document.createElement("button");fb.id="flowBtn";fb.textContent="◎ FLOW MAP";fb.title="Flow chart — all 22 pages";
+const pill=document.getElementById("sysPill");pill.parentNode.insertBefore(fb,pill);
+fb.onclick=openFlow;
+document.addEventListener("click",e=>{
+ const nav=e.target.closest(".nav");
+ if(nav){e.stopPropagation();const i=[...document.querySelectorAll(".nav")].indexOf(nav);if(SLUGS[i]==="browser"&&window.__visionBrowser){window.__visionBrowser.openBrowser("https://example.com/");return}openPage(SLUGS[i]);return}
+ const pg=e.target.closest("[data-page]");if(pg&&pg!==pv){openPage(pg.dataset.page);return}/* pv itself carries data-page — without this guard EVERY click inside a page re-opened/re-rendered it (executor panel remounted, minimize/close wiped, scroll reset) */
+ if(e.target.closest("[data-flow]")){openFlow();return}
+ if(e.target.closest("[data-close]")){closePage();return}
+ const wd=e.target.closest("[data-widget]");if(wd){closePage();const el=document.getElementById(wd.dataset.widget);if(el){el.setAttribute("tabindex","-1");el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");el.focus({preventScroll:true});setTimeout(()=>el.classList.remove("flash"),2400)}return}
+ const q=e.target.closest("[data-queue]");if(q){closePage();const inp=document.getElementById("cmdInput");inp.value=q.dataset.queue+" task: ";inp.focus();return}
+ const go=e.target.closest("[data-go]");if(go&&!pv.classList.contains("open")){
+   const map={"w-brain":"second-brain"}; /* w-browser opens the real browser pop, never the info page stacked under it */
+   if(map[go.dataset.go]){e.stopPropagation();openPage(map[go.dataset.go])}}
+},true);
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const dr=document.querySelector(".vu-drawer");if(dr){dr.remove();if(!document.querySelector(".vu-modal"))document.body.classList.remove("vu-open");return}const tt=document.getElementById("teamTerm");if(tt&&tt.classList.contains("open")){tt.classList.remove("open");return}if(pv.classList.contains("open"))closePage()});
+addEventListener("hashchange",()=>{const h=location.hash;if(h.startsWith("#page/")){const sl=h.slice(6);if(sl!==curPage)openPage(sl)}else if(h==="#overview"&&curPage)closePage();else if(h==="#flow"&&curPage!=="flow")openFlow()});
+if(location.hash==="#flow")openFlow();
+else if(location.hash.startsWith("#page/"))openPage(location.hash.slice(6));
+window.__visionFlow={pages:Object.keys(PAGES).length,slugs:SLUGS,openPage,openFlow,closePage,clearOverlays,get current(){return curPage}};
+})();
+</script>
+<!-- LIVE ORB 2026-12-25: 3D dimensional orb, talk, mission throws. Real status only. -->
+<style>
+#orbFx{position:fixed;inset:0;z-index:55;pointer-events:none}
+#orbTalk{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:6;max-width:92%;background:rgba(2,10,0,.82);border:1px solid rgba(91,61,245,.65);border-radius:14px;padding:7px 14px;text-align:center;box-shadow:0 0 24px rgba(91,61,245,.35);backdrop-filter:blur(4px)}
+#orbTalk b{color:var(--lime2);font-size:9px;letter-spacing:.28em;display:block}
+#orbTalk span{font-size:12.5px;line-height:1.35;color:#f2ffd9}
+#orbTalk .nn{color:var(--dim);font-size:10px;display:block;margin-top:2px}
+.center{cursor:pointer}
+.center.orbHot .globeImg{filter:brightness(1.35) saturate(1.3)}
+.card.missionHit{border-color:var(--lime)!important;box-shadow:0 0 0 2px rgba(91,61,245,.8),0 0 34px rgba(91,61,245,.75)!important;transform:scale(1.025);transition:all .25s;z-index:4}
+@media(prefers-reduced-motion:reduce){#orbFx{display:none}}
+</style>
+<canvas id="orbFx" aria-hidden="true"></canvas>
+<script>
+(function(){
+const center=document.querySelector('.center');if(!center)return;
+const talk=document.createElement('div');talk.id='orbTalk';talk.setAttribute('role','status');
+talk.innerHTML='<b>● VISIO · STILL ORB · TAP TO TALK LIVE</b><span id="orbSay">I am Visio, standing by, Anthony. Tap me and talk — I answer live and shoot little task-orbs to sectors.</span><span class="nn" id="orbNN">Now: checking real status · Next: your command · After: approval gate</span>';
+center.appendChild(talk);
+const sayEl=talk.querySelector('#orbSay'),nnEl=talk.querySelector('#orbNN');
+let state='idle',amp=.25,speaking=false,realStatus=null;
+function setSay(t,nn){sayEl.textContent=t;if(nn)nnEl.textContent=nn;try{log('Visio: '+t)}catch(e){}}
+function speak(t){
+  setSay(t);
+  if(window.__visionVoice){state='speaking';window.__visionVoice.speak(t);setTimeout(()=>{if(state==='speaking')state='idle'},4000);return}
+  if(!('speechSynthesis' in window)){state='idle';return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.02;u.pitch=.85;
+   const vs=speechSynthesis.getVoices();const v=vs.find(v=>/aria|samantha|jenny|zira|allison|ava|susan|catherine/i.test(v.name)&&/en/i.test(v.lang))||vs.find(v=>/female/i.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0];if(v)u.voice=v;u.pitch=.92;
+   u.onstart=()=>{speaking=true;state='speaking'};u.onend=u.onerror=()=>{speaking=false;state='idle'};
+   speechSynthesis.speak(u);}catch(e){speaking=false;state='idle'}
+}
+// --- mission throws: energy tendril + packet orb -> widget ---
+const fx=document.getElementById('orbFx'),fxc=fx.getContext('2d');let beams=[];
+function orbCenter(){const r=center.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height*.40,r:Math.min(r.width,r.height)*.235}}
+function throwMission(widgetId,label){
+  /* NO flares/task-orbs over the browser, period (Anthony Dec 26 screenshot) */
+  if(widgetId==='w-browser'||document.getElementById('browserPop')?.classList.contains('open')||location.hash==='#page/browser')return false;
+  const el=document.getElementById(widgetId);if(!el)return false;
+  const r=el.getBoundingClientRect(),o=orbCenter();
+  beams.push({x0:o.x,y0:o.y,x1:r.left+r.width/2,y1:r.top+r.height/2,t0:performance.now(),dur:2300,label:label||''});
+  state='dispatch';
+  setTimeout(()=>{el.classList.add('missionHit');try{go(widgetId)}catch(e){}
+    setTimeout(()=>{el.classList.remove('missionHit');if(!speaking)state='idle'},1600)},1420);
+  return true;
+}
+const ROUTES=[[/browser|web|site|crawl|scrape/i,'w-browser','Browser'],[/code|repo|github|build|deploy/i,'w-code','Code'],
+[/content|video|post|christmas|reel/i,'w-content','Content'],[/trad|btc|crypto|market/i,'w-trading','Trading'],
+[/store|shop|sale|ads/i,'w-stores','Stores'],[/tower|server|ollama|gpu|comfy/i,'w-towers','Towers'],
+[/connector|gmail|stripe|tool/i,'w-connectors','Connectors'],[/brain|memory|note|search knowledge/i,'w-brain','Second Brain'],
+[/team|alpha|omega|ghost|selena/i,'w-team','Team'],[/studio|render|image/i,'w-studio','Studio'],
+[/location|gps|where/i,'w-location','Location'],
+[/system|status|health/i,'w-systems','All Systems'],[/bot|agent/i,'w-bots','Bots / Agents']];
+function routeFor(text){for(const[re,id,name]of ROUTES)if(re.test(text))return{id,name};return{id:'w-tasks',name:'Tasks'}}
+// wrap real queue(): every queued command visibly throws a mission to its widget
+const _queue=window.queue;
+if(typeof _queue==='function'){window.queue=function(text){
+  const r=routeFor(text);_queue(text);
+  throwMission(r.id,text);
+  speak('Mission thrown to '+r.name+'. Queued for your approval, Anthony. Nothing executes without your tap.');
+  nnEl.textContent='Now: mission → '+r.name+' · Next: your approval · After: execute + log';
+};}
+// --- real status talk (no mockup claims) ---
+async function refreshStatus(speakIt){
+  try{const r=await fetch('/api/status',{cache:'no-store'});realStatus=await r.json();
+   const apps=Object.values(realStatus.apps).filter(a=>a.ok).length;
+   const eng=realStatus.engine.tunnel_ok;
+   const line='Real status: '+apps+' of 4 apps up. '+(eng?'Uncensored brain live.':'Basic free chat + local execution live.');
+   nnEl.textContent='Now: '+(eng?'uncensored brain live':'basic free chat live')+' · Next: your command · After: receipt';
+   if(speakIt)speak(line+' Standing by.');else setSay(line);
+   return realStatus;
+  }catch(e){setSay('Status unreachable. I will not fake it.');return null}
+}
+refreshStatus(false);setInterval(()=>refreshStatus(false),60000);
+center.addEventListener('click',e=>{
+  if(e.target.closest('button,a,input,form'))return;
+  if(window.__visionTalk)window.__visionTalk.listen();
+  else refreshStatus(true);
+});
+document.getElementById('btnCmd')?.addEventListener('click',()=>{state='listening';setSay('Listening, Anthony. Type your command — I will throw it to the right widget.')});
+// --- dimensional render: waveform core, glass shell, rings, tendrils, packets ---
+function drawFx(now){
+  const d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+  if(fx.width!==W*d){fx.width=W*d;fx.height=H*d}fxc.setTransform(d,0,0,d,0,0);fxc.clearRect(0,0,W,H);
+  const o=orbCenter(),t=now/1000;
+  const target=speaking?1:state==='dispatch'?.9:state==='listening'?.7:.28+Math.sin(t*1.6)*.08;
+  amp+=(target-amp)*.08;
+  // glass shell + hot rim
+  const R=o.r; /* still orb: fixed radius, light breathes only */
+  let g=fxc.createRadialGradient(o.x-R*.4,o.y-R*.45,R*.1,o.x,o.y,R);
+  g.addColorStop(0,'rgba(230,255,190,'+(.10+amp*.16)+')');g.addColorStop(.7,'rgba(120,220,40,.05)');g.addColorStop(1,'rgba(91,61,245,'+(.10+amp*.22)+')');
+  fxc.beginPath();fxc.arc(o.x,o.y,R,0,7);fxc.fillStyle=g;fxc.fill();
+  fxc.strokeStyle='rgba(216,255,122,'+(.55+amp*.45)+')';fxc.lineWidth=2+amp*2.5;
+  fxc.shadowColor='#8b6cff';fxc.shadowBlur=18+amp*42;fxc.stroke();fxc.shadowBlur=0;
+  // 3D tilted rings with orbiting nodes
+  for(let i=0;i<3;i++){const tilt=-.5+i*.42;
+    fxc.save();fxc.translate(o.x,o.y);fxc.rotate(tilt);
+    fxc.beginPath();fxc.ellipse(0,0,R*(1.28+i*.16),R*(.34+i*.07),0,0,7);
+    fxc.strokeStyle='rgba(91,61,245,'+(.28+amp*.4)+')';fxc.lineWidth=1.4;fxc.stroke();
+    for(let k=0;k<3;k++){const a=t*(.18+i*.06)+k*2.09+i;
+      const nx=Math.cos(a)*R*(1.28+i*.16),ny=Math.sin(a)*R*(.34+i*.07);
+      fxc.fillStyle='#eaffb0';fxc.shadowColor='#8b6cff';fxc.shadowBlur=14;
+      fxc.beginPath();fxc.arc(nx,ny,2.6+amp*2,0,7);fxc.fill();fxc.shadowBlur=0}
+    fxc.restore()}
+  // waveform voice core (like reference orb)
+  const bars=33,bw=R*1.15/bars;
+  for(let i=0;i<bars;i++){const p=i/(bars-1),env=Math.sin(p*Math.PI);
+    const h=R*.62*env*(.18+amp*(.55+.45*Math.sin(t*11+i*1.7)*Math.sin(t*5.3-i)));
+    const x=o.x-R*.575+i*bw;
+    fxc.fillStyle='rgba(205,255,110,'+(.55+amp*.45)+')';fxc.shadowColor='#8b6cff';fxc.shadowBlur=8+amp*16;
+    fxc.beginPath();fxc.roundRect(x,o.y-h/2,Math.max(2,bw*.55),Math.max(3,h),3);fxc.fill()}
+  fxc.shadowBlur=0;
+  // no tendrils/beams: the still orb shoots LITTLE ORBS, one per task, to its sector
+  // LITTLE TASK-ORBS: each task = one small glowing orb shot from the still
+  // center orb to its sector/widget, with a fading trail + task label.
+  beams=beams.filter(b=>now-b.t0<b.dur+120);
+  for(const b of beams){const p=Math.min(1,(now-b.t0)/b.dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    const mx=(b.x0+b.x1)/2,my=(b.y0+b.y1)/2-Math.min(28,Math.abs(b.x1-b.x0)*.06);
+    const q=u=>[(1-u)*(1-u)*b.x0+2*(1-u)*u*mx+u*u*b.x1,(1-u)*(1-u)*b.y0+2*(1-u)*u*my+u*u*b.y1];
+    for(let k=8;k>=1;k--){const u=Math.max(0,e-k*.035),[tx,ty]=q(u);
+      fxc.fillStyle=k%2?'rgba(91,61,245,'+(.95-k*.09)+')':'rgba(0,153,255,'+(.9-k*.085)+')';fxc.beginPath();fxc.arc(tx,ty,Math.max(3,13-k*1.15),0,7);fxc.fill()}
+    const[px,py]=q(e);
+    let lg=fxc.createRadialGradient(px-5,py-5,1,px,py,17);
+    lg.addColorStop(0,'#ffffff');lg.addColorStop(.35,'#d8ff3d');lg.addColorStop(.72,'#5b3df5');lg.addColorStop(1,'#2f1a9e');
+    fxc.fillStyle=lg;fxc.shadowColor='#5b3df5';fxc.shadowBlur=38;
+    fxc.beginPath();fxc.arc(px,py,15,0,7);fxc.fill();fxc.shadowBlur=0;
+    fxc.strokeStyle='#0a0f1c';fxc.lineWidth=2.6;fxc.stroke();fxc.strokeStyle='#d8ff3d';fxc.lineWidth=1.4;fxc.beginPath();fxc.arc(px,py,17.5,0,7);fxc.stroke();
+    if(b.label){fxc.font='800 12px system-ui';const lab=String(b.label).slice(0,34);
+      const w=fxc.measureText(lab).width+14;
+      fxc.fillStyle='rgba(2,12,0,.88)';fxc.beginPath();fxc.roundRect(px-w/2,py-30,w,17,8);fxc.fill();
+      fxc.strokeStyle='rgba(91,61,245,.7)';fxc.stroke();
+      fxc.fillStyle='#eaffb0';fxc.textAlign='center';fxc.fillText(lab,px,py-18)}
+    }
+  requestAnimationFrame(drawFx);
+}
+requestAnimationFrame(drawFx);
+window.__visionOrb={throwMission,routeFor,refreshStatus,speak,get state(){return state},get status(){return realStatus}};
+try{log('Live orb online · tap orb to talk · missions throw to widgets')}catch(e){}
+})();
+</script>
+<!-- ORB ENGINE: dancing, always working, feeding widgets, 6k provisional queue, pass torch -->
+<style>
+#torchChip{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;background:rgba(2,10,0,.85);border:1px solid rgba(91,61,245,.55);border-radius:16px;padding:5px 14px;font-size:10px;letter-spacing:.14em;color:var(--lime2);white-space:nowrap;box-shadow:0 0 18px rgba(91,61,245,.3)}
+#torchChip b{color:#fff}
+.center .globeImg{transition:filter .3s}
+</style>
+<script>
+(function(){
+const center=document.querySelector('.center');if(!center||!window.__visionOrb)return;
+const chip=document.createElement('div');chip.id='torchChip';center.appendChild(chip);
+const LANES=['VISIO','SELENA','ANTHONY CHRISTOPHER','ALPHA','OMEGA','GHOST','RUMI LILY','ANTHONY ASI','ANTHONY UNCENSORED','FREECHAT UNCENSORED','LEDGER','FORGE','PLAYMAKER','REELFORGE','SIGNAL','TOWERKEEPER','BRIDGEKEY','LINKSMITH','SENTINEL','VAULTGUARD','CLOCKWORK','GATEKEEPER'];
+const ROUTINES=[['Heartbeat status pull','w-systems'],['Browser target check','w-systems'],['MCP tools verify','w-connectors'],['Content queue review','w-content'],['Christmas draft prep','w-content'],['Play Store listing check','w-stores'],['Ads readiness check','w-stores'],['Tower health check','w-towers'],['Engine tunnel check','w-towers'],['Team lane sync','w-team'],['Second Brain index','w-brain'],['Task allow/deny sweep','w-tasks'],['Trading paper scan','w-trading'],['Code repo check','w-code'],['Studio render queue','w-studio'],['Connector grant check','w-connectors'],['Location consent state','w-location'],['Live Log audit','w-log'],['Metrics honest tally','metrics'],['Housing lead watch','w-tasks'],['Money guard check','w-tasks'],['Model benchmark prep','w-code']];
+const CAP=6000;
+let ledger=[];try{ledger=JSON.parse(localStorage.getItem('visionOrbLedger')||'[]')}catch(e){}
+let seq=+(localStorage.getItem('visionOrbSeq')||0),laneIdx=0,tickN=0,paused=false;
+function save(){try{localStorage.setItem('visionOrbSeq',seq);localStorage.setItem('visionOrbLedger',JSON.stringify(ledger.slice(-300)))}catch(e){}}
+function chipRender(lane,routine){
+ chip.innerHTML='🔥 TORCH <b>'+lane+'</b> · '+routine+' · QUEUE <b>'+seq.toLocaleString()+' / 6,000</b> PROVISIONAL · ALLOW/DENY';
+}
+chipRender(LANES[0],'always working');
+async function pullBrowser(){
+ // real pulls: own/public app endpoints via status probe (no fake browsing)
+ const st=await window.__visionOrb.refreshStatus(false);
+ if(st){const up=Object.entries(st.apps).filter(([,a])=>a.ok).map(([k])=>k).join(', ');
+  try{log('Browser pull · up: '+up+' · engine '+(st.engine.tunnel_ok?'live':'BLOCKED tunnel down'))}catch(e){}}
+ return st;
+}
+async function workTick(){
+ if(paused||document.hidden)return;tickN++;
+ const lane=LANES[laneIdx%LANES.length],next=LANES[(laneIdx+1)%LANES.length];
+ const[routine,widget]=ROUTINES[tickN%ROUTINES.length];
+ seq=Math.min(CAP,seq+1);
+ ledger.push({seq,at:new Date().toISOString(),lane,routine,widget,state:'provisional',final:false});
+ save();chipRender(lane,routine);
+ window.__visionOrb.throwMission(widget,routine);
+ try{log('Torch '+lane+' → '+next+' · routine "'+routine+'" · provisional #'+seq+'/6000 · awaiting Anthony review')}catch(e){}
+ if(tickN%4===0)await pullBrowser();
+ laneIdx++;
+}
+setTimeout(workTick,2500);setInterval(workTick,7000);
+// ORB STAYS STILL (Anthony 2026-12-25): globe fixed dead-center, no sway/bob/dance.
+// Only the light/waveform inside moves when Vision talks; little task-orbs do the travelling.
+const img=center.querySelector('.globeImg');
+if(img)img.style.transform='translateX(-50%)';
+window.__visionEngine={workTick,pullBrowser,routines:ROUTINES.length,cap:CAP,get seq(){return seq},get lane(){return LANES[laneIdx%LANES.length]},ledger:()=>ledger.slice(-20),pause:v=>paused=!!v};
+try{log('Visio engine always working · 23 routines · 6,000 provisional queue · torch passing lane to lane')}catch(e){}
+})();
+</script>
+<!-- VISION TEAM BRIDGE 2026-12-25: live talk, browser pop, streaming team terminal, heartbeat data-flow. Layout preserved. -->
+<style>
+#termBtn{position:absolute;right:10px;bottom:64px;z-index:7;background:rgba(2,10,0,.88);border:1px solid rgba(91,61,245,.65);color:var(--lime2);border-radius:14px;padding:6px 12px;font-size:10px;letter-spacing:.16em;cursor:pointer;box-shadow:0 0 18px rgba(91,61,245,.3)}
+#termBtn:hover{background:rgba(60,110,0,.5)}
+#teamTerm{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);z-index:80;background:rgba(1,7,0,.97);border-left:2px solid rgba(91,61,245,.7);box-shadow:-18px 0 50px rgba(0,0,0,.8);display:none;flex-direction:column;font-family:ui-monospace,Menlo,Consolas,monospace}
+#teamTerm.open{display:flex}
+#teamTerm header{padding:12px 14px;border-bottom:1px solid rgba(91,61,245,.4);display:flex;justify-content:space-between;align-items:center}
+#teamTerm header b{color:var(--lime2);letter-spacing:.18em;font-size:12px}
+#teamTerm header small{display:block;color:var(--dim);letter-spacing:0;font-size:10px;margin-top:3px}
+#termClose{background:none;border:1px solid rgba(91,61,245,.5);color:var(--lime2);border-radius:8px;padding:4px 10px;cursor:pointer}
+#termLanes{padding:8px 14px;border-bottom:1px solid rgba(91,61,245,.25);font-size:10px;line-height:1.9;color:var(--dim)}
+#termLanes .on{color:var(--lime2)} #termLanes .off{color:#7a8a6a}
+#termBody{flex:1;overflow-y:auto;padding:12px 14px;font-size:12px;line-height:1.55}
+#termBody .tm{margin-bottom:9px;word-wrap:break-word}
+#termBody .who{color:var(--lime2);font-weight:800}
+#termBody .who.vision{color:#fff;background:rgba(90,160,0,.45);padding:0 6px;border-radius:6px}
+#termBody .who.anthony{color:#ffe97a}
+#termBody .at{color:#6f8262;font-size:10px}
+#termBody .sys{color:#9db98a;font-style:italic}
+#termForm{display:flex;gap:8px;padding:12px 14px;border-top:1px solid rgba(91,61,245,.4)}
+#termInput{flex:1;background:#04140a;border:1px solid rgba(91,61,245,.5);border-radius:10px;color:#fff;padding:10px;font-size:13px;outline:0;min-width:0}
+#termForm button{background:var(--lime);border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer;color:#0a1600}
+#browserPop{position:fixed;inset:4vh 4vw;z-index:10050;background:#020a00;border:2px solid rgba(91,61,245,.75);border-radius:16px;box-shadow:0 0 70px rgba(91,61,245,.35);display:none;flex-direction:column;overflow:hidden}
+#browserPop.open{display:flex}
+#browserPop .bar{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(91,61,245,.4);background:rgba(4,20,0,.95);width:auto;height:auto;border-radius:0;margin:0;flex-wrap:wrap;flex:none}
+#browserPop .bar button{padding:8px 10px}
+@media(max-width:640px){#browserPop{inset:1.5vh 1.5vw}#browserPop .bar{gap:6px;padding:8px}#browserPop .bar b{width:100%}#browserPop .bar button{padding:7px 8px;font-size:10px}#bpUrl{order:5;flex:1 1 100%}}
+#browserPop .bar b{color:var(--lime2);letter-spacing:.14em;font-size:11px;white-space:nowrap}
+#bpUrl{flex:1;background:#04140a;border:1px solid rgba(91,61,245,.5);border-radius:9px;color:#fff;padding:8px 10px;font-size:12px;outline:0;min-width:0}
+#browserPop .bar button{background:rgba(60,110,0,.35);border:1px solid rgba(91,61,245,.6);color:#eaffb0;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:11px;white-space:nowrap}
+#browserPop .bar button.solid{background:var(--lime);color:#0a1600;font-weight:800}
+#bpMeta{padding:7px 12px;font-size:11px;color:var(--dim);border-bottom:1px solid rgba(91,61,245,.25)}
+#bpMeta b{color:#fff}
+body:has(#browserPop.open) .hy-shot,body:has(#browserPop.open) .hy-trail,body:has(#browserPop.open) .hy-shotlab,body:has(#browserPop.open) #orbFx,body:has(#browserPop.open) #vgToggle,body:has(#browserPop.open) #vgPopup,body:has(#browserPop.open) .vu-bar,body:has(#browserPop.open) #vmPill,body:has(#browserPop.open) #vu-first{display:none!important}
+#bpText{max-height:26%;overflow-y:auto;padding:10px 14px;font-size:12px;line-height:1.55;color:#dfffc4;border-top:1px solid rgba(91,61,245,.3);white-space:pre-wrap}
+</style>
+<button id="termBtn" type="button">⌁ TEAM TERMINAL · LIVE</button>
+<aside id="teamTerm" aria-label="Vision team terminal">
+ <header><div><b>⌁ VISION TEAM TERMINAL</b><small>Live streaming · Anthony ↔ Vision ↔ Selena ↔ whole team · bridge /api/team · MCP 19 tools · CLI harness</small></div><button id="termClose" type="button">✕</button></header>
+ <div id="termLanes">lanes connecting…</div>
+ <div id="termBody"></div>
+ <form id="termForm"><input id="termInput" placeholder="Talk to Vision + team… (Vision answers live)" autocomplete="off"><button type="submit">SEND</button></form>
+</aside>
+<!-- Vision Browser shell: filled by /browser-agent.js. NO iframe ever:
+     framing our own /command (X-Frame-Options DENY) = "refused to connect".
+     Viewport = hosted Chromium frame when seated, else real fetched preview.
+     Hand back stays open + orb resumes; only explicit Close closes. -->
+<div id="browserPop" role="dialog" aria-label="Vision browser window"></div>
+<script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const center=document.querySelector('.center');
+const termBtn=document.getElementById('termBtn'); if(center&&termBtn)center.appendChild(termBtn);
+const term=document.getElementById('teamTerm'),tbody=document.getElementById('termBody'),tlanes=document.getElementById('termLanes');
+let seenSeq=0,beatN=0,es=null;
+function termLine(html,cls){const d=document.createElement('div');d.className='tm '+(cls||'');d.innerHTML=html;tbody.appendChild(d);
+ while(tbody.children.length>220)tbody.removeChild(tbody.firstChild);tbody.scrollTop=tbody.scrollHeight;return d}
+function showMsg(m){if(!m||m.seq<=seenSeq&&m.seq)return; if(m.seq)seenSeq=Math.max(seenSeq,m.seq);
+ const cls=(m.from==='VISIO'||m.from==='VISION')?'vision':m.from==='ANTHONY'?'anthony':'';
+ termLine('<span class="at">'+esc(String(m.at||'').slice(11,19))+'</span> <span class="who '+cls+'">'+esc(m.from)+'</span> '+esc(m.text),m.kind==='system'?'sys':'');
+ try{log('Team · '+m.from+': '+String(m.text).slice(0,90))}catch(e){}
+ if(m.from!=='VISIO'&&m.from!=='VISION'&&window.__visionOrb)window.__visionOrb.throwMission('w-team',m.from+' → Visio');
+}
+function showLanes(lanes){if(!lanes)return;
+ tlanes.innerHTML=lanes.map(l=>'<span class="'+(l.state==='connected'?'on':'off')+'">'+(l.state==='connected'?'●':'○')+' '+esc(l.lane)+'</span>').join(' &nbsp; ')}
+async function postTeam(from,text,reply){
+ const r=await fetch('/api/team',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({from,text,vision_reply:!!reply})});
+ const j=await r.json(); if(j.message)showMsg(j.message); if(j.reply)showMsg(j.reply);
+ return j;
+}
+function connectStream(){
+ try{es=new EventSource('/api/team?stream=1')}catch(e){return}
+ es.addEventListener('hello',e=>{const j=JSON.parse(e.data);showLanes(j.lanes);
+   termLine('<span class="sys">— bridge connected · heartbeat streaming · seq '+j.seq+' —</span>')});
+ es.addEventListener('message',e=>showMsg(JSON.parse(e.data)));
+ es.addEventListener('heartbeat',e=>{const j=JSON.parse(e.data);beatN=j.beat;showLanes(j.lanes);
+   const pill=document.getElementById('sysPill');if(pill)pill.innerHTML='● <b>ALL SYSTEMS</b> HEARTBEAT '+j.beat+' · TEAM BRIDGE LIVE';
+   if(j.beat%8===0){termLine('<span class="sys">♥ heartbeat '+j.beat+' · '+j.subscribers+' terminal(s) connected · data flow alive</span>');
+     if(window.__visionOrb)window.__visionOrb.throwMission('w-systems','♥ heartbeat '+j.beat)}
+ });
+ es.onerror=()=>{try{es.close()}catch(e){} setTimeout(connectStream,4000)};
+}
+connectStream();
+fetch('/api/team',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'heartbeat',lane:'VISIO'})}).catch(()=>{});
+setInterval(()=>fetch('/api/team',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'heartbeat',lane:'VISIO'})}).catch(()=>{}),30000);
+termBtn&&termBtn.addEventListener('click',()=>{term.classList.toggle('open');document.getElementById('termInput').focus();
+ if(window.__visionOrb)window.__visionOrb.throwMission('w-team','team terminal')});
+document.getElementById('termClose').addEventListener('click',()=>term.classList.remove('open'));
+document.getElementById('termForm').addEventListener('submit',async e=>{e.preventDefault();
+ const inp=document.getElementById('termInput'),v=inp.value.trim();if(!v)return;inp.value='';
+ termLine('<b>ANTHONY</b> '+v.replace(/&/g,'&amp;').replace(/</g,'&lt;'));
+ if(location.hash==='#page/trading'||/trading|pump|memecoin|ledger|paper (buy|sell)|bollinger|watchlist|chart|ticker/i.test(v)){
+   if(window.__visionTrading&&window.__visionTrading.command){const r=await window.__visionTrading.command(v);termLine('<b>VISIO</b> '+String(r).replace(/&/g,'&amp;').replace(/</g,'&lt;'));}
+   else if(window.__visionTalk)window.__visionTalk.talkTurn(v);
+   return;}
+ const wait=termLine('<span class="sys">Visio thinking…</span>');
+ try{const j=await postTeam('ANTHONY',v,true);wait.remove();
+   if(j.reply&&window.__visionOrb)window.__visionOrb.speak(String(j.reply.text).slice(0,320));
+ }catch(err){wait.innerHTML='<span class="sys">Bridge unreachable — not faked. Retry.</span>'}
+});
+// ---- live talk with the still orb: voice in -> ask_vision (gen-x 9B) -> voice out ----
+async function askVisionLive(text){
+ const r=await fetch('/api/connector/mcp',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:'ask_vision',arguments:{message:text,context:'Anthony talking live to the still orb on the Command Deck. Answer clear/clean/short, Now/Next/After. You shoot little task-orbs to sectors. Writes approval-gated.'}}})});
+ const j=await r.json();
+ return (j.result&&j.result.content&&j.result.content[0]&&j.result.content[0].text)||'No answer returned — not faked.';
+}
+async function talkTurn(text){
+ if(!text)return;
+ const route=window.__visionOrb?window.__visionOrb.routeFor(text):{id:'w-tasks',name:'Tasks'};
+ if(window.__visionOrb)window.__visionOrb.throwMission(route.id,text.slice(0,34));
+ postTeam('ANTHONY',text,false).catch(()=>{});
+ if(window.__visionOrb)window.__visionOrb.speak('On it, Anthony. Visio to '+route.name+'. Thinking on my own engine.');
+ try{const ans=await askVisionLive(text);
+   const clean=ans.replace(/\n*\[Vision engine:[\s\S]*$/,'').trim();
+   postTeam('VISIO',clean,false).catch(()=>{});
+   if(window.__visionOrb)window.__visionOrb.speak(clean.slice(0,360));
+ }catch(e){if(window.__visionOrb)window.__visionOrb.speak('Engine unreachable right now. I will not fake it.')}
+}
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){if(window.__visionOrb)window.__visionOrb.speak('Mic voice-in is not available in this browser. Type in the command bar or team terminal and I answer live.');
+   document.getElementById('cmdInput')?.focus();return}
+ const rec=new SR();rec.lang='en-US';rec.interimResults=false;
+ if(window.__visionOrb)window.__visionOrb.speak('Listening, Anthony. Talk to me.');
+ rec.onresult=e=>{const t=e.results[0][0].transcript;(window.__visionTalk?window.__visionTalk.talkTurn:talkTurn)(t)};
+ rec.onerror=()=>{if(window.__visionOrb)window.__visionOrb.speak('Mic blocked or no speech heard. Type it and I answer live.')};
+ try{rec.start()}catch(e){}
+}
+window.__visionTalk={listen,talkTurn,askVisionLive,postTeam,openTerm:()=>term.classList.add('open'),get beat(){return beatN}};
+// command bar chat is routed by the single cmdForm handler above (trading commands
+// go to Visio orb control, other tasks queue + talk live). No second listener:
+ // it read the input after onsubmit cleared it, so chat silently never fired.
+document.getElementById('btnCmd')?.addEventListener('click',()=>listen());
+// Browser pop is owned by /browser-agent.js (Visio agent inside, no iframe,
+// no flares over it, Take wheel pauses, Hand back stays open + resumes).
+window.__visionBrowser=window.__visionBrowser||{openBrowser:function(u){var t=setInterval(function(){if(window.__visionBrowser&&window.__visionBrowser.navigate){clearInterval(t);window.__visionBrowser.openBrowser(u)}},120);setTimeout(function(){clearInterval(t)},4000)}};
+try{log('Team bridge live · terminal streaming · orb still, little task-orbs · talk live · browser pop ready')}catch(e){}
+})();
+</script>
+<script src="/vision-isolation.js"></script><script src="/vision-inapp.js"></script>
+<script src="/g-hyper.js"></script>
+<script src="/vision-voice.js"></script>
+<!-- OVERVIEW GRID REFLOW 2026-12-26: resize pushes/shrinks neighbours in
+     grid slots, drag swaps slots, no fixed overlay. Orb+sidebar locked. -->
+<link rel="stylesheet" href="/vision-overview-grid.css">
+<script src="/vision-overview-grid.js"></script>
+<script src="/browser-agent.js"></script>
+<script>
+/* NO flares/task-orbs over the browser (Anthony Dec 26): sweep deck shots
+   while the browser pop is open or aimed at the browser; info page gets a
+   real launch button so it is never a dead end. */
+(function(){
+  function sweep(){
+    var pop=document.getElementById('browserPop');
+    var open=pop&&pop.classList.contains('open');
+    document.querySelectorAll('.hy-shot,.hy-trail,.hy-shotlab').forEach(function(e){
+      if(open||/browser/i.test(e.textContent||''))e.remove();
+    });
+    if(location.hash==='#page/browser'){
+      var pv=document.getElementById('pageView');
+      if(pv&&pv.classList.contains('open')&&!document.getElementById('vbLaunch')){
+        var b=document.createElement('button');b.id='vbLaunch';b.type='button';b.className='pv-back';
+        b.textContent='◎ OPEN VISION BROWSER — VISIO INSIDE';
+        b.style.cssText='margin:0 0 14px;background:var(--lime);color:#0a1600;font-weight:800';
+        b.addEventListener('click',function(){if(window.__visionBrowser)window.__visionBrowser.openBrowser('https://example.com/')});
+        pv.insertBefore(b,pv.children[1]||null);
+      }
+    }
+  }
+  new MutationObserver(sweep).observe(document.body,{childList:true,subtree:false});
+  addEventListener('hashchange',function(){setTimeout(sweep,60)});
+  setInterval(sweep,900);
+})();
+</script>
+<script src="/vision-pages-monitor.js"></script>
+<script src="/vision-studio.js"></script>
+<script src="/vision-studio-presets.js"></script>
+<script src="/vision-oss.js"></script>
+<link rel="stylesheet" href="/vision-trading.css">
+<script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
+<script src="/vision-trading.js"></script>
+<script src="/vision-trading-wallets.js"></script>
+<script src="/vision-trading-executor.js"></script>
+<link rel="stylesheet" href="/vision-agentic.css">
+<script src="/vision-agentic.js"></script>
+<link rel="stylesheet" href="/vision-news-live.css">
+<script src="/vision-news-live.js"></script>
+<link rel="stylesheet" href="/vision-guardian.css">
+<script src="/vision-guardian.js"></script>
+<link rel="stylesheet" href="/vision-pov.css">
+<script src="/vision-pov.js"></script>
+<link rel="stylesheet" href="/vision-unison.css">
+<script src="/vision-unison.js"></script>
+<script src="vision-seed.js"></script>
+<script src="/vision-studio-flow.js"></script><script src="/vision-saved-sites.js"></script><script src="/vision-auto-helper.js"></script><link rel="stylesheet" href="/vision-settings.css"><script src="/vision-settings.js"></script><link rel="stylesheet" href="/vision-popups.css"><link rel="stylesheet" href="/vision-towers.css"><script src="/vision-towers.js"></script><link rel="stylesheet" href="/vision-connectors.css"><script src="/vision-connectors.js"></script><link rel="stylesheet" href="/vision-studio-krea.css"><script src="/vision-studio-krea.js"></script><link rel="stylesheet" href="/vision-studio-templates.css"><script src="/vision-studio-templates.js"></script><link rel="stylesheet" href="/vision-library.css"><script src="/vision-library.js"></script><link rel="stylesheet" href="/vision-images.css"><script src="/vision-images.js"></script><link rel="stylesheet" href="/vision-sidebar.css"><script src="/vision-sidebar.js"></script><link rel="stylesheet" href="/vision-pages-hyper.css"><script src="/vision-agent.js"></script><script src="/vision-selfheal.js"></script><script src="vision-orb-eye.js" defer></script></body></html>

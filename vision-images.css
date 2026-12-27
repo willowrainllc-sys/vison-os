@@ -1,0 +1,57 @@
+/* VISION IMAGES — Trending/Templates/My images, real covers, hyper floating */
+#vImg{position:relative;margin:14px 0;border-radius:26px;padding:20px 20px 96px;color:#f4f6ff;
+ background:linear-gradient(160deg,rgba(20,16,48,.92),rgba(5,6,10,.96) 55%),radial-gradient(700px 300px at 80% 0,rgba(255,46,166,.18),transparent);
+ border:1px solid rgba(139,61,255,.45);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);overflow:hidden}
+#vImg:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 220px at 12% 0,rgba(34,211,238,.16),transparent),radial-gradient(420px 200px at 92% 30%,rgba(216,255,61,.08),transparent)}
+#vImg>*{position:relative}
+#vImg .vi-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#vImg h2{font-size:34px;letter-spacing:.01em;margin:0;font-weight:800}
+#vImg h2 b{background:linear-gradient(90deg,#fff,#d8ff3d 55%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vImg .vi-orb{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff,#d8ff3d 30%,#8b3dff 62%,#050607);box-shadow:0 0 26px rgba(216,255,61,.55),0 10px 24px rgba(0,0,0,.5)}
+#vImg .vi-pill{font-size:10px;letter-spacing:.12em;padding:5px 10px;border-radius:999px;border:1px solid rgba(216,255,61,.5);color:#eaffb0;background:rgba(216,255,61,.08)}
+#vImg .vi-pill.warn{border-color:rgba(255,176,32,.55);color:#ffe1a8;background:rgba(255,176,32,.08)}
+#vImg .vi-min{margin-left:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700}
+#vImg .vi-tabs{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:wrap}
+#vImg .vi-tab{background:transparent;border:0;color:#aeb6d8;font-size:15px;font-weight:650;padding:8px 16px;border-radius:999px;cursor:pointer}
+#vImg .vi-tab.on{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+#vImg .vi-grid{columns:4;column-gap:14px}
+@media(max-width:1100px){#vImg .vi-grid{columns:3}}
+@media(max-width:640px){#vImg{padding:14px 12px 110px}#vImg h2{font-size:26px}#vImg .vi-grid{columns:2;column-gap:10px}}
+#vImg .vi-card{break-inside:avoid;margin:0 0 14px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;
+ border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 38px rgba(0,0,0,.55);transition:transform .18s,box-shadow .18s;background:#0b0d18}
+#vImg .vi-card:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 26px 50px rgba(0,0,0,.65),0 0 0 1px rgba(216,255,61,.45)}
+#vImg .vi-card.armed{box-shadow:0 0 0 2px #d8ff3d,0 26px 50px rgba(0,0,0,.65)}
+#vImg .vi-card img{width:100%;display:block;object-fit:cover}
+#vImg .vi-card .vi-shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
+#vImg .vi-card .vi-name{position:absolute;left:12px;bottom:10px;font-weight:750;font-size:14px;text-shadow:0 2px 10px #000}
+#vImg .vi-card .vi-hot{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:.14em;font-weight:800;padding:4px 8px;border-radius:999px;background:#ff2ea6;color:#fff}
+#vImg .vi-card .vi-model{position:absolute;top:10px;right:10px;font-size:9px;letter-spacing:.08em;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25)}
+#vImg .vi-acts{position:absolute;right:8px;bottom:36px;display:flex;gap:6px;opacity:0;transition:opacity .15s}
+#vImg .vi-card:hover .vi-acts,#vImg .vi-card.armed .vi-acts{opacity:1}
+#vImg .vi-acts button{background:rgba(5,6,10,.78);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}
+#vImg .vi-acts button:hover{background:#d8ff3d;color:#050607}
+#vImg .vi-fav{position:absolute;left:10px;bottom:36px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}
+#vImg .vi-fav.on{color:#ff2ea6;border-color:#ff2ea6}
+#vImg .vi-queued{position:absolute;inset:auto 0 34px;text-align:center;font-size:10px;letter-spacing:.16em;color:#ffe1a8;font-weight:800}
+#vImg .vi-empty{padding:34px;text-align:center;color:#aeb6d8;border:1px dashed rgba(255,255,255,.2);border-radius:18px}
+#vImg .vi-bar{position:sticky;bottom:12px;margin-top:18px;display:flex;align-items:center;gap:10px;
+ background:rgba(18,18,24,.92);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 8px 8px 18px;
+ box-shadow:0 24px 50px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(10px);flex-wrap:wrap}
+#vImg .vi-bar .vi-plus{font-size:20px;color:#cfd6f5}
+#vImg #viPrompt{flex:1;min-width:180px;background:none;border:0;outline:0;color:#fff;font-size:16px}
+#vImg #viPrompt::placeholder{color:#8b93b8}
+#vImg .vi-sel{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 10px;font-weight:650}
+#vImg .vi-think{background:none;border:0;color:#cfd6f5;font-weight:650;cursor:pointer;padding:8px}
+#vImg .vi-think.on{color:#d8ff3d}
+#vImg .vi-mic{background:none;border:0;color:#fff;font-size:17px;cursor:pointer;padding:6px}
+#vImg #viGo{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(145deg,#d8ff3d,#7ee787);color:#050607;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(216,255,61,.35)}
+#vImg .vi-log{margin-top:12px;font-size:11.5px;color:#9fe8ff;max-height:74px;overflow:auto}
+#vImg .vi-log div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+#vImg.min .vi-body{display:none}
+#vImg.min{padding-bottom:20px}
+.f-anime{filter:saturate(1.7) contrast(1.12)} .f-aerial{filter:saturate(1.45) hue-rotate(-12deg)}
+.f-80s{filter:sepia(.45) saturate(1.5) contrast(1.08)} .f-sketch{filter:grayscale(1) contrast(1.35) brightness(1.25)}
+.f-sticker{filter:saturate(1.9) contrast(1.15)} .f-blue{filter:hue-rotate(165deg) saturate(1.6) contrast(1.15)}
+.f-comic{filter:saturate(1.8) contrast(1.3)} .f-film{filter:sepia(.3) contrast(1.18) brightness(.95)}
+.f-hyper{filter:saturate(1.35) contrast(1.22) sharpness(1)} .f-bw{filter:grayscale(1) contrast(1.2)}
+.f-neon{filter:saturate(1.8) hue-rotate(35deg)} .f-warm{filter:sepia(.35) saturate(1.4)}

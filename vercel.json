@@ -1,0 +1,113 @@
+{
+ "cleanUrls": true,
+ "functions": {
+  "api/team.js": {
+   "maxDuration": 120
+  },
+  "api/connector/mcp.js": {
+   "maxDuration": 120
+  },
+  "api/connectors/[id]/action.js": {
+   "maxDuration": 60
+  },
+  "api/connectors/[id]/callback.js": {
+   "maxDuration": 60
+  }
+ },
+ "headers": [
+  {
+   "source": "/(owner|login|workspace)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-store, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/downloads/Vision-Mobile.apk",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/vnd.android.package-archive"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"Vision-Mobile.apk\""
+    }
+   ]
+  },
+  {
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/plain; charset=utf-8"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ],
+   "source": "/.well-known/muse-challenge/(.*)"
+  },
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "strict-origin-when-cross-origin"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "DENY"
+    },
+    {
+     "key": "Permissions-Policy",
+     "value": "camera=(), geolocation=(self), payment=()"
+    },
+    {
+     "key": "Strict-Transport-Security",
+     "value": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "key": "Content-Security-Policy",
+     "value": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    },
+    {
+     "key": "Cross-Origin-Opener-Policy",
+     "value": "same-origin-allow-popups"
+    },
+    {
+     "key": "Cross-Origin-Resource-Policy",
+     "value": "same-origin"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/api/auth/google/callback",
+   "destination": "/api/owner-login?action=auth-google-callback"
+  },
+  {
+   "source": "/api/auth/github/callback",
+   "destination": "/api/owner-login?action=auth-github-callback"
+  },
+  {
+   "source": "/api/auth/:action",
+   "destination": "/api/owner-login?action=auth-:action"
+  },
+  {
+   "destination": "/icons/icon-512.png",
+   "source": "/app-icon/512"
+  },
+  {
+   "source": "/favicon.ico",
+   "destination": "/images/vision-lime-512.png"
+  }
+ ]
+}

@@ -1,884 +1,214 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="lime">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vision (Visio) — Command OS AI Center</title>
-  <meta name="theme-color" content="#b6ff2e" />
-  <link rel="icon" type="image/svg+xml" href="icons/vision-visio.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="vision-merge.css" />
-  <link rel="stylesheet" href="vision-ecosystem.css" />
-  <link rel="stylesheet" href="command-os.css" />
-  <link rel="stylesheet" href="vision-connectors-hub.css" />
-</head>
-<body>
-  <!-- Optical atmosphere & depth layers -->
-  <div class="bg-layer bg-radial" aria-hidden="true"></div>
-  <div class="bg-layer bg-grid" aria-hidden="true"></div>
-  <div class="bg-layer bg-scanlines" aria-hidden="true"></div>
-  <div class="bg-layer bg-vignette" aria-hidden="true"></div>
-  <div class="alert-wash" id="alertWash" aria-hidden="true"></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision — Agent OS</title><meta name="description" content="Vision — one command, infinite agents. The premium command OS for autonomous work.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#050607;color:#f7f8f2;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.lime{color:#d8ff3d}
+.bg{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(900px 520px at 18% 8%,rgba(139,61,255,.34),transparent 60%),
+ radial-gradient(820px 500px at 86% 14%,rgba(255,46,166,.20),transparent 60%),
+ radial-gradient(760px 560px at 78% 72%,rgba(34,211,238,.16),transparent 62%),
+ radial-gradient(700px 520px at 12% 82%,rgba(20,224,200,.14),transparent 60%),
+ radial-gradient(560px 380px at 55% 38%,rgba(216,255,61,.13),transparent 65%),
+ radial-gradient(420px 300px at 38% 90%,rgba(255,176,32,.12),transparent 60%),#050607}
+.bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff9,transparent),radial-gradient(1px 1px at 72% 12%,#fff8,transparent),radial-gradient(1.5px 1.5px at 88% 44%,#d8ff3daa,transparent),radial-gradient(1px 1px at 34% 66%,#fff7,transparent),radial-gradient(1px 1px at 58% 84%,#22d3ee99,transparent),radial-gradient(1.5px 1.5px at 24% 88%,#ff2ea688,transparent)}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:26px;padding:12px 28px;background:rgba(5,6,7,.82);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14;flex-wrap:nowrap;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:19px}
+.brand .v{font-size:30px;line-height:1;background:linear-gradient(135deg,#d8ff3d,#14e0c8 55%,#8b3dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:9px;letter-spacing:.52em;color:#b9bcb2;font-weight:700}
+.links{display:flex;gap:24px;margin:0 auto;color:#e7e9e0;font-size:15px}.links a{padding:6px 2px;position:relative}
+.links a:first-child:after{content:"";position:absolute;left:50%;bottom:-4px;width:5px;height:5px;border-radius:50%;background:#d8ff3d;transform:translateX(-50%)}
+.navright{display:flex;align-items:center;gap:12px;margin-left:auto}
+.chip{border:1px solid #ffffff26;border-radius:999px;padding:6px 12px;font-size:13px;color:#dfe3d6}.chip b{color:#d8ff3d}
+.get{background:linear-gradient(90deg,#d8ff3d,#b6ff2e);color:#0a0d02;font-weight:800;border-radius:10px;padding:10px 18px;box-shadow:0 0 24px rgba(216,255,61,.35)}
+.search{border:1px solid #ffffff26;border-radius:10px;padding:9px 12px;color:#cfd3c6;font-size:13px}
+main{max-width:1460px;margin:0 auto;padding:34px 28px 0;text-align:center}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(216,255,61,.45);border-radius:999px;padding:8px 20px;letter-spacing:.28em;font-size:13px;background:rgba(10,12,8,.6)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#d8ff3d;box-shadow:0 0 12px #d8ff3d}
+h1{font-size:clamp(72px,13.5vw,196px);line-height:.98;font-weight:900;letter-spacing:.015em;margin-top:14px;
+ background:linear-gradient(180deg,#fff 0,#fff 22%,#dfe8cf 40%,#8fa07c 52%,#f8fff0 64%,#c9d8ae 82%,#fff 100%);background-size:100% 220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s ease-in-out infinite,floaty 6s ease-in-out infinite;-webkit-box-reflect:below -0.62em linear-gradient(transparent 72%,rgba(255,255,255,.14));
+ filter:drop-shadow(0 3px 0 rgba(216,255,61,.28)) drop-shadow(0 10px 34px rgba(216,255,61,.38)) drop-shadow(0 0 64px rgba(139,61,255,.30))}
+h1 .o{display:inline-block;width:.74em;height:.74em;border:.075em solid #c6f52e;border-radius:50%;vertical-align:-.02em;position:relative;box-shadow:0 0 34px rgba(198,245,46,.75),inset 0 0 22px rgba(198,245,46,.45)}
+h1 .o:after{content:"";position:absolute;left:6%;right:-8%;top:52%;height:.045em;background:linear-gradient(90deg,#8b3dff,#d8ff3d,#22d3ee);transform:rotate(-32deg);border-radius:99px}
+.subbrand{letter-spacing:.58em;text-indent:.58em;color:#c9cdc0;font-size:clamp(15px,2.4vw,30px);margin-top:6px}
+.subbrand:before,.subbrand:after{content:"";display:inline-block;vertical-align:middle;width:min(120px,14vw);height:1px;background:linear-gradient(90deg,transparent,#d8ff3d88);margin:0 22px}
+.subbrand:after{background:linear-gradient(90deg,#d8ff3d88,transparent)}
+.tag{font-size:clamp(26px,3.6vw,44px);font-weight:650;margin-top:20px}
+.lead{color:#d5d8cc;font-size:clamp(16px,1.7vw,21px);margin-top:10px}.lead b{color:#fff}
+.stage{display:grid;grid-template-columns:330px 1fr 330px;gap:26px;align-items:center;margin-top:34px;text-align:left}
+.side{display:grid;gap:22px}
+.panel{background:linear-gradient(160deg,rgba(20,22,18,.88),rgba(8,9,10,.92));border:1px solid rgba(216,255,61,.34);border-radius:18px;padding:20px;box-shadow:0 18px 50px #000a,0 0 0 1px #ffffff08 inset}
+.panel h3{font-size:14px;letter-spacing:.08em;white-space:nowrap;display:flex;justify-content:space-between;align-items:center}
+.panel h3 span{color:#d8ff3d;font-size:12px;border:1px solid rgba(216,255,61,.4);border-radius:999px;padding:3px 9px}
+.panel p{color:#c6cabe;margin:10px 0 14px}
+.mini{background:#070809;border:1px solid #ffffff1c;border-radius:12px;padding:14px;font:13px/1.75 ui-monospace,Menlo,Consolas,monospace;color:#cfd6bf}
+.mini .bar{height:10px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,#8b3dff,#ff2ea6,#ffb020,#d8ff3d,#14e0c8)}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.logos div{background:#101114;border:1px solid #ffffff14;border-radius:12px;padding:10px 4px;text-align:center;font-size:11.5px;color:#dfe3d6}
+.logos img{width:26px;height:26px;display:block;margin:0 auto 6px}.logos img.inv{filter:invert(1)}
+.logos .init{width:26px;height:26px;margin:0 auto 6px;border-radius:7px;display:grid;place-items:center;font-weight:900;color:#fff}
+.tasks{list-style:none;padding:0;line-height:2.2;color:#e8eae0}.tasks li:before{content:"✓";color:#d8ff3d;margin-right:10px}
+.tasks li.open:before{content:"○";color:#9aa08e}.tasks li.open{color:#a9ad9e}
+.progress{height:6px;background:#ffffff1c;border-radius:99px;margin-top:12px}.progress i{display:block;height:100%;width:72%;border-radius:99px;background:linear-gradient(90deg,#8b3dff,#ff2ea6,#ffb020,#d8ff3d)}
+/* live animated orb — dead center, body still, light/wave/rings/task-orbs move */
+.orbzone{display:grid;place-items:center;min-height:520px;position:relative}
+.orb{position:relative;width:min(480px,88%);aspect-ratio:1}
+.orb .core{position:absolute;inset:19%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fbffe0 0,#eaff7a 14%,rgba(216,255,61,.78) 30%,rgba(182,255,46,.34) 48%,rgba(20,224,200,.12) 62%,transparent 72%);box-shadow:0 0 90px rgba(216,255,61,.55),0 0 160px rgba(139,61,255,.35);animation:pulse 3.2s ease-in-out infinite}
+.orb .ring{position:absolute;border:1.5px solid rgba(216,255,61,.75);border-radius:50%}
+.orb .r1{inset:17%;animation:spin 26s linear infinite;border-color:rgba(216,255,61,.8) rgba(34,211,238,.25) rgba(255,46,166,.35) rgba(139,61,255,.3)}
+.orb .r2{inset:7% -4%;transform:rotateX(66deg);animation:spin2 18s linear infinite;border-color:rgba(216,255,61,.9)}
+.orb .r3{inset:2%;transform:rotate(-24deg) scaleY(.42);animation:spin 34s linear infinite reverse;border-color:rgba(20,224,200,.4) rgba(255,176,32,.5)}
+.orb .wave{position:absolute;left:8%;right:8%;top:50%;height:90px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:3px}
+.orb .wave i{width:3px;border-radius:3px;background:linear-gradient(180deg,#22d3ee,#d8ff3d,#ff2ea6);transform-origin:center;animation:wave 1.15s ease-in-out infinite}
+.orb .task{position:absolute;width:11px;height:11px;border-radius:50%;box-shadow:0 0 16px currentColor;animation:shoot 4.6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes shine{0%,100%{background-position:50% 0}50%{background-position:50% 90%}}
+@keyframes pulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.045);filter:brightness(1.22)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spin2{from{transform:rotateX(66deg) rotate(0)}to{transform:rotateX(66deg) rotate(360deg)}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes shoot{0%{left:50%;top:50%;opacity:0}18%{opacity:1}72%{opacity:1}100%{left:var(--x);top:var(--y);opacity:0}}
+.ask{max-width:760px;margin:8px auto 0;position:relative;z-index:4;background:rgba(7,8,9,.94);border:1px solid rgba(216,255,61,.55);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 0 40px rgba(216,255,61,.18)}
+.ask input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:17px;min-width:0}
+.ask input::placeholder{color:#c9cdc0}.ask .eq{color:#d8ff3d;font-weight:900;letter-spacing:2px}
+.ask button{background:linear-gradient(135deg,#d8ff3d,#14e0c8);border:0;border-radius:10px;width:40px;height:40px;font-weight:900;cursor:pointer;font-size:17px}
+.ask-meta{max-width:760px;margin:10px auto 0;display:flex;justify-content:space-between;color:#c6cabe;font-size:13px;letter-spacing:.06em}
+.ask-meta b{color:#d8ff3d}
+.mcpstrip{max-width:1100px;margin:44px auto 0;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;text-align:left;background:rgba(10,11,10,.8);border:1px solid #ffffff1c;border-radius:18px;padding:20px 24px}
+.btn{display:inline-block;background:linear-gradient(90deg,#d8ff3d,#b6ff2e);color:#0a0d02;font-weight:800;border-radius:12px;padding:13px 20px}
+.btn.ghost{background:transparent;color:#f7f8f2;border:1px solid #ffffff3a}
+.download{margin-top:76px}.kicker{letter-spacing:.5em;color:#d8ff3d;font-size:14px}
+.download h2{font-size:clamp(34px,4.6vw,56px);margin:12px 0 8px}.download h2 span{color:#c6f52e}
+.download>p{color:#c6cabe;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px;text-align:left}
+.card{background:linear-gradient(165deg,rgba(22,24,20,.92),rgba(8,9,10,.95));border:1px solid #ffffff22;border-radius:20px;padding:28px}
+.card.hot{border-color:rgba(216,255,61,.75);box-shadow:0 0 44px rgba(216,255,61,.22)}
+.badge{float:right;color:#d8ff3d;border:1px solid rgba(216,255,61,.5);border-radius:999px;padding:4px 11px;font-size:11px;letter-spacing:.14em}
+.osicon{font-size:44px;line-height:1}.card h3{font-size:32px;margin:12px 0 6px}.card p{color:#c6cabe}
+.ver{display:flex;justify-content:space-between;margin:22px 0 16px;color:#e7e9e0}.ver span{color:#d8ff3d;border:1px solid rgba(216,255,61,.45);border-radius:999px;padding:2px 10px;font-size:11px;letter-spacing:.12em}
+.card .btn{display:block;text-align:center}.file{text-align:center;color:#a9ad9e;margin-top:14px;font-size:14px}
+.mobile{margin-top:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;text-align:left;background:linear-gradient(120deg,rgba(139,61,255,.20),rgba(8,9,10,.92) 45%,rgba(20,224,200,.14));border:1px solid rgba(216,255,61,.4);border-radius:20px;padding:24px 28px}
+.verify{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:center;color:#c6cabe;margin-top:22px}
+.honest{max-width:1100px;margin:40px auto 0;text-align:left;color:#d5d8cc;background:rgba(10,11,10,.78);border:1px solid #ffffff1c;border-radius:18px;padding:24px 28px;line-height:1.65}
+.stats{margin-top:70px;border-top:1px solid #ffffff1c;background:rgba(5,6,7,.88);display:grid;grid-template-columns:1.3fr repeat(4,.7fr) 1.2fr;gap:0;align-items:stretch}
+.stats>div{padding:26px 22px;border-right:1px solid #ffffff14;text-align:center}
+.term{text-align:left!important;font:13px/1.8 ui-monospace,Menlo,Consolas,monospace;color:#cfe8a8}
+.stat b{display:block;font-size:40px}.stat span{letter-spacing:.18em;color:#b9bcb2;font-size:12px}
+.shield{text-align:left!important;color:#d5d8cc}.shield b{color:#d8ff3d;letter-spacing:.14em}
+footer{padding:30px;text-align:center;color:#a9ad9e}footer a{color:#dfe3d6}
+@media(max-width:1180px){.links{display:none}.stage{grid-template-columns:1fr 1fr}.orbzone{grid-column:1/-1;order:-1;min-height:420px}}
+@media(max-width:760px){nav{padding:10px 16px;gap:14px}.chip,.search{display:none}main{padding:24px 16px 0}
+ .stage{grid-template-columns:1fr}.orbzone{min-height:340px}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+ .subbrand{letter-spacing:.34em;text-indent:.34em}.ask-meta{display:none}}
+.mcpstrip code,.honest code,.verify code{overflow-wrap:anywhere;word-break:break-word}
+main,.stats{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body><div class="bg"></div>
+<nav><a class="brand" href="/"><span class="v">V</span><span>VISION<small>AGENT OS</small></span></a>
+<div class="links"><a href="#product">Product</a><a href="#agents">Agents</a><a href="#connectors">Connectors</a><a href="/connector-docs">Docs</a><a href="#download">Changelog</a><a href="#download">Pricing</a></div>
+<div class="navright"><span class="chip">● v2.1.0 · <b>PORTABLE</b></span><a class="chip" href="/login">Log in</a><a class="get" href="#download">Get Vision →</a><a class="search" href="/owner?next=/command" aria-label="Open command deck">⌕ ⌘K</a></div></nav>
+<main id="product">
+<div class="pill"><span class="dot"></span><span><b class="lime">VISION</b> — AGENT OS</span></div>
+<h1>VISI<span class="o" aria-label="O"></span>N</h1>
+<div class="subbrand">AGENT OS</div>
+<p class="tag">One command. Infinite agents.</p>
+<p class="lead">The premium command OS for <b>autonomous work</b>.<br>Voice, vision and execution — unified on your desktop.</p>
 
-  <!-- Boot Sequence Overlay -->
-  <div class="boot-overlay" id="bootOverlay" role="dialog" aria-label="System initialization">
-    <div class="boot-card">
-      <div class="boot-ring-wrap" aria-hidden="true">
-        <div class="boot-ring outer"></div>
-        <div class="boot-ring inner"></div>
-        <div class="boot-core-dot"></div>
-      </div>
-      <div class="boot-title">Vision <span class="boot-ver">“Visio” · OS 13.0</span></div>
-      <div class="boot-sub" id="bootStage">INITIALIZING OPTICAL KERNEL...</div>
-      <div class="boot-progress-track">
-        <div class="boot-progress-fill" id="bootProgressFill"></div>
-      </div>
-      <div class="boot-log" id="bootLog"></div>
-      <button type="button" class="boot-skip" id="bootSkipBtn">Skip Initialization [Enter]</button>
-    </div>
-  </div>
+<section class="stage" id="agents">
+<div class="side">
+<article class="panel"><h3>◎ BROWSER AGENT <span>● AUTHORIZED</span></h3><p>Real browsing. Real actions.</p>
+<div class="mini">localhost:8787 · own tabs<div class="bar"></div>Open tabs · read pages · act: Allow/Deny<br>Public / own pages · Take the wheel anytime</div></article>
+<article class="panel"><h3>&lt;/&gt; CODE AGENT <span>● PRIVATE</span></h3><p>Write, run, ship. In your repo.</p>
+<div class="mini">01 // vision task<br>02 agent.run({<br>03&nbsp;&nbsp;mode: 'build',<br>04&nbsp;&nbsp;permission: 'allow/deny'<br>05 })<br>✓ Tests before deploy claims</div></article>
+</div>
 
-  <!-- Main OS Shell -->
-  <div class="os-shell" id="osShell">
-    <!-- Top Tactical Telemetry Header -->
-    <header class="top-bar glass-panel">
-      <div class="top-left">
-        <div class="mac-dots" aria-hidden="true">
-          <span class="dot red"></span>
-          <span class="dot yel"></span>
-          <span class="dot grn"></span>
-        </div>
-        <div class="brand-mark" aria-hidden="true">
-          <span class="mark-hex"></span>
-          <span class="mark-dot"></span>
-        </div>
-        <div class="brand-text">
-          <div class="brand-name">Vision <span class="badge-chip">Visio · OS 18 PRO</span></div>
-          <div class="brand-meta">vision-os.local &bull; DEEPSEEK V4.1 &bull; PERSONAPLEX</div>
-        </div>
-      </div>
+<div class="orbzone" aria-label="Visio"><div class="orb"><div class="core"></div><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+<div class="wave" id="wave"></div>
+<span class="task" style="--x:-6%;--y:22%;color:#8b3dff;background:#8b3dff"></span>
+<span class="task" style="--x:104%;--y:18%;color:#22d3ee;background:#22d3ee;animation-delay:1.1s"></span>
+<span class="task" style="--x:-4%;--y:78%;color:#ff2ea6;background:#ff2ea6;animation-delay:2.2s"></span>
+<span class="task" style="--x:103%;--y:80%;color:#ffb020;background:#ffb020;animation-delay:3.3s"></span>
+</div></div>
 
-      <div class="top-center dynamic-island">
-        <div class="status-pill" id="aiStatePill" data-state="idle">
-          <span class="status-dot"></span>
-          <span class="status-label" id="aiStateLabel">STANDBY</span>
-        </div>
-        <div class="divider-v"></div>
-        <div class="hud-metric-inline">
-          <span class="label">UPTIME</span>
-          <span class="value tabular" id="uptimeDisplay">00:00:00</span>
-        </div>
-        <div class="divider-v"></div>
-        <div class="hud-metric-inline">
-          <span class="label">LOCAL</span>
-          <span class="value tabular" id="clockDisplay">--:--:--</span>
-        </div>
-        <div class="divider-v hide-sm"></div>
-        <div class="hud-metric-inline hide-sm">
-          <span class="label">VAULT</span>
-          <span class="value accent tabular" id="brainCountTop">0 MEM</span>
-        </div>
-      </div>
+<div class="side" id="connectors">
+<article class="panel"><h3>⌘ CONNECTORS <span>125</span></h3><p>Your tools. One brain.</p>
+<div class="logos">
+<div><img class="inv" src="/icons/brands/slack.svg" alt="">Slack</div>
+<div><img class="inv" src="/icons/brands/github.svg" alt="">GitHub</div>
+<div><img class="inv" src="/icons/brands/notion.svg" alt="">Notion</div>
+<div><img src="/icons/brands/figma.svg" alt="">Figma</div>
+<div><img src="/icons/brands/gmail.svg" alt="">Gmail</div>
+<div><img src="/icons/brands/googledrive.svg" alt="">Drive</div>
+<div><span class="init" style="background:#5e6ad2">L</span>Linear</div>
+<div><span class="init" style="background:#5865f2">D</span>Discord</div>
+</div><p style="margin:14px 0 0">+117 more · wired only when really wired.</p></article>
+<article class="panel"><h3>☑ TASKS <span>● LIVE</span></h3><p>Plan. Delegate. Done.</p>
+<ul class="tasks"><li>Big three answer to Vision</li><li>28 named agents on roster</li><li class="open">Owner login seating</li><li class="open">Connector grants, one by one</li></ul>
+<div class="progress"><i></i></div><p style="text-align:right;margin:10px 0 0">Approval-gated writes</p></article>
+</div>
+</section>
 
-      <div class="top-right">
-        <div class="theme-switcher" role="group" aria-label="Highlighter Theme">
-          <button type="button" class="theme-dot active" data-theme-btn="lime" title="Acid Lime Highlighter"></button>
-          <button type="button" class="theme-dot" data-theme-btn="yellow" title="Solar Yellow Highlighter"></button>
-          <button type="button" class="theme-dot" data-theme-btn="pink" title="Hyper Pink Highlighter"></button>
-        </div>
-        <button type="button" class="icon-btn" id="opsTopBtn" title="Task Ops, Co-Workers, Self-Heal & Screen Recorder">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 2L4 6v6c0 5 3.4 9.7 8 10 4.6-.3 8-5 8-10V6l-8-4z" />
-            <path d="M9 12l2 2 4-4" />
-          </svg>
-        </button>
-        <button type="button" class="icon-btn" id="connectorsTopBtn" title="Command Lanes & Connectors Hub">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-        </button>
-        <button type="button" class="icon-btn" id="brainOpenTopBtn" title="Open Second Brain Vault">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 4a3 3 0 00-3 3v1a3 3 0 00-2 5.2A3 3 0 009 18h1v-5H8M12 4a3 3 0 013 3v1a3 3 0 012 5.2A3 3 0 0115 18h-1v-5h2" />
-            <path d="M12 4v16" />
-          </svg>
-        </button>
-        <button type="button" class="icon-btn" id="soundToggleBtn" title="Toggle UI Audio Foley" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M11 5L6 9H2v6h4l5 4V5z" />
-            <path class="sound-wave" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
-          </svg>
-        </button>
-        <button type="button" class="icon-btn" id="paletteBtn" title="Command Palette (Ctrl+K)">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
-        </button>
-        <button type="button" class="icon-btn" id="settingsBtn" title="System Configuration">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" />
-          </svg>
-        </button>
-      </div>
-    </header>
+<form class="ask" id="askform"><span class="eq">▥</span><input id="askinput" autocomplete="off" placeholder="Ask Visio to do anything…" aria-label="Ask Visio">
+<a href="/mobile" title="Vision Mobile voice" style="font-size:20px">🎙</a><button type="submit" aria-label="Send to Vision">↑</button></form>
+<div class="ask-meta"><span><b>●</b> Say “Hey Visio”</span><span>ORBITAL VOICE · LOCAL HOST</span></div>
 
-    <!-- LANE5: Vision Command OS home — the OS shell. Orb, agent branches and
-         windows are control surfaces for desktop/browser/code/agents; the
-         chat console below is secondary. -->
-    <section class="cos" id="commandOs" aria-label="Vision Command OS home">
-      <div class="cos-topbar">
-        <div class="cos-brand">ANT CORE <span>Vision Command OS</span></div>
-        <nav class="cos-menu" aria-label="OS menu">
-          <button type="button" data-cos-open="browser">Browser</button>
-          <button type="button" data-cos-open="code">Code Editor</button>
-          <button type="button" data-cos-open="pipeline">Automation</button>
-          <button type="button" id="cosConnectorsBtn">Connectors</button>
-          <button type="button" id="cosConsoleBtn">Console</button>
-          <button type="button" onclick="location.href='command-deck.html'">Command Deck</button>
-        </nav>
-        <div class="cos-pills">
-          <span class="cos-pill" id="cosPillLanes">12 AGENT LANES</span>
-          <span class="cos-pill" id="cosPillNodes">NODES —/—</span>
-          <span class="cos-pill" id="cosPillApis">APIS —</span>
-          <span class="cos-pill cos-clock" id="cosClock">--:--:--</span>
-        </div>
-      </div>
+<section class="mcpstrip"><div><b>◎ Muse connector</b> — 19 tools. Reads public, writes Allow/Deny, Ask only for money/credit.<br><code>https://vision.anthonyasi.com/api/connector/mcp</code></div>
+<div><a class="btn" href="/owner?next=/command">◎ Open Command Deck</a> <a class="btn ghost" href="/connector-docs">Connector docs</a></div></section>
 
-      <div class="cos-stage" id="cosStage">
-        <svg class="cos-branches" id="cosBranches" aria-hidden="true"></svg>
-        <div class="cos-lanes" id="cosLanes" role="group" aria-label="Agent branch map"></div>
+<section class="download" id="download"><div class="kicker">— DOWNLOAD —</div>
+<h2>Get Vision on <span>your machine.</span></h2>
+<p>Free portable package. Private by design. Runs locally. Approval-gated.</p>
+<div class="cards">
+<article class="card"><div class="osicon">⊞</div><h3>Windows</h3><p>Windows 10 / 11 · unzip and double-click <b>Start-Vision.bat</b></p>
+<div class="ver">v2.1.0 · 173 KB <span>PORTABLE</span></div>
+<a class="btn" href="#" data-dl="Vision-2.1.0-windows.zip" data-parts="4">⬇ Download for Windows</a>
+<div class="file">Vision-2.1.0-windows.zip · Node.js 18+</div></article>
+<article class="card hot"><span class="badge">RECOMMENDED</span><div class="osicon">●</div><h3>macOS</h3><p>Extract and run <b>./start-vision.sh</b> · opens localhost:8787</p>
+<div class="ver">v2.1.0 · 164 KB <span>PORTABLE</span></div>
+<a class="btn" href="#" data-dl="Vision-2.1.0-macos-linux.tar.gz" data-parts="4">⬇ Download for macOS</a>
+<div class="file">Vision-2.1.0-macos-linux.tar.gz · Node.js 18+</div></article>
+<article class="card"><div class="osicon">◉</div><h3>Linux</h3><p>Ubuntu, Debian, Fedora, Arch · extract and run <b>./start-vision.sh</b></p>
+<div class="ver">v2.1.0 · 164 KB <span>PORTABLE</span></div>
+<a class="btn ghost" href="#" data-dl="Vision-2.1.0-macos-linux.tar.gz" data-parts="4">⬇ Download for Linux</a>
+<div class="file">Same verified tar.gz package · Node.js 18+</div></article>
+</div>
+<div class="mobile"><div><b style="font-size:22px">Vision Mobile — the app</b><br><span style="color:#d5d8cc">Android APK v1.0 · 45 KB. iPhone: open Vision Mobile, Share → Add to Home Screen.</span></div>
+<div><a class="btn" href="/downloads/Vision-Mobile.apk" download>⬇ Download Android App</a> <a class="btn ghost" href="/mobile">Open Vision Mobile</a></div></div>
+<div class="verify"><span>Verify before running: <a class="lime" href="/downloads/SHA256SUMS.txt" download>SHA256SUMS.txt</a></span>
+<span>Windows <code>598e9b56…1604f7</code></span><span>macOS/Linux <code>0bb99860…bb1c5e</code></span></div>
+</section>
 
-        <div class="cos-orb-wrap">
-          <button type="button" class="cos-orb" id="cosOrb" data-state="idle"
-                  aria-label="Vision voice orb. Tap to talk." title="Tap to talk (mic permission required)">
-            <canvas id="cosOrbCanvas" width="360" height="360"></canvas>
-            <span class="cos-orb-state" id="cosOrbState">STANDBY</span>
-          </button>
-          <div class="cos-orb-sub">Vision · Visio — say “Hello Vision” or tap the orb</div>
-          <div class="cos-state-test" role="group" aria-label="Orb state preview">
-            <button type="button" data-cos-state="idle">Idle</button>
-            <button type="button" data-cos-state="listening">Listening</button>
-            <button type="button" data-cos-state="thinking">Thinking</button>
-            <button type="button" data-cos-state="speaking">Speaking</button>
-          </div>
-        </div>
+<section class="honest"><b>Install in 60 seconds:</b> install Node.js 18+, download, unzip/extract, run the launcher, open <code>http://localhost:8787</code> in Chrome/Edge and allow the mic.
+<br><br><b>Honest status:</b> portable local package, not a native installer yet — no code-signing certificate, so your OS may warn about scripts. Vision binds <code>127.0.0.1</code> only; never expose port 8787 raw. Without a seated model, UI/tasks/connectors load and model calls return honest not-seated errors — no silent fallback.</section>
+</main>
 
-        <!-- Playwright Automated Browser window -->
-        <div class="cos-window" id="cosWinBrowser" hidden role="dialog" aria-label="Playwright Automated Browser">
-          <div class="cos-win-head"><span class="cos-win-dots"><i></i><i></i><i></i></span>
-            <strong>Playwright Automated Browser</strong>
-            <span class="cos-win-badge" id="cosBrowserBadge">CHECKING…</span>
-            <button type="button" class="cos-win-x" data-cos-close="browser" aria-label="Close browser window">×</button></div>
-          <div class="cos-win-body">
-            <div class="cos-url-row">
-              <input type="url" id="cosBrowserUrl" value="https://example.com" aria-label="URL to open and read" />
-              <button type="button" id="cosBrowserGo">Open &amp; Read</button>
-            </div>
-            <div class="cos-win-status" id="cosBrowserStatus">Status from /api/browser/status — nothing runs until you press Open &amp; Read. Authorized/public/own pages only, no stealth.</div>
-            <pre class="cos-win-out" id="cosBrowserOut"></pre>
-          </div>
-        </div>
-
-        <!-- Code Editor / App Builder window -->
-        <div class="cos-window cos-win-code" id="cosWinCode" hidden role="dialog" aria-label="Code Editor App Builder">
-          <div class="cos-win-head"><span class="cos-win-dots"><i></i><i></i><i></i></span>
-            <strong>Code Editor · App Builder</strong>
-            <span class="cos-win-badge" id="cosCodeBadge">CHECKING…</span>
-            <button type="button" class="cos-win-x" data-cos-close="code" aria-label="Close code window">×</button></div>
-          <div class="cos-win-body">
-            <textarea id="cosCodeText" spellcheck="false" aria-label="Code scratchpad">// Vision app scratchpad — syntax-checked in your browser.
-// No build/deploy is claimed unless a port check proves it.
-function deployTarget(status) {
-  return status.ports.app3000 ? 'localhost:3000 listening'
-                              : 'localhost:3000 not listening';
-}</textarea>
-            <div class="cos-url-row">
-              <button type="button" id="cosCodeCheck">Check syntax</button>
-              <span class="cos-win-status" id="cosCodeStatus">Deploy status from real port checks…</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Automation Pipeline window -->
-        <div class="cos-window cos-win-pipe" id="cosWinPipeline" hidden role="dialog" aria-label="Automation Pipeline">
-          <div class="cos-win-head"><span class="cos-win-dots"><i></i><i></i><i></i></span>
-            <strong>Automation Pipeline</strong>
-            <span class="cos-win-badge" id="cosPipeBadge">CHECKING…</span>
-            <button type="button" class="cos-win-x" data-cos-close="pipeline" aria-label="Close pipeline window">×</button></div>
-          <div class="cos-win-body">
-            <div class="cos-cubes" aria-hidden="true"><span class="cos-cube"></span><span class="cos-cube"></span><span class="cos-cube"></span><em id="cosDockerLabel">Docker: checking…</em></div>
-            <ul class="cos-checks" id="cosChecks"></ul>
-          </div>
-        </div>
-
-        <!-- Right operator panel (video: Anthony Asi metrics) -->
-        <aside class="cos-operator" aria-label="Operator panel">
-          <div class="cos-op-head">
-            <span class="cos-avatar" aria-hidden="true">AM</span>
-            <div><strong>Anthony Asi</strong><small>Operator · Anthony Maestas</small></div>
-            <span class="cos-live" id="cosLiveBadge">● LIVE</span>
-          </div>
-          <div class="cos-metrics">
-            <div><b id="cosMetricTasks">—</b><small>Tasks done / total (this browser)</small></div>
-            <div><b id="cosMetricNodes">—</b><small>Nodes online / checks</small></div>
-            <div><b id="cosMetricEvents">—</b><small>Server events logged</small></div>
-            <div><b id="cosMetricUptime">—</b><small>Server uptime</small></div>
-          </div>
-          <div class="cos-op-note" id="cosModelNote">Model: checking seat…</div>
-          <div class="cos-op-note">Counts are measured on this host — no demo numbers. Offline pieces say so.</div>
-        </aside>
-
-        <!-- Live Activity Log -->
-        <aside class="cos-log" aria-label="Live Activity Log">
-          <div class="cos-log-head"><strong>Live Activity Log</strong><span id="cosLogSrc">/api/command-os/log</span></div>
-          <div class="cos-log-feed" id="cosLogFeed" role="log" aria-live="polite"></div>
-          <div class="cos-log-foot" id="cosLogFoot">Central Kernel: standing by for user command…</div>
-        </aside>
-      </div>
-
-      <div class="cos-dock" role="navigation" aria-label="Command OS dock">
-        <button type="button" data-cos-open="browser">Browser</button>
-        <button type="button" data-cos-open="code">Code</button>
-        <button type="button" data-cos-open="pipeline">Pipeline</button>
-        <button type="button" id="cosDockVoice">Voice</button>
-        <button type="button" id="cosDockConsole">Console ↓</button>
-      </div>
-    </section>
-
-    <!-- Primary 3-Column Tactical Grid -->
-    <main class="hud-grid" id="consoleGrid">
-      <!-- LEFT RAIL: Telemetry, Sub-Systems, Second Brain -->
-      <aside class="rail rail-left">
-        <section class="glass-panel panel-telemetry">
-          <div class="panel-header">
-            <span class="panel-title">CORE TELEMETRY</span>
-            <span class="panel-code">SIMULATED</span>
-          </div>
-
-          <div class="metric-row">
-            <div class="metric-head">
-              <span class="metric-name">NEURAL LOAD</span>
-              <span class="metric-val tabular" id="valNeural">28.4%</span>
-            </div>
-            <div class="seg-bar" data-bar="neural"></div>
-            <canvas class="sparkline" id="sparkNeural" height="36"></canvas>
-          </div>
-
-          <div class="metric-row">
-            <div class="metric-head">
-              <span class="metric-name">MEMORY MATRIX</span>
-              <span class="metric-val tabular" id="valMemory">42.1%</span>
-            </div>
-            <div class="seg-bar" data-bar="memory"></div>
-            <canvas class="sparkline" id="sparkMemory" height="36"></canvas>
-          </div>
-
-          <div class="metric-row">
-            <div class="metric-head">
-              <span class="metric-name">UPLINK BANDWIDTH</span>
-              <span class="metric-val tabular" id="valUplink">842 Mb/s</span>
-            </div>
-            <div class="seg-bar" data-bar="uplink"></div>
-          </div>
-
-          <div class="mini-kpi-grid">
-            <div class="mini-kpi">
-              <span class="k-label">CORE TEMP</span>
-              <span class="k-val tabular" id="valTemp">38.6&deg;C</span>
-            </div>
-            <div class="mini-kpi">
-              <span class="k-label">LATENCY</span>
-              <span class="k-val tabular" id="valLatency">11 ms</span>
-            </div>
-            <div class="mini-kpi">
-              <span class="k-label">POWER CELL</span>
-              <span class="k-val tabular" id="valPower">99.4%</span>
-            </div>
-            <div class="mini-kpi">
-              <span class="k-label">INTEGRITY</span>
-              <span class="k-val tabular accent" id="valIntegrity">100%</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="glass-panel panel-subsystems">
-          <div class="panel-header">
-            <span class="panel-title">SUB-SYSTEMS</span>
-            <span class="panel-code">CTRL-04</span>
-          </div>
-          <div class="subsystem-list" id="subsystemList"></div>
-        </section>
-
-        <section class="glass-panel panel-timers">
-          <div class="panel-header">
-            <span class="panel-title">SECOND BRAIN &bull; MEMORY</span>
-            <button type="button" class="mini-btn" id="openBrainBtn">VAULT</button>
-          </div>
-          <div class="brain-search-wrap">
-            <input type="text" id="brainQuickSearch" class="brain-quick-input" placeholder="Search SOPs, goals, notes..." />
-          </div>
-          <div class="notes-area" id="notesList"></div>
-        </section>
-      </aside>
-
-      <!-- CENTER STAGE: Holographic Arc Neural Core + Command Console -->
-      <section class="center-stage">
-        <div class="core-viewport glass-panel">
-          <div class="hud-corner tl" aria-hidden="true"></div>
-          <div class="hud-corner tr" aria-hidden="true"></div>
-          <div class="hud-corner bl" aria-hidden="true"></div>
-          <div class="hud-corner br" aria-hidden="true"></div>
-
-          <div class="core-overlay-top">
-            <div class="core-readout">
-              <span class="readout-tag">ACTIVE PERSONA</span>
-              <span class="readout-val" id="corePersonaLabel">Vision (Visio) &bull; COMMAND</span>
-            </div>
-            <div class="core-readout center-duplex" id="duplexHudPill" hidden>
-              <span class="duplex-dot"></span>
-              <span>FULL-DUPLEX LIVE &bull; BARGE-IN READY</span>
-            </div>
-            <div class="core-readout right">
-              <span class="readout-tag">REACTOR FLUX</span>
-              <span class="readout-val tabular" id="coreFlux">3.14 GW</span>
-            </div>
-          </div>
-
-          <canvas id="coreCanvas" aria-label="Interactive 3D holographic AI core"></canvas>
-
-          <div class="core-overlay-bottom">
-            <div class="core-readout-coord tabular" id="coreCoords">AZ 042.8&deg; &bull; EL +18.2&deg;</div>
-            <div class="core-mode-pills">
-              <button type="button" class="chip-btn duplex-chip" id="duplexToggleBtn" aria-pressed="true">Live: ON</button>
-              <button type="button" class="chip-btn pplex-chip" id="openPersonaPlexBtn">PersonaPlex</button>
-              <button type="button" class="chip-btn" id="openOpsBtn">Task Ops</button>
-              <button type="button" class="chip-btn" id="openConnectorsBtn">Connectors</button>
-              <button type="button" class="chip-btn danger-chip" data-quick="lockdown" id="lockdownBtn">Lockdown</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Transcript & Command Input Console -->
-        <div class="console-panel glass-panel">
-          <div class="panel-header">
-            <div class="active-agent-bar">
-              <span class="agent-badge-dot" id="activeAgentDot"></span>
-              <span class="panel-title" id="activeAgentTitle">Vision (Visio)</span>
-              <span class="mini-tag" id="activeAgentModel">COMMAND</span>
-              <span class="mini-tag lvl" id="activeAgentLevel">LVL 5</span>
-              <button type="button" class="mini-btn" id="editActiveAgentBtn" title="Customize Active Agent">TUNE</button>
-            </div>
-            <div class="header-actions">
-              <span class="engine-badge" id="engineBadge">LOCAL ENGINE</span>
-              <button type="button" class="mini-btn" id="voiceOutToggle" aria-pressed="true" title="Toggle Spoken Responses">VOICE: ON</button>
-              <button type="button" class="mini-btn" id="clearConsoleBtn" title="Clear Transcript">CLEAR</button>
-            </div>
-          </div>
-
-          <div class="transcript" id="transcript" role="log" aria-live="polite"></div>
-
-          <form class="cmd-form" id="cmdForm" autocomplete="off">
-            <span class="cmd-prompt" aria-hidden="true">&gt;_</span>
-            <input
-              type="text"
-              id="cmdInput"
-              class="cmd-input"
-              placeholder="Talk to active agent... (try: help, brain SOP :: body, deploy friday, timer 30)"
-              aria-label="Command input"
-            />
-            <button type="button" class="mic-btn" id="micBtn" title="Push-to-Talk Voice Input" aria-label="Start voice input">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
-                <rect x="9" y="2" width="6" height="12" rx="3" />
-                <path d="M5 10a7 7 0 0014 0M12 17v5M8 22h8" />
-              </svg>
-            </button>
-            <button type="submit" class="send-btn">EXECUTE</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- RIGHT RAIL: Orbital Radar, AI Agent Studio Deck, Live Event Log -->
-      <aside class="rail rail-right">
-        <section class="glass-panel panel-radar">
-          <div class="panel-header">
-            <span class="panel-title">ORBITAL NODE RADAR</span>
-            <span class="panel-code" id="radarTargetCode">SAT-GLOBAL</span>
-          </div>
-          <div class="radar-wrap">
-            <canvas id="radarCanvas" aria-label="Interactive orbital node radar"></canvas>
-          </div>
-          <div class="radar-detail" id="radarDetail">
-            <span class="radar-node-name">Select a node on radar</span>
-            <span class="radar-node-meta tabular">6 active relays online</span>
-          </div>
-        </section>
-
-        <section class="glass-panel panel-agents">
-          <div class="panel-header">
-            <span class="panel-title">AI TEAM STUDIO</span>
-            <button type="button" class="mini-btn accent-mini" id="newAgentBtn">+ AGENT</button>
-          </div>
-          <div class="agent-list" id="agentList"></div>
-        </section>
-
-        <section class="glass-panel panel-logs">
-          <div class="panel-header">
-            <span class="panel-title">EVENT STREAM</span>
-            <span class="panel-code">LIVE</span>
-          </div>
-          <div class="log-feed" id="logFeed"></div>
-        </section>
-      </aside>
-    </main>
-  </div>
-
-  <!-- Agent Studio Modal (Create / Customize AI Team Members) -->
-  <div class="modal-backdrop" id="agentModal" hidden>
-    <div class="modal-card glass-panel settings-card" role="dialog" aria-modal="true" aria-label="AI Agent Studio">
-      <div class="panel-header">
-        <span class="panel-title" id="agentModalTitle">AGENT STUDIO</span>
-        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
-      </div>
-      <form class="settings-body" id="agentForm">
-        <input type="hidden" id="agId" />
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="agName">Agent Name</label>
-            <input type="text" id="agName" placeholder="NOVA" required />
-          </div>
-          <div class="form-group">
-            <label for="agDept">Department</label>
-            <input type="text" id="agDept" placeholder="Growth / Ops / Research" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="agRole">Short Mission Role</label>
-          <input type="text" id="agRole" placeholder="Lead strategy & funnel briefs" required />
-        </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="agModel">Model Profile</label>
-            <select id="agModel">
-              <option value="OPUS-REASON">OPUS-REASON (Deep Logic)</option>
-              <option value="SONNET-OPS">SONNET-OPS (Everyday Build)</option>
-              <option value="GEMINI-MULTI">GEMINI-MULTI (Research & Media)</option>
-              <option value="PERSONAPLEX-DUPLEX">PERSONAPLEX (Full-Duplex Voice)</option>
-              <option value="HAIKU-FAST">HAIKU-FAST (Rapid Reply)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="agPlexVoice">NVIDIA PersonaPlex Voice</label>
-            <select id="agPlexVoice">
-              <option value="NATM1">NATM1 (Natural Male 1)</option>
-              <option value="NATM0">NATM0 (Natural Male 0)</option>
-              <option value="NATM2">NATM2 (Natural Male 2)</option>
-              <option value="NATM3">NATM3 (Natural Male 3)</option>
-              <option value="NATF2">NATF2 (Natural Female 2)</option>
-              <option value="NATF0">NATF0 (Natural Female 0)</option>
-              <option value="NATF1">NATF1 (Natural Female 1)</option>
-              <option value="NATF3">NATF3 (Natural Female 3)</option>
-              <option value="VARM0">VARM0 (Variety Male 0)</option>
-              <option value="VARM1">VARM1 (Variety Male 1)</option>
-              <option value="VARM2">VARM2 (Variety Male 2)</option>
-              <option value="VARM3">VARM3 (Variety Male 3)</option>
-              <option value="VARM4">VARM4 (Variety Male 4)</option>
-              <option value="VARF0">VARF0 (Variety Female 0)</option>
-              <option value="VARF1">VARF1 (Variety Female 1)</option>
-              <option value="VARF2">VARF2 (Variety Female 2)</option>
-              <option value="VARF3">VARF3 (Variety Female 3)</option>
-              <option value="VARF4">VARF4 (Variety Female 4)</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="agPitch">Free Browser Voice Pitch (<span id="agPitchVal">0.94</span>)</label>
-          <input type="range" id="agPitch" min="0.7" max="1.35" step="0.02" value="0.94" />
-        </div>
-        <div class="form-group">
-          <label for="agSkills">Skills (comma-separated)</label>
-          <input type="text" id="agSkills" placeholder="Briefs, Outreach, Automation" />
-        </div>
-        <div class="form-group">
-          <label for="agPrompt">PersonaPlex Role Prompt (System Instruction)</label>
-          <textarea id="agPrompt" rows="3" placeholder="You are a sharp, calm operations specialist focused on speed and clarity..."></textarea>
-        </div>
-        <div class="settings-actions">
-          <button type="button" class="mini-btn danger-text" id="deleteAgentBtn" hidden>Delete Agent</button>
-          <button type="submit" class="send-btn">SAVE AGENT</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Task Ops, Co-Workers, Self-Heal & Screen Recorder Modal -->
-  <div class="modal-backdrop" id="opsModal" hidden>
-    <div class="modal-card glass-panel ops-card" role="dialog" aria-modal="true" aria-label="Task Ops and Self-Heal Console">
-      <div class="panel-header">
-        <span class="panel-title">TASK OPS &bull; CO-WORKERS &bull; SELF-HEAL &amp; CAPTURE</span>
-        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
-      </div>
-      <div class="vault-body ops-grid">
-        <div class="ops-section">
-          <div class="gates-title">ACTIVE TASKS &amp; MULTI-AGENT ASSIGNMENT</div>
-          <form id="taskForm" style="display:flex;gap:6px;flex-wrap:wrap;">
-            <input type="text" id="taskTitleInput" class="brain-quick-input" style="flex:1;min-width:160px;" placeholder="Task name (e.g. Check Shopify &amp; fix broken link)" required />
-            <button type="submit" class="mini-btn accent-mini">RUN TASK</button>
-          </form>
-          <div class="task-agents-row" id="taskAgentPicker"></div>
-          <div class="task-list" id="taskList"></div>
-          <div class="settings-divider"></div>
-          <div class="gates-title">BUILD A CO-WORKER BOT</div>
-          <form id="coworkerForm" style="display:flex;gap:6px;flex-wrap:wrap;">
-            <input type="text" id="cwNameInput" class="conn-url-input" style="max-width:130px;" placeholder="Bot name" required />
-            <input type="text" id="cwRoleInput" class="conn-url-input" style="flex:1;min-width:140px;" placeholder="Role (e.g. QA Debugger, Scout)" required />
-            <button type="submit" class="mini-btn accent-mini">BUILD BOT</button>
-          </form>
-        </div>
-
-        <div class="ops-section">
-          <div class="gates-title">SCREEN RECORD &amp; ISSUE SCREENSHOT</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="mini-btn accent-mini" id="recordScreenBtn">RECORD SCREEN</button>
-            <button type="button" class="mini-btn" id="captureShotBtn">SCREENSHOT ISSUE</button>
-          </div>
-          <div class="settings-note" id="recStatusLabel">Recorder idle. Captures real screen video (.webm) or Obscura/screen snapshots.</div>
-          <img id="shotPreviewImg" class="shot-preview" alt="Captured issue screenshot preview" hidden />
-          <div class="settings-note" id="captureMetaLabel" style="font-family:var(--font-mono);font-size:0.62rem;"></div>
-
-          <div class="settings-divider"></div>
-          <div class="gates-title">SELF-HEAL &amp; LEARNED LESSONS</div>
-          <div class="task-list" id="healLogList" style="max-height:175px;"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Command Lanes & Connectors Hub Modal (Muse + V.I.S.I.O.N.) -->
-  <div class="modal-backdrop" id="connectorsModal" hidden>
-    <div class="modal-card glass-panel connectors-card" role="dialog" aria-modal="true" aria-label="Command Lanes and Connectors Hub">
-      <div class="panel-header">
-        <span class="panel-title">VISION OS &mdash; CONTROL PANEL</span>
-        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
-      </div>
-      <div class="vault-body">
-        <div class="conn-toolbar">
-          <input type="text" id="connSearch" class="brain-quick-input" placeholder="Search 125 connectors (Muse Network, Gmail, Stripe, Shopify, Hugging Face...)" />
-          <div class="conn-cat-pills" id="connCatPills"></div>
-        </div>
-        <p class="vch-sub">Vision is the <b>OS layer</b> controlling desktop, browser, code, agents &amp; services &mdash; this is its control panel. <b>WIRED</b> = working lane in Vision OS. <b>SETUP NEEDED</b> = Vision&rsquo;s own official grant/env not seated yet, never fake-connected. Muse Network = REVIEW PENDING / SETUP NEEDED.</p>
-        <div class="conn-summary-row">
-          <span class="panel-code tabular" id="connStatsLabel">CHECKING WIRED LANES&hellip;</span>
-          <span class="panel-code" id="proxyHealthLabel">BRIDGE: CHECKING...</span>
-        </div>
-        <div class="conn-grid" id="connGrid"></div>
-        <div class="body-gates-box" id="obscuraPanel">
-          <div class="conn-top">
-            <span class="gates-title">BROWSER ENGINE &bull; OBSCURA + PLAYWRIGHT (CDP)</span>
-            <span class="conn-badge" id="obscuraStatusBadge">CHECKING...</span>
-          </div>
-          <p class="settings-note">
-            Drives the open-source Rust <strong>Obscura</strong> browser via <strong>Playwright</strong> (<code>connectOverCDP</code>). Setup: <code>obscura serve --port 9222</code> &amp; <code>npm install playwright</code>.
-          </p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
-            <input type="url" id="obscuraCdpInput" class="conn-url-input" style="max-width:210px;" value="http://127.0.0.1:9222" placeholder="CDP URL" />
-            <input type="url" id="obscuraTargetUrl" class="conn-url-input" style="flex:1;min-width:180px;" placeholder="https://example.com" value="https://example.com" />
-            <button type="button" class="mini-btn accent-mini" id="obscuraLaunchBtn">LAUNCH OBSCURA</button>
-            <button type="button" class="mini-btn" id="obscuraOpenBtn">OPEN &amp; READ</button>
-            <button type="button" class="mini-btn" id="obscuraCloseBtn">CLOSE OBSCURA</button>
-          </div>
-          <div class="settings-note" id="obscuraOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;"></div>
-        </div>
-
-        <div class="body-gates-box" id="hfPanel">
-          <div class="conn-top"><span class="gates-title">HUGGING FACE &bull; TOOLS / MODELS LANE</span><span class="conn-badge" id="hfStatusBadge">CHECKING...</span></div>
-          <p class="settings-note">Explicit HF lane only &mdash; <strong>your uncensored model stays default brain</strong>, no fallback relabel. Token seats server-side as <code>HF_TOKEN</code> env only, never in UI/code. Hub search is keyless.</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
-            <select id="hfType" class="conn-url-input" style="max-width:120px;"><option value="models">Models</option><option value="datasets">Datasets</option><option value="spaces">Spaces</option></select>
-            <input type="text" id="hfQuery" class="conn-url-input" style="flex:1;min-width:160px;" placeholder="Search HF hub (e.g. deepseek uncensored)" />
-            <button type="button" class="mini-btn accent-mini" id="hfSearchBtn">SEARCH HF</button>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="text" id="hfModel" class="conn-url-input" style="flex:1;min-width:180px;" placeholder="HF router model id (explicit lane)" />
-            <input type="text" id="hfPrompt" class="conn-url-input" style="flex:1;min-width:160px;" placeholder="Ask HF model..." />
-            <button type="button" class="mini-btn" id="hfAskBtn">ASK HF</button>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button type="button" class="mini-btn" id="toolWeatherBtn">WEATHER (FREE)</button>
-            <button type="button" class="mini-btn" id="toolDexBtn">DEXSCREENER (FREE)</button>
-          </div>
-          <div class="settings-note" id="hfOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;white-space:pre-wrap;"></div>
-        </div>
-                <div class="body-gates-box" id="bridgePanel">
-          <div class="conn-top"><span class="gates-title">BIG-THREE BRIDGE &bull; ASI / ANTHONY / FREECHAT</span><span class="conn-badge" id="bridgeStatusBadge">CHECKING...</span></div>
-          <p class="settings-note">Task/message/status both ways (<code>/api/bridge/bigthree</code> &#8646; <code>/api/bridge/vision</code>). Shared <code>BRIDGE_TOKEN</code> seats env-only on this host and in each Vercel project; honest not-seated until then, nothing faked live. Phone terminal: <a href="/phone" style="color:#d8ff7a">/phone</a></p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
-            <select id="bridgeTarget" class="conn-url-input" style="max-width:190px;"><option value="asi">Anthony ASI</option><option value="anthony">Anthony Uncensored</option><option value="freechat">FreeChat Uncensored</option></select>
-            <select id="bridgeKind" class="conn-url-input" style="max-width:120px;"><option value="task">Task</option><option value="message">Message</option></select>
-            <input type="text" id="bridgeText" class="conn-url-input" style="flex:1;min-width:160px;" placeholder="Task or message for the big three..." />
-            <button type="button" class="mini-btn accent-mini" id="bridgeSendBtn">SEND</button>
-            <button type="button" class="mini-btn" id="bridgeStatusBtn">STATUS</button>
-          </div>
-          <div class="settings-note" id="bridgeOutput" style="min-height:16px;font-family:var(--font-mono);font-size:0.65rem;white-space:pre-wrap;"></div>
-        </div>
-<div class="body-gates-box">
-          <div class="gates-title">HONEST LIMITS &bull; BODY GATES (ALWAYS YOURS)</div>
-          <p class="settings-note">
-            Payments, legal signatures, face/fingerprint biometrics, gov-ID/selfie steps, seed phrases, and entering secrets stay strictly human-approved. No autopilot pulling of verification codes—and nothing is marked live without a verified read-back.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- NVIDIA PersonaPlex + Free Voice AI Hub Modal -->
-  <div class="modal-backdrop" id="plexModal" hidden>
-    <div class="modal-card glass-panel vault-card" role="dialog" aria-modal="true" aria-label="Free Voice AI and NVIDIA PersonaPlex Hub">
-      <div class="panel-header">
-        <span class="panel-title">VOICE AI HUB &bull; FREE + NVIDIA PERSONAPLEX</span>
-        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
-      </div>
-      <div class="vault-body">
-        <div class="plex-section">
-          <div class="plex-head-row">
-            <span class="settings-subhead">1. SMOOTH HUMAN VOICE (ELEVENLABS FIRST, PREMIUM BROWSER FALLBACK)</span>
-            <button type="button" class="mini-btn accent-mini" id="testVoiceBtn">TEST VOICE</button>
-          </div>
-          <p class="settings-note">
-            ElevenLabs natural voice (Aria-like female) when <code>ELEVENLABS_API_KEY</code> is seated in the host <code>.env</code>;
-            otherwise the best premium browser neural voice (Microsoft Aria/Jenny Natural in Edge, Google US English in Chrome),
-            sentence-chunked with natural pauses. Full-duplex barge-in works on both engines.
-          </p>
-          <p class="settings-note" id="voiceEngineLabel">Voice engine: checking…</p>
-          <div class="form-group">
-            <label for="browserVoiceSelect">Browser Fallback Voice (★ = premium natural)</label>
-            <select id="browserVoiceSelect">
-              <option value="">Auto: best natural female voice</option>
-            </select>
-          </div>
-          <div class="plex-btn-row">
-            <button type="button" class="send-btn" id="plexStartDuplexBtn">START LIVE DUPLEX</button>
-            <button type="button" class="mini-btn" id="plexVoiceOutBtn">TOGGLE VOICE OUT</button>
-          </div>
-        </div>
-
-        <div class="settings-divider"></div>
-
-        <div class="plex-section">
-          <div class="plex-head-row">
-            <span class="settings-subhead">2. NVIDIA PERSONAPLEX (OPEN-SOURCE FULL-DUPLEX)</span>
-            <a class="mini-btn accent-mini" href="https://github.com/NVIDIA/personaplex" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GITHUB</a>
-          </div>
-          <p class="settings-note">
-            True speech-to-speech full-duplex AI (MIT code, NVIDIA Open Model weights on Hugging Face). Requires running the local Python server with a Hugging Face token.
-          </p>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="plexServerUrl">Local Server URL</label>
-              <input type="url" id="plexServerUrl" placeholder="https://localhost:8998" />
-            </div>
-            <div class="form-group">
-              <label for="plexVoiceQuick">Voice Embedding (active agent)</label>
-              <select id="plexVoiceQuick">
-                <option value="NATM1">NATM1 (Natural Male 1)</option>
-                <option value="NATM0">NATM0 (Natural Male 0)</option>
-                <option value="NATM2">NATM2 (Natural Male 2)</option>
-                <option value="NATM3">NATM3 (Natural Male 3)</option>
-                <option value="NATF2">NATF2 (Natural Female 2)</option>
-                <option value="NATF0">NATF0 (Natural Female 0)</option>
-                <option value="NATF1">NATF1 (Natural Female 1)</option>
-                <option value="NATF3">NATF3 (Natural Female 3)</option>
-                <option value="VARM0">VARM0 (Variety Male 0)</option>
-                <option value="VARM1">VARM1 (Variety Male 1)</option>
-                <option value="VARM2">VARM2 (Variety Male 2)</option>
-                <option value="VARM3">VARM3 (Variety Male 3)</option>
-                <option value="VARM4">VARM4 (Variety Male 4)</option>
-                <option value="VARF0">VARF0 (Variety Female 0)</option>
-                <option value="VARF1">VARF1 (Variety Female 1)</option>
-                <option value="VARF2">VARF2 (Variety Female 2)</option>
-                <option value="VARF3">VARF3 (Variety Female 3)</option>
-                <option value="VARF4">VARF4 (Variety Female 4)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="code-box">
-            <div class="code-box-head">
-              <span>Install &amp; Launch Local PersonaPlex Server</span>
-              <button type="button" class="mini-btn" data-copy-target="plexLaunchCmd">COPY</button>
-            </div>
-            <pre id="plexLaunchCmd"></pre>
-          </div>
-
-          <div class="code-box">
-            <div class="code-box-head">
-              <span>Offline Run (Active Agent Voice &amp; Role Prompt)</span>
-              <button type="button" class="mini-btn" data-copy-target="plexOfflineCmd">COPY</button>
-            </div>
-            <pre id="plexOfflineCmd"></pre>
-          </div>
-
-          <div class="plex-btn-row">
-            <button type="button" class="send-btn" id="openPlexServerBtn">OPEN LOCAL PERSONAPLEX UI</button>
-            <a class="mini-btn" href="https://huggingface.co/nvidia/personaplex-7b-v1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">ACCEPT HF LICENSE</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Second Brain Vault Modal -->
-  <div class="modal-backdrop" id="brainModal" hidden>
-    <div class="modal-card glass-panel vault-card" role="dialog" aria-modal="true" aria-label="Second Brain Knowledge Vault">
-      <div class="panel-header">
-        <span class="panel-title">SECOND BRAIN &bull; KNOWLEDGE VAULT</span>
-        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
-      </div>
-      <div class="vault-body">
-        <p class="settings-note">
-          Every entry here is searched locally and injected into your active agent's context automatically—and included in optional live API calls.
-        </p>
-        <form class="vault-add-form" id="brainForm">
-          <div class="form-row-2">
-            <input type="text" id="brainTitle" placeholder="Entry title (e.g., Launch SOP)" required />
-            <select id="brainCategory">
-              <option value="SOP">SOP</option>
-              <option value="GOAL">Goal</option>
-              <option value="CLIENT">Client</option>
-              <option value="IDEA">Idea</option>
-              <option value="NOTE">Note</option>
-            </select>
-          </div>
-          <textarea id="brainContent" rows="3" placeholder="Write context, instructions, or memory your AI team should know..." required></textarea>
-          <div class="vault-form-actions">
-            <input type="text" id="brainTags" placeholder="Tags (comma-separated, optional)" />
-            <button type="submit" class="send-btn">+ SAVE MEMORY</button>
-          </div>
-        </form>
-        <div class="vault-filter-row">
-          <input type="text" id="brainModalSearch" placeholder="Filter vault entries..." />
-          <span class="panel-code tabular" id="vaultCountLabel">0 ENTRIES</span>
-        </div>
-        <div class="vault-list" id="vaultList"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Command Palette Modal (Ctrl+K) -->
-  <div class="modal-backdrop" id="paletteModal" hidden>
-    <div class="modal-card glass-panel palette-card" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="palette-search-row">
-        <span class="cmd-prompt">&gt;</span>
-        <input type="text" id="paletteInput" placeholder="Search commands, agents, themes, vault..." autocomplete="off" />
-        <button type="button" class="mini-btn" data-close-modal>ESC</button>
-      </div>
-      <div class="palette-list" id="paletteList"></div>
-    </div>
-  </div>
-
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal" hidden>
-    <div class="modal-card glass-panel settings-card" role="dialog" aria-modal="true" aria-label="System settings">
-      <div class="panel-header">
-        <span class="panel-title">SYSTEM CONFIGURATION</span>
-        <button type="button" class="mini-btn" data-close-modal>CLOSE</button>
-      </div>
-      <div class="settings-body">
-        <p class="settings-note">
-          Runs out-of-the-box with a local engine, browser Web Speech duplex mode, Agent Studio, and Second Brain stored in <code>localStorage</code>.
-        </p>
-
-        <div class="form-group">
-          <label for="optCallsign">Operator Callsign</label>
-          <input type="text" id="optCallsign" placeholder="Director" />
-        </div>
-
-        <div class="form-group">
-          <label for="optVoiceRate">Voice Synthesis Rate (<span id="voiceRateVal">0.98</span>x)</label>
-          <input type="range" id="optVoiceRate" min="0.8" max="1.4" step="0.01" value="0.98" />
-        </div>
-
-        <div class="form-group">
-          <label class="checkbox-row">
-            <input type="checkbox" id="optScanlines" checked />
-            <span>Enable subtle optical scanlines</span>
-          </label>
-        </div>
-
-        <div class="form-group">
-          <label class="checkbox-row">
-            <input type="checkbox" id="optBootSkip" />
-            <span>Skip boot sequence on next reload</span>
-          </label>
-        </div>
-
-        <div class="settings-divider"></div>
-        <div class="settings-subhead">Command Lanes &amp; External Connectors</div>
-        <p class="settings-note">
-          Manage all 45+ Muse &amp; V.I.S.I.O.N. lanes (*Shopify, Stripe, Plaid, Gmail, WhatsApp, GitHub, Groq, ElevenLabs, Runway, Lenovo, Pixel* &amp; more) with local webhook/bridge URLs.
-        </p>
-        <button type="button" class="mini-btn accent-mini" id="settingsOpenConnectorsBtn" style="align-self:flex-start;padding:6px 12px;">OPEN CONNECTORS HUB</button>
-
-        <div class="settings-divider"></div>
-        <div class="settings-subhead">AI Brain Backend &amp; PersonaPlex Bridges</div>
-        <p class="settings-note">
-          Pick a one-click preset below. Local Ollama and LM Studio run right on your machine with no API key required.
-        </p>
-
-        <div class="plex-btn-row">
-          <button type="button" class="mini-btn accent-mini" id="presetOllamaBtn">Ollama: deepseek-v4.1-flash</button>
-          <button type="button" class="mini-btn" id="presetAbliteratedBtn">HF Abliterated API</button>
-          <button type="button" class="mini-btn" id="presetDeepSeekApiBtn">DeepSeek API</button>
-          <button type="button" class="mini-btn" id="presetLmStudioBtn">LM Studio Local</button>
-        </div>
-
-        <div class="form-group">
-          <label for="optApiUrl">Chat Completions URL</label>
-          <input type="url" id="optApiUrl" placeholder="http://localhost:11434/v1/chat/completions" />
-        </div>
-        <div class="form-group">
-          <label for="optApiModel">Model Name (any local or API model tag)</label>
-          <input type="text" id="optApiModel" placeholder="deepseek-v4.1-flash" />
-        </div>
-        <div class="form-group">
-          <label for="optApiKey">API Key (leave blank for local Ollama / LM Studio)</label>
-          <input type="password" id="optApiKey" placeholder="Optional for localhost" autocomplete="off" />
-        </div>
-        <div class="form-group">
-          <label for="optDuplexWs">NVIDIA PersonaPlex Local Bridge URL (future/self-hosted)</label>
-          <input type="url" id="optDuplexWs" placeholder="ws://localhost:8998/ws" />
-        </div>
-
-        <div class="settings-actions">
-          <button type="button" class="mini-btn" id="resetSettingsBtn">Reset Defaults</button>
-          <a class="mini-btn accent-mini" href="https://oathbreaker.ai" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">GET API KEY</a>
-          <button type="button" class="mini-btn" id="testApiBtn">TEST LINK</button>
-          <button type="button" class="send-btn" id="saveSettingsBtn">SAVE CONFIG</button>
-        </div>
-        <div class="settings-note" id="apiTestStatus" style="min-height:18px;font-family:var(--font-mono);font-size:0.68rem;"></div>
-      </div>
-    </div>
-  </div>
-
-  <script src="audio.js"></script>
-  <script src="core-canvas.js"></script>
-  <script src="voice-engine.js"></script>
-  <script src="app.js"></script>
-  <script src="vision-merge.js"></script>
-  <script src="vision-ecosystem.js"></script>
-  <script src="command-os.js"></script>
-  <script src="vision-os-ui.js"></script>
-  <script src="vision-connectors-hub.js"></script>
-</body>
-</html>
+<section class="stats"><div class="term">vision --status<br>✓ core local · v2.1.0<br>✓ voice orb online<br>✓ 28 named agents<br>✓ connectors catalog synced</div>
+<div class="stat"><b>19</b><span>MCP TOOLS</span></div>
+<div class="stat"><b>125</b><span>CONNECTORS</span></div>
+<div class="stat"><b>28</b><span>NAMED AGENTS</span></div>
+<div class="stat"><b>8787</b><span>LOCALHOST ONLY</span></div>
+<div class="shield">🛡 <b>ALLOW / DENY</b><br>Owner writes run; Ask only money.</div></section>
+<footer><a href="/">Home</a> · <a href="/connector-docs">Connector docs</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+<script>
+const w=document.getElementById('wave');for(let i=0;i<41;i++){const b=document.createElement('i');const d=Math.abs(i-20)/20;b.style.animationDelay=(i*0.045)+'s';b.style.height=(96-d*76)+'%';w.appendChild(b)}
+document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();const name=a.dataset.dl,n=+a.dataset.parts,old=a.textContent;a.textContent='Preparing download…';
+try{let b64='';for(let i=0;i<n;i++){const r=await fetch('/downloads/parts/'+name+'.b64.'+i);if(!r.ok)throw new Error(r.status);b64+=await r.text()}
+const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'})),l=document.createElement('a');l.href=url;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(url),4000);a.textContent=old}
+catch(err){a.textContent='Download failed — retry'}}));
+const GUIDE=[[/download|install|get vision|windows|mac|linux|android|iphone|apk/i,'Download Vision free on this page: Windows/macOS/Linux portable packages + Vision Mobile Android APK / iPhone web app. Install Node 18+, unzip, run the launcher, open http://localhost:8787 — your machine only, never expose 8787 raw.'],
+[/price|cost|pay|subscription|pro/i,'Vision download is free. Anthony/FreeChat: 10 chats + 5 images/day free, then $15/mo. Anthony ASI $10/mo separate. No trial, no card to start.'],
+[/trading|pump|memecoin|ledger|wallet|bitcoin|phantom/i,'Vision Trading: live pump.fun/DexScreener charts, Ledger rug/signal scan, Visio Guardian stops bad plays, wallets connect per-user (keys never leave your wallet). Paper first — real trades need funded wallet + exact approval + risk limits.'],
+[/connector|gmail|github|google|login|sign in/i,'Vision seeds 125+ connectors with real logos; each user signs in with their own Google/GitHub/Firebase phone code and grants their own accounts. Owner deck stays owner-only — public chat never enters it.'],
+[/what (can|do)|who are you|visio|vision/i,'I am Visio, the orb agent of Vision — Anthony\'s agent harness/master command. I run browsers, tasks, trading, studio video, connectors and team lanes, with Allow/Deny gates (Ask only for money).'],
+[/studio|video|comfy|content/i,'Vision Studio edits video in-browser (timeline/captions/mixer) with ComfyUI generation behind it on our own GPU lanes — no weekly generation cap.'],
+[/privacy|safe|secure|data/i,'Public chat is inline only and never opens the owner system. Sessions are per-user, secrets stay in Secure Vault/official grants, never in chat.']];
+function guideAnswer(v){for(const [re,a] of GUIDE)if(re.test(v))return a;return null}
+document.getElementById('askform').addEventListener('submit',async e=>{e.preventDefault();
+const v=document.getElementById('askinput').value.trim();if(!v)return;
+let out=document.getElementById('askout');
+if(!out){out=document.createElement('div');out.id='askout';out.style.cssText='max-width:760px;margin:14px auto;padding:16px 18px;border:1px solid rgba(216,255,61,.4);border-radius:16px;line-height:1.55;white-space:pre-wrap;text-align:left';document.getElementById('askform').after(out);}
+const g=guideAnswer(v);out.textContent=g?('Visio: '+g+'\n\n(public chat — inline only, never enters the owner system)'):'Visio is thinking on our own engine… (public chat — inline only, never enters the owner system)';if(g){document.getElementById('askinput').value='';return}
+try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),25000);const r=await fetch('/api/connector/mcp',{signal:ctl.signal,method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'ask_vision',arguments:{message:v}}})});
+const j=await r.json();out.textContent=(j.result&&j.result.content&&j.result.content[0]&&j.result.content[0].text)||'Vision did not answer right now. No fallback faked.';}
+catch(_){out.textContent='Visio engine unreachable right now (own-host tunnel down — permanent funnel owed). No fallback faked. Try: download, trading, connectors, price — I answer those instantly.'}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();location.href='/owner?next=/command';}});
+</script><script src="/vision-isolation.js"></script><script src="/vision-inapp.js"></script><script src="vision-orb-eye.js" defer></script></body></html>

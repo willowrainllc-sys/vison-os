@@ -1,0 +1,3 @@
+// Controlled Visio task orb: travels only to the task clicked, never shooting everywhere.
+(function(){const o=document.createElement('div');o.id='visioTaskOrb';document.body.appendChild(o);let t;
+document.addEventListener('click',e=>{const el=e.target.closest('#pageView[data-design="trading"] button,#pageView[data-design="trading"] .vt-tab,#pageView[data-design="trading"] tr[data-mint]');if(!el)return;const r=el.getBoundingClientRect();o.style.left=(r.left+r.width/2-11)+'px';o.style.top=(r.top+r.height/2-11)+'px';o.classList.add('on');clearTimeout(t);t=setTimeout(()=>o.classList.remove('on'),900)});})();

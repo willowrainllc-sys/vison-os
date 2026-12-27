@@ -1,0 +1,72 @@
+{
+ "kind": "vision-memory-bridge",
+ "version": "2026-12-26",
+ "generated_at": "2026-12-27T00:47:48.401496+00:00",
+ "source": "Selena MEMORY.md curated facts/preferences/commitments (sanitized)",
+ "items": [
+  {
+   "topic": "identity",
+   "fact": "Platform is Vision, orb agent is Visio. Owner Anthony Maestas. Selena manager/co-lead, Anthony Christopher co-lead."
+  },
+  {
+   "topic": "execution",
+   "fact": "Visio executes tasks, never repeats Anthony's prompt back. One command, one execution, receipt in log."
+  },
+  {
+   "topic": "local",
+   "fact": "Date/time, weather, price, headlines, open page, search, tasks execute locally/free instantly. No engine/lane announcements in chat or voice; backend silent, receipts in log."
+  },
+  {
+   "topic": "brain-split",
+   "fact": "Basic free chat lane for everyday talk; uncensored brain lane (own gen-x engine) for uncensored tasks/deep execution; local router always executes. Lane shown in Settings only."
+  },
+  {
+   "topic": "permission",
+   "fact": "Anthony 2026-12-26: owner permission and approval granted on every Vision task, period. Routine execution/backend/self-heal no popups/asks. Money signing, secrets, Muse approval cards remain Anthony tap."
+  },
+  {
+   "topic": "browser",
+   "fact": "NO orb or task-orb overlay inside Browser window ever. Viewport clean, status in toolbar. Hand back NEVER closes window; same tab, agent resumes. Take wheel pauses. Only close button closes."
+  },
+  {
+   "topic": "sidebar",
+   "fact": "Sidebar hyper floating glass, clean groups/icons, collapse rail, no clipped labels. Overview locked: grid widgets move/resize push neighbours into slots, never overlay, orb dead-center still."
+  },
+  {
+   "topic": "voice",
+   "fact": "Visio voice adult man, natural fluid, never cheap/robotic. Hey Vision and Hey Visio wake. Selena voice Aria unchanged."
+  },
+  {
+   "topic": "news",
+   "fact": "News Live: channels actually live, label matches playing content, article thumbnails/images/video, relevant updates every 2 hours, stock/Republican-leaning/tech priority."
+  },
+  {
+   "topic": "design",
+   "fact": "Hyper-realistic 3D floating bad-ass standard, real images/videos/logos. Flat plain 2D plank designs rejected. Popups hyper glass close+minimize, dismiss once never auto again."
+  },
+  {
+   "topic": "self-heal",
+   "fact": "Vision self-heals/learns/scrapes/crawls/builds/recodes smarter through test-gated patches with rollback; never break working core/Overview; production/spend/secrets Anthony approval."
+  },
+  {
+   "topic": "team",
+   "fact": "Team lanes: Selena + Anthony Christopher co-leads; Alpha, Omega, Ghost, Rumi. Push missions to team, share status/ideas, receipts not promises."
+  },
+  {
+   "topic": "trading",
+   "fact": "Trading real money only with funded wallet + Anthony exact approval + risk limits; Guardian stops bad buys; paper journal; executor Trading page only."
+  },
+  {
+   "topic": "security",
+   "fact": "Public wormhole sealed: public pages never reach owner system. Secrets vault/env only, never chat. Signed-in Allow, money Ask, secrets human, signed-out Deny."
+  },
+  {
+   "topic": "memory-bridge",
+   "fact": "Selena memory dumps into Vision Second Brain and syncs to team through bridge with receipts/timestamps/source labels. No secrets/codes/children birth dates/private identifiers in bridge."
+  },
+  {
+   "topic": "ram",
+   "fact": "RAM guard: monitor, shed/queue heavy jobs, offload to towers/team, alert only if blocked."
+  }
+ ]
+}

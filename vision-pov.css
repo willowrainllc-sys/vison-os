@@ -1,0 +1,16 @@
+/* Anthony loved POV layout: hyper depth glass, clean popups, controlled Visio */
+#pageView[data-design="trading"]{background:radial-gradient(900px 500px at 50% 0%,rgba(139,61,255,.28),transparent 60%),radial-gradient(700px 420px at 90% 20%,rgba(34,211,238,.18),transparent 60%),radial-gradient(600px 400px at 10% 80%,rgba(255,46,166,.14),transparent 60%),#050607;border-radius:22px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.6)}
+.vt-panel,.vt-kpi,.vt-tape{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 45%,rgba(0,0,0,.35));backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 18px 45px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.vt-panel>h3{color:#fff;letter-spacing:.18em;text-shadow:0 2px 12px rgba(139,61,255,.6)}
+.vt-tab,.vt-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.vt-tab.on{background:linear-gradient(90deg,#d8ff3d,#14e0c8);color:#050607}
+.vt-buybtn{background:linear-gradient(135deg,#2563eb,#22d3ee)!important;box-shadow:0 10px 28px rgba(34,211,238,.35)}
+.vt-tablewrap{border-radius:14px;border-color:rgba(255,255,255,.12)}
+/* clean premium popups */
+.vg-modal,.vg-pop,.vu-pop,[class*="guardian"] .modal,[role="dialog"]{background:linear-gradient(165deg,rgba(30,20,55,.92),rgba(5,6,7,.94))!important;backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,.18)!important;border-radius:22px!important;box-shadow:0 35px 90px rgba(0,0,0,.75),0 0 0 1px rgba(139,61,255,.25),inset 0 1px 0 rgba(255,255,255,.2)!important;color:#fff!important;padding:20px!important}
+[role="dialog"] button{border-radius:99px!important;padding:10px 18px!important;font-weight:900}
+/* controlled Visio: no shooting flares on trading */
+#pageView[data-design="trading"] .flare,#pageView[data-design="trading"] .shot,#pageView[data-design="trading"] .trail{display:none!important}
+#visioTaskOrb{position:fixed;width:22px;height:22px;border-radius:50%;pointer-events:none;z-index:9999;background:radial-gradient(circle at 35% 35%,#fff,#22d3ee 35%,#8b3dff 70%,transparent);box-shadow:0 0 24px #8b3dff,0 0 48px rgba(34,211,238,.6);opacity:0;transition:left .65s cubic-bezier(.2,.8,.2,1),top .65s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#visioTaskOrb.on{opacity:1}
+@media(max-width:640px){#pageView[data-design="trading"]{padding:8px;border-radius:14px}}

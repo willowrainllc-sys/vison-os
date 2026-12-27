@@ -1,0 +1,16 @@
+.va{margin:14px 0;border:1px solid #8b3dff66;border-radius:16px;padding:16px;background:linear-gradient(145deg,#120a24,#071018);color:#f7f8f2}
+.va h2{margin:0 0 4px;font-size:20px}.va .sub{color:#b9c4d6;font-size:13px}
+.va-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.va-card{background:#ffffff0d;border:1px solid #ffffff22;border-radius:12px;padding:12px}
+.va-card h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em}
+.va button{background:#d8ff3d;color:#111;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;margin:3px}
+.va button.ghost{background:transparent;color:#f7f8f2;border:1px solid #ffffff55}
+.va button.danger{background:#ff2ea6;color:#fff}
+.va input,.va select{background:#0008;color:#fff;border:1px solid #ffffff44;border-radius:8px;padding:8px;width:100%;margin:3px 0}
+.va label{font-size:12px;color:#b9c4d6;display:block}
+.va .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.va .pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#22d3ee33;border:1px solid #22d3ee}
+.va .feed{max-height:220px;overflow:auto;font-size:13px;line-height:1.7}
+.va .up{color:#b6ff2e}.va .dn{color:#ff7a9e}.va code{word-break:break-all;color:#22d3ee}
+.va .switch{width:auto}
+@media(max-width:640px){.va{padding:12px}.va-grid{grid-template-columns:1fr}}

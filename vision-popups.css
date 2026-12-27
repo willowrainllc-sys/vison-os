@@ -1,0 +1,83 @@
+/* Vision popups v2 — floating hyper glass (Anthony 2026-12-26).
+   Same standard as loved POV + hyper wallet/guardian popups: floating
+   glass cards, depth shadows, edge light, specular sweep, orb glow.
+   Loaded LAST in command.html; visual only, no behavior change. */
+@keyframes vpFloat{0%,100%{transform:rotateX(2deg) rotateY(-2.5deg) translateY(0)}50%{transform:rotateX(2deg) rotateY(-2.5deg) translateY(-7px)}}
+@keyframes vpFloatR{0%,100%{transform:rotateX(2deg) rotateY(2.5deg) translateY(0)}50%{transform:rotateX(2deg) rotateY(2.5deg) translateY(-7px)}}
+@keyframes vpIn{from{opacity:0;transform:rotateX(7deg) translateY(26px) scale(.97)}to{opacity:1}}
+.vu-modal,#vgStop{perspective:1400px;background:radial-gradient(900px 520px at 50% 0%,rgba(139,61,255,.22),transparent 60%),rgba(2,2,6,.68)!important;backdrop-filter:blur(12px) saturate(1.4)}
+.vu-card,.vg-stop-card,#vgPopup,#vgCaption{
+ position:relative;border-radius:26px!important;color:#f7f8f2!important;
+ background:linear-gradient(155deg,rgba(64,44,120,.9),rgba(16,14,38,.93) 45%,rgba(5,6,7,.96))!important;
+ border:1px solid rgba(255,255,255,.28)!important;
+ box-shadow:0 50px 100px rgba(0,0,0,.8),0 22px 44px rgba(139,61,255,.38),0 0 0 1px rgba(139,61,255,.35),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -18px 34px rgba(0,0,0,.55),inset 14px 0 30px rgba(34,211,238,.08)!important;
+ backdrop-filter:blur(22px) saturate(1.6)!important}
+.vu-card,.vg-stop-card{animation:vpIn .45s cubic-bezier(.2,.9,.25,1),vpFloat 5.5s ease-in-out .5s infinite;transform-style:preserve-3d}
+#vgPopup,.vu-drawer{animation:vpIn .4s cubic-bezier(.2,.9,.25,1),vpFloatR 5.5s ease-in-out .45s infinite}
+.vu-card::after,.vg-stop-card::after{content:"";position:absolute;left:9%;right:9%;bottom:-26px;height:24px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);filter:blur(6px);pointer-events:none;z-index:-1}
+.vg-stop-card{border-color:rgba(255,46,166,.7)!important;box-shadow:0 50px 100px rgba(0,0,0,.85),0 22px 48px rgba(255,46,166,.4),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -18px 34px rgba(0,0,0,.55)!important}
+.vg-stop-card ul{color:#ffb3d1!important}
+.vu-head-orb,.vg-orb{width:52px!important;height:52px!important;flex-basis:52px!important;border:2px solid #d8ff3d;box-shadow:0 18px 36px rgba(0,0,0,.65),0 0 38px rgba(216,255,61,.75),0 0 84px rgba(139,61,255,.75),inset 0 0 18px rgba(255,255,255,.5)!important}
+.vg-orb-stop{border-color:#ff2ea6;box-shadow:0 18px 36px rgba(0,0,0,.65),0 0 38px rgba(255,46,166,.8),0 0 84px rgba(255,122,24,.6),inset 0 0 18px rgba(255,255,255,.5)!important}
+.vu-wallet,.vu-row{border-radius:18px!important;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:0 16px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+.vu-wallet:hover{transform:translateY(-3px);border-color:#d8ff3d!important;box-shadow:0 22px 40px rgba(0,0,0,.6),0 0 28px rgba(216,255,61,.4),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.vu-wallet.done{border-color:#d8ff3d!important;box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 28px rgba(216,255,61,.45),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.vu-logo{box-shadow:0 8px 18px rgba(0,0,0,.5)!important}
+.vu-btn,.vg-row button,.vu-bar button{border-radius:16px!important;box-shadow:0 18px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)!important;transition:transform .15s}
+.vu-btn:hover,.vg-row button:hover{transform:translateY(-2px)}
+#vu-setup-done,#vgEnable,#vgCancel{background:linear-gradient(90deg,#d8ff3d,#14e0c8)!important;color:#0a1405!important;box-shadow:0 18px 38px rgba(216,255,61,.42),inset 0 1px 0 #fff!important}
+#vgProceed{background:linear-gradient(90deg,#ff2ea6,#ff7a18)!important;color:#fff!important;border-color:#ff2ea6!important;box-shadow:0 18px 38px rgba(255,46,166,.45),inset 0 1px 0 rgba(255,255,255,.6)!important}
+.vu-chip{box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.vu-log{border-radius:16px!important;box-shadow:inset 0 2px 14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+/* toast: floating bottom-right above dock, never covers work */
+.vah-toast{left:auto!important;right:14px!important;top:auto!important;bottom:calc(118px + env(safe-area-inset-bottom,0px))!important;transform:none!important;text-align:left!important;border-radius:20px!important;padding:13px 16px!important;
+ background:linear-gradient(125deg,rgba(28,58,24,.95),rgba(14,14,34,.96))!important;border:1px solid #d8ff3d!important;
+ box-shadow:0 34px 64px rgba(0,0,0,.7),0 0 38px rgba(216,255,61,.35),inset 0 1px 0 rgba(255,255,255,.4)!important;animation:vpIn .35s cubic-bezier(.2,.9,.25,1)}
+/* one floating dock: Help left, Hey Visio right, lifted depth */
+#vgToggle,#visionWakePill{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;border-radius:999px!important;padding:11px 16px!important;
+ background:linear-gradient(150deg,rgba(38,28,72,.92),rgba(5,6,7,.94))!important;backdrop-filter:blur(18px) saturate(1.5)!important;
+ box-shadow:0 24px 48px rgba(0,0,0,.7),0 0 28px rgba(139,61,255,.45),inset 0 1px 0 rgba(255,255,255,.4)!important}
+#vgToggle.on{background:linear-gradient(90deg,#d8ff3d,#14e0c8)!important;color:#0a1405!important;border-color:#d8ff3d!important;box-shadow:0 24px 48px rgba(0,0,0,.65),0 0 34px rgba(216,255,61,.55),inset 0 1px 0 #fff!important}
+#visionWakePill{color:#d8ff3d!important;border:1px solid rgba(216,255,61,.7)!important}
+body.vu-open #vgToggle,body.vu-open #visionWakePill,body.vu-open .vu-bar,body.vu-open .vah-toast{display:none!important}
+@media(max-width:640px){
+ .vu-card{border-radius:26px 26px 0 0!important;animation:vpIn .4s cubic-bezier(.2,.9,.25,1)}
+ .vu-card::after{display:none}
+ #vgPopup{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
+ .vah-toast{right:10px!important;left:10px!important;width:auto!important;bottom:calc(122px + env(safe-area-inset-bottom,0px))!important}
+ #vgToggle,#visionWakePill{max-width:calc(50vw - 16px)!important;font-size:11px!important;padding:10px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){.vu-card,.vg-stop-card,#vgPopup,.vu-drawer,.vah-toast{animation:none!important;transform:none!important}}
+
+/* drawer stays fixed floating — position:relative here dumped it in flow at page bottom (stacking bug) */
+.vu-drawer{position:fixed!important}
+.vu-drawer.vu-dragging{animation:none!important;transform:none!important}
+
+/* Allow Visio Helper hyper redo — Anthony 2026-12-26 19:25: floating glass 3D, orb eye, palette */
+#vgPopup{width:min(400px,94vw)!important;padding:0!important;overflow:hidden;border-radius:28px!important;display:block!important;
+ background:linear-gradient(155deg,rgba(64,44,120,.92),rgba(16,14,38,.94) 45%,rgba(5,6,7,.97))!important;
+ border:1px solid rgba(216,255,61,.65)!important;
+ box-shadow:0 50px 100px rgba(0,0,0,.85),0 22px 48px rgba(139,61,255,.45),0 0 44px rgba(216,255,61,.28),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -18px 34px rgba(0,0,0,.55)!important;
+ backdrop-filter:blur(22px) saturate(1.6)!important;transform-style:preserve-3d}
+#vgPopup.vg-dragging{animation:none!important}
+#vgPopup.vg-min .vg-pop-body{display:none}
+.vg-pop-glow{position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(ellipse,rgba(34,211,238,.5),rgba(255,46,166,.25) 55%,transparent 72%);filter:blur(18px);pointer-events:none}
+.vg-pop-head{position:relative;display:flex;align-items:center;gap:13px;padding:16px 16px 10px;cursor:grab;touch-action:none}
+.vg-pop-head:active{cursor:grabbing}
+.vg-orb-eye{position:relative;flex:0 0 64px!important;width:64px!important;height:64px!important;border:2px solid #d8ff3d;
+ box-shadow:0 18px 36px rgba(0,0,0,.65),0 0 40px rgba(216,255,61,.8),0 0 90px rgba(139,61,255,.8),inset 0 0 20px rgba(255,255,255,.55)!important}
+.vg-pop-title{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.vg-pop-title b{font-size:19px;letter-spacing:.14em;background:linear-gradient(90deg,#f7f8f2,#22d3ee,#ff2ea6,#d8ff3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vg-auto-chip{width:max-content;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 9px;border-radius:999px;color:#0a1405;background:linear-gradient(90deg,#d8ff3d,#14e0c8);box-shadow:0 8px 20px rgba(216,255,61,.45)}
+.vg-pop-ctl{display:flex;gap:7px}
+.vg-pop-ctl button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#f7f8f2;font-weight:900;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+.vg-pop-ctl button:hover{border-color:#d8ff3d;transform:translateY(-2px)}
+.vg-pop-body{position:relative;padding:2px 18px 18px}
+.vg-pop-body p{font-size:14px;line-height:1.55;color:#e8ecf4;margin:4px 0 12px}
+.vg-pop-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.vg-pop-chips span{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:1px solid rgba(34,211,238,.55);background:rgba(34,211,238,.12);color:#bdf3ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.vg-transfer{display:block;margin:0 0 14px;font-size:12.5px;color:#cfd3dc}
+#vgPopup .vg-row button{flex:1;padding:13px 14px!important;font-size:13.5px!important;border-radius:16px!important}
+#vgLater{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.3)!important;color:#f7f8f2!important}
+.vg-pop-note{display:block;margin-top:11px;font-size:11px;color:#9fe8d8}
+@media(max-width:640px){#vgPopup{left:8px!important;right:8px!important;width:auto!important}}

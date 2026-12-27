@@ -1,0 +1,54 @@
+/* VISION LIBRARY — saved designs/videos, auto-clear storage */
+#visLib{margin:14px 0 22px;font-family:inherit;color:#f4f7ee;background:radial-gradient(900px 420px at 18% -10%,rgba(139,61,255,.38),transparent 60%),radial-gradient(800px 400px at 92% 0,rgba(34,211,238,.22),transparent 55%),#070a06;border:1px solid rgba(216,255,61,.35);border-radius:24px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+#visLib *{box-sizing:border-box}
+#visLib .lb-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#visLib .lb-head h2{font-size:30px;letter-spacing:.02em;margin:0;font-weight:800}
+#visLib .lb-head h2 b{background:linear-gradient(92deg,#fff,#d8ff3d 55%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+#visLib .lb-sub{color:#aeb9a4;font-size:12px;letter-spacing:.14em}
+#visLib .lb-spacer{flex:1}
+#visLib .lb-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;min-width:min(320px,80vw)}
+#visLib .lb-search input{background:none;border:0;outline:0;color:#fff;flex:1;font-size:14px;min-width:0}
+#visLib .lb-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+#visLib .lb-btn:hover{border-color:#d8ff3d}
+#visLib .lb-btn.lime{background:#d8ff3d;color:#101a00;border-color:#d8ff3d}
+#visLib .lb-btn.on{background:#fff;color:#111}
+#visLib .lb-tabs{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 6px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px}
+#visLib .lb-tab{background:none;border:0;color:#c9d2bd;font-size:15px;font-weight:700;cursor:pointer;padding:6px 2px}
+#visLib .lb-tab.on{background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 16px}
+#visLib .lb-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#visLib .lb-chip{border:1px solid rgba(255,255,255,.18);background:rgba(10,14,8,.72);color:#e8f0dc;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer}
+#visLib .lb-chip.on{background:#d8ff3d;color:#101a00;border-color:#d8ff3d}
+#visLib .lb-store{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,rgba(139,61,255,.22),rgba(20,224,200,.12));border:1px solid rgba(216,255,61,.35);border-radius:18px;padding:12px 16px;margin:10px 0 16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#visLib .lb-meter{flex:1;min-width:180px;height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+#visLib .lb-meter i{display:block;height:100%;background:linear-gradient(90deg,#d8ff3d,#22d3ee,#ff2ea6)}
+#visLib select{background:#141a10;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px;font-weight:700}
+#visLib .lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+#visLib .lb-grid.list{grid-template-columns:1fr}
+#visLib .lb-card{position:relative;border-radius:16px;overflow:hidden;background:#10140d;border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:transform .18s,border-color .18s;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+#visLib .lb-card:hover{transform:translateY(-4px) scale(1.01);border-color:rgba(216,255,61,.7)}
+#visLib .lb-card img,#visLib .lb-card video{width:100%;height:230px;object-fit:cover;display:block}
+#visLib .lb-grid.list .lb-card{display:flex;align-items:center}
+#visLib .lb-grid.list .lb-card img,#visLib .lb-grid.list .lb-card video{width:150px;height:92px;flex:none}
+#visLib .lb-meta{padding:10px 12px}
+#visLib .lb-meta b{display:block;font-size:13.5px;line-height:1.3}
+#visLib .lb-meta small{color:#aeb9a4;font-size:11px;letter-spacing:.06em}
+#visLib .lb-badge{position:absolute;top:9px;left:9px;background:rgba(0,0,0,.72);border:1px solid rgba(216,255,61,.6);color:#d8ff3d;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.1em}
+#visLib .lb-exp{position:absolute;top:9px;right:44px;background:rgba(0,0,0,.72);color:#ffd166;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800}
+#visLib .lb-exp.keep{color:#d8ff3d}
+#visLib .lb-fav{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:16px}
+#visLib .lb-fav.on{color:#ffb020;border-color:#ffb020}
+#visLib .lb-folder{border-radius:16px;padding:18px;background:linear-gradient(140deg,rgba(139,61,255,.35),rgba(34,211,238,.14));border:1px solid rgba(255,255,255,.18);cursor:pointer;min-height:150px}
+#visLib .lb-folder b{font-size:19px;display:block;margin-top:26px}
+#visLib .lb-folder small{color:#d7e2c8}
+#visLib .lb-empty{padding:34px;text-align:center;color:#aeb9a4;border:1px dashed rgba(255,255,255,.25);border-radius:16px}
+#visLib .lb-compete{margin-top:20px;border:1px solid rgba(255,46,166,.4);border-radius:18px;padding:16px;background:linear-gradient(120deg,rgba(255,46,166,.12),rgba(139,61,255,.16))}
+#visLib .lb-compete h3{margin:0 0 8px;font-size:19px}
+#visLib .lb-vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+#visLib .lb-vs div{background:rgba(0,0,0,.35);border-radius:12px;padding:11px;font-size:12.5px;line-height:1.5}
+#visLib .lb-vs b{color:#d8ff3d}
+#visLib .lb-log{font-size:12px;color:#cfe0b8;margin-top:10px;white-space:pre-line}
+#visLib .lb-light{position:fixed;inset:0;z-index:999;background:rgba(2,4,2,.88);display:flex;align-items:center;justify-content:center;padding:18px}
+#visLib .lb-sheet{max-width:920px;width:100%;max-height:92vh;overflow:auto;background:#0d120b;border:1px solid rgba(216,255,61,.45);border-radius:22px;padding:16px;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+#visLib .lb-sheet img,#visLib .lb-sheet video{width:100%;max-height:56vh;object-fit:contain;border-radius:14px;background:#000}
+#visLib .lb-sheet .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:640px){#visLib .lb-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#visLib .lb-card img,#visLib .lb-card video{height:170px}#visLib .lb-head h2{font-size:24px}}
