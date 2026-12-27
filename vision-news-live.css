@@ -10,7 +10,7 @@
 .nl-col{display:grid;gap:12px}
 .nl-w{position:relative;border:1px solid var(--line2);border-radius:16px;overflow:hidden;
  background:linear-gradient(160deg,var(--g-card),var(--g-card2));color:var(--g-text);min-width:260px;min-height:120px}
-.nl-w.nl-free{position:fixed;z-index:70;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+/* board-lock: .nl-w always in grid flow, never fixed/detached */
 .nl-whead{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:grab;user-select:none;touch-action:none;
  background:rgba(255,51,85,.10);border-bottom:1px solid var(--line2)}
 .nl-whead:active{cursor:grabbing}

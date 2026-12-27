@@ -172,7 +172,7 @@ function render(mount){
     +SITES.map(function(s){
       return '<div class="ss-item" data-q="'+esc((s[0]+' '+s[1]).toLowerCase())+'" '
         +'style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;background:rgba(255,255,255,.05)">'
-        +'<img width="22" height="22" alt="" loading="lazy" src="https://www.google.com/s2/favicons?domain='+esc(s[0])+'&sz=64">'
+        +'<img width="22" height="22" alt="" loading="lazy" src="'+(window.BrandLogos?BrandLogos.forDomain(s[0]):'')+'">'
         +'<span style="min-width:0"><b style="display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(s[1])+'</b>'
         +'<small style="opacity:.7;font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(s[0])+' · '+esc(s[2])+'</small></span>'
         +'<span style="margin-left:auto;font-size:9px;font-weight:700;color:#0a0f05;background:#d8ff3d;border-radius:99px;padding:2px 7px">AUTO ✓</span></div>';

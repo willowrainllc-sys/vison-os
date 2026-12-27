@@ -288,10 +288,7 @@ document.addEventListener('click',function(e){
  if(q('#stPublish')){var gn=document.getElementById('stGateNote');
   if(gn)gn.textContent='Queued for Anthony exact approval (media + caption + account + time). Nothing posted from this page.';
   return}
- if(q('#stResetLayout')){try{localStorage.removeItem('visionStudioPanelsV1')}catch(err){}
-  document.querySelectorAll('.st-panel').forEach(function(el){
-   el.classList.remove('st-free');el.style.transform='';el.style.width='';el.style.height=''});
-  return}
+ if(q('#stResetLayout')){if(typeof stBoard!=='undefined'&&stBoard)stBoard.reset();return}
 });
 document.addEventListener('input',function(e){
  if(!pv||pv.dataset.design!=='studio')return;
@@ -316,47 +313,12 @@ document.addEventListener('change',function(e){
   var b=document.getElementById('stPublish');if(b)b.disabled=!all}
 });
 
-/* ---------- panels move / resize, persisted ---------- */
-var LKEY='visionStudioPanelsV1';
-function loadLayout(){try{return JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){return{}}}
-function saveLayout(){var out={};
- document.querySelectorAll('.st-panel[data-stpanel]').forEach(function(el){
-  if(!el.classList.contains('st-free'))return;
-  out[el.dataset.stpanel]={tr:el.style.transform,w:el.style.width,h:el.style.height}});
- try{localStorage.setItem(LKEY,JSON.stringify(out))}catch(e){}}
+/* ---------- BOARD LOCK panels: swap slots, resize shrinks, never detach ---------- */
+var stBoard=null;
 function wirePanels(){
- var saved=loadLayout();
- document.querySelectorAll('.st-panel[data-stpanel]').forEach(function(el){
-  var s=saved[el.dataset.stpanel];
-  if(s){el.classList.add('st-free');el.style.transform=s.tr||'';
-   if(s.w)el.style.width=s.w;if(s.h)el.style.height=s.h}
-  var grip=el.querySelector('[data-stgrip]'),rz=el.querySelector('[data-strz]');
-  function cur(){var m=/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(el.style.transform||'');
-   return{x:m?+m[1]:0,y:m?+m[2]:0}}
-  if(grip){grip.onpointerdown=function(ev){ev.preventDefault();ev.stopPropagation();
-    el.classList.add('st-free');var c0=cur(),sx=ev.clientX,sy=ev.clientY;
-    function mv(e2){el.style.transform='translate('+(c0.x+e2.clientX-sx)+'px,'+(c0.y+e2.clientY-sy)+'px)'}
-    function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);saveLayout()}
-    addEventListener('pointermove',mv);addEventListener('pointerup',up)};
-   grip.onkeydown=function(ev){var st=ev.shiftKey?32:8,c=cur(),dx=0,dy=0;
-    if(ev.key==='ArrowLeft')dx=-st;else if(ev.key==='ArrowRight')dx=st;
-    else if(ev.key==='ArrowUp')dy=-st;else if(ev.key==='ArrowDown')dy=st;else return;
-    ev.preventDefault();el.classList.add('st-free');
-    el.style.transform='translate('+(c.x+dx)+'px,'+(c.y+dy)+'px)';saveLayout()}}
-  if(rz){rz.onpointerdown=function(ev){ev.preventDefault();ev.stopPropagation();
-    el.classList.add('st-free');var r=el.getBoundingClientRect(),sx=ev.clientX,sy=ev.clientY;
-    function mv(e2){el.style.width=Math.max(200,r.width+e2.clientX-sx)+'px';
-     el.style.height=Math.max(90,r.height+e2.clientY-sy)+'px'}
-    function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);saveLayout()}
-    addEventListener('pointermove',mv);addEventListener('pointerup',up)};
-   rz.onkeydown=function(ev){var st=ev.shiftKey?32:8,r=el.getBoundingClientRect();
-    if(ev.key==='ArrowRight')el.style.width=(r.width+st)+'px';
-    else if(ev.key==='ArrowLeft')el.style.width=Math.max(200,r.width-st)+'px';
-    else if(ev.key==='ArrowDown')el.style.height=(r.height+st)+'px';
-    else if(ev.key==='ArrowUp')el.style.height=Math.max(90,r.height-st)+'px';
-    else return;
-    ev.preventDefault();el.classList.add('st-free');saveLayout()}}
- });
+ if(window.__boardLock)stBoard=window.__boardLock.attach(document,'.st-panel[data-stpanel]',
+  {handle:'[data-stgrip]',resizer:'[data-strz]',key:'visionStudioBoardV2',
+   oldKeys:['visionStudioPanelsV1']});
  var ta=document.getElementById('stComfyPrompt');
  if(ta){try{ta.value=localStorage.getItem('visionStudioComfyPrompt')||''}catch(e){}}
  fetch('/api/status?studio=1&action=health').then(function(r){return r.json()}).then(function(j){var h=document.getElementById('stGenHealth');if(!h)return;

@@ -132,7 +132,8 @@ function startMove(el,ev){
   function move(e){if(e.pointerId!==pid)return;
     var dx=e.clientX-sx,dy=e.clientY-sy;
     if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
-    var sc=deckScale();el.style.transform='translate('+(dx/sc)+'px,'+(dy/sc)+'px)';
+    /* BOARD LOCK: box never detaches/follows pointer — stays in its slot,
+       target slot highlights, drop swaps. */
     el.style.pointerEvents='none';
     var under=document.elementFromPoint(e.clientX,e.clientY);
     el.style.pointerEvents='';

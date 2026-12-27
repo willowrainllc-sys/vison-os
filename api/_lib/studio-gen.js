@@ -15,6 +15,7 @@
 const crypto = require('crypto');
 const { isOwner } = require('./owner');
 const sessions = require('./sessions');
+const freeGen = require('./free-gen-router');
 
 
 const MODELS=[
@@ -140,7 +141,9 @@ async function handler(req, res) {
       llm: { seated: !!(llmBase() && llmToken()), model: MODEL(), label: 'own-host 9B exact, no commercial fallback' },
       queue_depth: [...jobs.values()].filter(j => j.status === 'queued' || j.status === 'running').length,
       models: MODELS, gpu_seat: comfy.ok ? 'gateway answering' : 'BLOCKED — check-host.ps1 on gen-x/Lenovo, GPU+checkpoint proof, gateway funnel, seat COMFYUI_BASE_URL/COMFYUI_API_TOKEN',
-      fallback: 'local-render poster labeled NOT COMFYUI', checked_ct: nowCT() });
+      fallback: 'free-generator auto-fallback (Pollinations keyless -> AI Horde -> seated free keys) then local-render poster labeled NOT COMFYUI; no spend/card/Cloudflare',
+      free_generators: { image: freeGen.plan('image'), video: freeGen.plan('video') },
+      checked_ct: nowCT() });
   }
   const me = await actor(req);
   if (!me) return res.status(401).json({ ok: false, permission: 'deny', executed: false, error: 'sign_in_required: generation is Allow for signed-in owner/user, Deny unauthenticated' });
@@ -163,12 +166,28 @@ async function handler(req, res) {
       status: 'queued', engine: 'pending', created_ct: nowCT(), updated_ct: nowCT(), note: '' };
     jobs.set(job.id, job);
     const comfy = await comfyHealth();
-    if (comfy.ok) {
+    if (comfy.ok && kind === 'video') { // free router primary for image; ComfyUI optional GPU later
       try { const s = await submitToComfy(job); job.prompt_id = s.prompt_id; job.status = 'running'; job.engine = 'own-comfyui'; job.note = 'Queued on own ComfyUI gateway; poll status for filename receipt.'; }
       catch (e) { job.status = 'blocked'; job.engine = 'own-comfyui'; job.note = 'ComfyUI gateway refused: ' + e.message + (kind === 'video' ? ' — video nodes (AnimateDiff/WAN) seat owed on tower.' : ''); job.poster = localPoster(job); }
+    } else if (kind === 'image') {
+      // Anthony 2026-12-26: massive free-tier generators, auto fallback,
+      // per-provider limits. Real provider/model labeled on the receipt.
+      const gen = await freeGen.generate('image', job.expanded,
+        { seed: job.seed, explicit_trial: body.explicit_trial === true });
+      job.free_gen_attempts = gen.attempts;
+      if (gen.ok) {
+        job.status = 'done'; job.engine = gen.provider; job.poster = gen.data_url || gen.image_url;
+        job.note = 'Generated free: ' + gen.label + ' · model ' + gen.model +
+          ' · used ' + gen.used_today + '/' + gen.daily_cap + ' today. ComfyUI/GPU still seat-owed.';
+      } else {
+        job.status = 'local_render'; job.engine = 'local-render'; job.poster = localPoster(job);
+        job.note = 'ComfyUI/GPU not seated (' + comfy.reason + ') and free lanes failed/capped: ' +
+          gen.attempts.filter(a => a.error).map(a => a.id + '=' + a.error).join('; ') +
+          '. Local poster only — NOT a generation. No spend/card used.';
+      }
     } else {
       job.status = 'local_render'; job.engine = 'local-render'; job.poster = localPoster(job);
-      job.note = 'ComfyUI/GPU not seated (' + comfy.reason + '). Local poster only — NOT a ComfyUI generation. No commercial fallback used.';
+      job.note = 'ComfyUI/GPU not seated (' + comfy.reason + '). Video queues to own/Kaggle ComfyUI Wan batch or seated fal/Replicate free runs — no keyless free video API, never faked. Local poster only.';
     }
     job.updated_ct = nowCT();
     return res.status(202).json({ ok: true, executed: job.status !== 'blocked', receipt: receipt(job) });

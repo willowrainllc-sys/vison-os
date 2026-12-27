@@ -1,0 +1,98 @@
+/* Vision OURS — Anthony 2026-12-26 19:37 CST: sample render quality/clean
+   layout kept, design+colors OURS: ultra white day / onyx night,
+   highlighter #d8ff3d, purple/violet/magenta/cyan/teal/gold.
+   Loaded AFTER vision-sample.css; visual only. Orb dead center. */
+:root{--vo-white:#f7f8f2;--vo-onyx:#050607;--vo-hi:#d8ff3d;--vo-lime:#b6ff2e;
+--vo-purple:#8b3dff;--vo-violet:#6d28ff;--vo-magenta:#ff2ea6;--vo-cyan:#22d3ee;
+--vo-teal:#14e0c8;--vo-gold:#ffb020;--vo-orange:#ff7a18;
+--vo-glass:linear-gradient(155deg,rgba(139,61,255,.30),rgba(20,224,200,.10) 42%,rgba(5,6,7,.92) 78%);
+--vo-rim:rgba(216,255,61,.42);
+--vo-shadow:0 34px 80px rgba(0,0,0,.74),0 12px 38px rgba(139,61,255,.34),0 0 44px rgba(20,224,200,.16),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -22px 42px rgba(0,0,0,.58),inset 14px 0 34px rgba(255,46,166,.10)}
+/* ---------- night onyx (not blue) ---------- */
+body{background:radial-gradient(1000px 620px at 50% -8%,rgba(139,61,255,.38),transparent 62%),radial-gradient(760px 520px at 92% 30%,rgba(255,46,166,.20),transparent 60%),radial-gradient(760px 560px at 6% 78%,rgba(20,224,200,.16),transparent 60%),radial-gradient(560px 380px at 55% 42%,rgba(216,255,61,.10),transparent 65%),radial-gradient(420px 300px at 38% 92%,rgba(255,176,32,.10),transparent 60%),#050607!important;color:#f7f8f2}
+.bg{background:radial-gradient(1000px 620px at 50% -8%,rgba(139,61,255,.36),transparent 62%),radial-gradient(760px 520px at 92% 30%,rgba(255,46,166,.18),transparent 60%),radial-gradient(700px 560px at 6% 78%,rgba(20,224,200,.14),transparent 60%),#050607!important}
+.bg:after{background-image:linear-gradient(rgba(216,255,61,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px)!important}
+nav{background:linear-gradient(180deg,rgba(16,10,30,.90),rgba(5,6,7,.88))!important;border-bottom:1px solid rgba(216,255,61,.30)!important;box-shadow:0 18px 44px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.20)}
+.brand .v{background:linear-gradient(150deg,#d8ff3d,#14e0c8 48%,#8b3dff 82%,#ff2ea6)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 0 14px rgba(216,255,61,.75))}
+.brand small{color:#c9cdbd!important}.links a:first-child:after{background:#d8ff3d!important;box-shadow:0 0 12px #d8ff3d}
+.chip{border:1px solid rgba(216,255,61,.38)!important;color:#f0f2e6!important}
+.chip b,.lime{color:#d8ff3d!important}
+.get,.btn{background:linear-gradient(180deg,#eaff7a,#d8ff3d 48%,#b6ff2e)!important;color:#0a0d02!important;border:1px solid rgba(240,255,190,.9)!important;box-shadow:0 20px 42px rgba(216,255,61,.38),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -12px 22px rgba(90,130,0,.45)!important;text-shadow:none}
+.btn.ghost{color:#f0f2e6!important;border:1px solid rgba(139,61,255,.55)!important}
+.pill{border:1px solid rgba(216,255,61,.55)!important;background:linear-gradient(160deg,rgba(139,61,255,.30),rgba(5,6,7,.78))!important;color:#eef6d8;box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 34px rgba(139,61,255,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.pill .dot{background:#d8ff3d!important;box-shadow:0 0 14px #d8ff3d!important}
+h1{background:linear-gradient(180deg,#fff 4%,#f7f8f2 26%,#d9c8ff 44%,#fff 56%,#b18cff 76%,#e8ffe0 100%)!important;background-size:100% 220%!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 3px 0 rgba(139,61,255,.4)) drop-shadow(0 12px 34px rgba(139,61,255,.55)) drop-shadow(0 0 64px rgba(20,224,200,.32))!important}
+h1 .o{border-color:#d8ff3d!important;box-shadow:0 0 38px rgba(216,255,61,.75),inset 0 0 24px rgba(139,61,255,.55)!important}
+h1 .o:after{background:linear-gradient(90deg,#6d28ff,#ff2ea6,#d8ff3d)!important}
+.subbrand{color:#e6e9da!important}
+.subbrand:before{background:linear-gradient(90deg,transparent,rgba(216,255,61,.85))!important}
+.subbrand:after{background:linear-gradient(90deg,rgba(255,46,166,.85),transparent)!important}
+.tag{color:#fff;text-shadow:0 4px 26px rgba(139,61,255,.5)}.lead{color:#cfd4c2!important}
+.panel,.card,.mcpstrip,.honest,.mobile{background:var(--vo-glass)!important;border:1px solid var(--vo-rim)!important;box-shadow:var(--vo-shadow)!important}
+.panel h3{color:#fff}.panel h3 span{color:#d8ff3d!important;border-color:rgba(216,255,61,.5)!important;background:rgba(216,255,61,.10)}
+.panel p,.card p{color:#cfd4c2!important}
+.mini{background:linear-gradient(165deg,rgba(18,10,36,.94),rgba(5,6,7,.97))!important;border:1px solid rgba(139,61,255,.45)!important;color:#e9f5df!important}
+.mini .bar{background:linear-gradient(90deg,#6d28ff,#ff2ea6,#ffb020,#d8ff3d)!important;box-shadow:0 0 18px rgba(255,46,166,.7)}
+.logos div{border:1px solid rgba(216,255,61,.30)!important;color:#f0f2e6!important}
+.tasks li:before{color:#d8ff3d!important;text-shadow:0 0 12px rgba(216,255,61,.9)}
+.progress i{background:linear-gradient(90deg,#6d28ff,#14e0c8,#d8ff3d)!important;box-shadow:0 0 16px rgba(20,224,200,.85)}
+.ask{background:linear-gradient(160deg,rgba(40,18,80,.76),rgba(5,6,7,.95))!important;border:1px solid rgba(216,255,61,.55)!important;box-shadow:0 30px 64px rgba(0,0,0,.72),0 0 44px rgba(139,61,255,.42),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.ask .eq{color:#d8ff3d!important}
+.ask button{background:linear-gradient(180deg,#eaff7a,#d8ff3d 55%,#b6ff2e)!important;color:#0a0d02!important;box-shadow:0 14px 30px rgba(216,255,61,.45),inset 0 2px 0 rgba(255,255,255,.9)!important}
+.ask-meta b{color:#d8ff3d!important}.kicker{color:#14e0c8!important}.download h2 span{color:#ff2ea6!important}
+.card.hot{border-color:rgba(216,255,61,.9)!important;box-shadow:var(--vo-shadow),0 0 54px rgba(216,255,61,.35)!important}
+.badge,.ver span{color:#14e0c8!important;border-color:rgba(20,224,200,.55)!important}
+.stats{background:linear-gradient(180deg,rgba(18,10,36,.94),rgba(5,6,7,.97))!important;border-top:1px solid rgba(216,255,61,.32)!important}
+.term{color:#e9f5df!important}.shield b{color:#d8ff3d!important}
+/* orb dead center, ours crystal purple/teal/magenta */
+.orbzone{display:flex!important;align-items:center!important;justify-content:center!important}
+.orb .core{background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95) 0,rgba(216,255,61,.55) 16%,rgba(139,61,255,.55) 40%,rgba(255,46,166,.28) 62%,transparent 76%)!important;box-shadow:0 0 100px rgba(139,61,255,.8),0 0 190px rgba(20,224,200,.38)!important}
+.orb .ring{border-color:rgba(20,224,200,.85)!important;filter:drop-shadow(0 0 10px rgba(139,61,255,.9))}
+.orb .wave i{background:linear-gradient(180deg,#fff,#14e0c8,#8b3dff)!important;box-shadow:0 0 12px rgba(20,224,200,.9)}
+/* ---------- ALL popups ours ---------- */
+.vu-modal,#vgStop,.vg-modal{background:radial-gradient(900px 540px at 50% 0%,rgba(139,61,255,.36),transparent 62%),rgba(3,3,5,.74)!important}
+.vu-card,.vg-stop-card,#vgPopup,#vgCaption,.vi-card,.vpl-sheet,.lb-sheet,.vision-popup,.vu-drawer{
+ color:#f7f8f2!important;background:var(--vo-glass)!important;border:1px solid var(--vo-rim)!important;
+ box-shadow:0 60px 120px rgba(0,0,0,.86),0 24px 54px rgba(139,61,255,.44),0 0 64px rgba(20,224,200,.24),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -24px 44px rgba(0,0,0,.6),inset 16px 0 36px rgba(255,46,166,.12)!important}
+.vg-stop-card{border-color:rgba(255,46,166,.8)!important;box-shadow:0 60px 120px rgba(0,0,0,.86),0 24px 54px rgba(255,46,166,.42),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -24px 44px rgba(0,0,0,.6)!important}
+.vu-card h1,.vu-card h2,.vu-card h3,.vg-stop-card h2,.vg-stop-card h3,.vi-card h2,.vpl-sheet h2,.lb-sheet h2{
+ background:linear-gradient(180deg,#fff,#efe6ff 42%,#b18cff 72%,#eaffd8);-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+ filter:drop-shadow(0 4px 16px rgba(139,61,255,.55))}
+.vu-wallet,.vu-row,.vu-chip,.vg-pop-chips span{border:1px solid rgba(216,255,61,.38)!important;color:#f0f2e6!important}
+.vu-wallet:hover,.vu-wallet.done{border-color:#d8ff3d!important;box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 30px rgba(216,255,61,.45),inset 0 1px 0 rgba(255,255,255,.55)!important}
+#vu-setup-done,#vgEnable{background:linear-gradient(180deg,#eaff7a,#d8ff3d 48%,#b6ff2e)!important;color:#0a0d02!important;border:1px solid rgba(240,255,190,.9)!important;box-shadow:0 22px 44px rgba(216,255,61,.45),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -12px 22px rgba(90,130,0,.45)!important;text-shadow:none}
+#vgLater,#vgCancel{border:1px solid rgba(139,61,255,.55)!important;color:#f0f2e6!important}
+.vah-toast{background:linear-gradient(140deg,rgba(40,18,80,.95),rgba(5,6,7,.97))!important;border:1px solid rgba(216,255,61,.65)!important;color:#f7f8f2!important;box-shadow:0 36px 70px rgba(0,0,0,.74),0 0 42px rgba(139,61,255,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
+#vgToggle,#visionWakePill{background:linear-gradient(160deg,rgba(40,18,80,.92),rgba(5,6,7,.96))!important;border:1px solid rgba(216,255,61,.55)!important;color:#f0f2e6!important;box-shadow:0 26px 52px rgba(0,0,0,.72),0 0 34px rgba(139,61,255,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
+#vgToggle.on{background:linear-gradient(180deg,#eaff7a,#d8ff3d 55%,#b6ff2e)!important;color:#0a0d02!important;border-color:#eaff7a!important}
+#visionWakePill{color:#eef6d8!important}
+.vg-pop-glow{background:radial-gradient(ellipse,rgba(139,61,255,.68),rgba(20,224,200,.24) 55%,transparent 72%)!important}
+.vg-orb-eye{background:url(/images/orb-crystal-eye.jpg) center/contain no-repeat!important;-webkit-mask-image:radial-gradient(ellipse 54% 54% at 50% 50%,#000 58%,transparent 96%);mask-image:radial-gradient(ellipse 54% 54% at 50% 50%,#000 58%,transparent 96%);border-radius:50%!important;mix-blend-mode:screen;filter:drop-shadow(0 16px 30px rgba(0,0,0,.72)) drop-shadow(0 0 34px rgba(139,61,255,.9))}
+.vg-pop-title b{background:linear-gradient(180deg,#fff 10%,#f7f8f2 34%,#b18cff 60%,#8b3dff 88%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 4px 16px rgba(139,61,255,.6))}
+.vg-auto-chip{color:#0a0d02!important;background:linear-gradient(180deg,#eaff7a,#d8ff3d)!important;border:1px solid rgba(240,255,190,.9)!important;box-shadow:0 0 24px rgba(216,255,61,.55),inset 0 1px 0 rgba(255,255,255,.85)!important;font-weight:900}
+.vg-pop-ctl button{border:1px solid rgba(216,255,61,.5)!important}
+.vg-pop-body p{color:#f2f4ea!important}
+.vg-pop-note{color:#b9bcb2!important}
+/* ---------- mobile ours: orb asset ours, chrome O ours ---------- */
+@media(max-width:760px){
+ .lead{color:#cfd4c2!important}
+ h1 .o:before{background:linear-gradient(180deg,#fff 4%,#f7f8f2 26%,#d9c8ff 44%,#fff 56%,#b18cff 76%,#e8ffe0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+ .orb{background:url(/images/orb-crystal-wave.jpg) center/cover no-repeat!important}
+ .panel h3 span{color:#d8ff3d!important}
+}
+/* ---------- day ultra white ---------- */
+html[data-mode="day"] body{background:radial-gradient(1000px 620px at 50% -8%,rgba(139,61,255,.20),transparent 62%),radial-gradient(760px 520px at 92% 30%,rgba(255,46,166,.13),transparent 60%),radial-gradient(760px 560px at 6% 78%,rgba(20,224,200,.15),transparent 60%),radial-gradient(560px 380px at 55% 42%,rgba(216,255,61,.28),transparent 65%),#f7f8f2!important;color:#14161a}
+html[data-mode="day"] .bg{background:radial-gradient(1000px 620px at 50% -8%,rgba(139,61,255,.18),transparent 62%),radial-gradient(760px 520px at 92% 30%,rgba(255,46,166,.12),transparent 60%),#f7f8f2!important}
+html[data-mode="day"] nav{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(247,248,242,.88))!important;border-bottom:1px solid rgba(109,40,255,.28)!important}
+html[data-mode="day"] .brand small,html[data-mode="day"] .lead,html[data-mode="day"] .panel p,html[data-mode="day"] .card p{color:#3c4038!important}
+html[data-mode="day"] .tag,html[data-mode="day"] .panel h3{color:#14161a}
+html[data-mode="day"] h1{background:linear-gradient(180deg,#2a1454 4%,#6d28ff 34%,#8b3dff 52%,#14161a 72%,#0f766e 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 10px 26px rgba(139,61,255,.35))!important}
+html[data-mode="day"] .panel,html[data-mode="day"] .card,html[data-mode="day"] .mcpstrip,html[data-mode="day"] .honest,html[data-mode="day"] .mobile{
+ background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(243,240,255,.72) 48%,rgba(234,255,247,.82))!important;border:1px solid rgba(109,40,255,.34)!important;
+ box-shadow:0 30px 70px rgba(60,30,120,.20),0 0 40px rgba(20,224,200,.18),inset 0 1px 0 #fff,inset 0 -18px 34px rgba(139,61,255,.10)!important}
+html[data-mode="day"] .chip,html[data-mode="day"] .btn.ghost,html[data-mode="day"] .logos div{color:#23261f!important;border-color:rgba(109,40,255,.38)!important}
+html[data-mode="day"] .pill{color:#23261f;background:linear-gradient(160deg,rgba(216,255,61,.55),rgba(255,255,255,.8))!important}
+html[data-mode="day"] .subbrand{color:#3c4038!important}
+html[data-mode="day"] .mini{color:#e9f5df!important}
+html[data-mode="day"] .tasks li{color:#23261f}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

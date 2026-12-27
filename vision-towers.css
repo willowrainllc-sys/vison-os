@@ -129,3 +129,30 @@ body[data-mode="day"] .tw3-detail{
  .tw3-detail{left:12px;right:12px;bottom:12px;width:auto}
  .tw3-gpu{grid-template-columns:1fr 1fr;padding:11px;gap:9px}
 }
+
+/* 2026-12-26 logos + attached board (Anthony: "They don't have their logos") */
+.tw3-node{animation:none}
+.tw3-logo{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;
+ background:linear-gradient(150deg,#ffffff,#e8ecf5);border:1px solid rgba(255,255,255,.75);
+ box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(20,16,60,.18);overflow:hidden;flex:none}
+.tw3-logo img{width:34px;height:34px;object-fit:contain;display:block}
+.tw3-logo.mark svg{width:36px;height:36px;display:block}
+.tw3-logo.mark img,.tw3-logo.detail img{width:100%;height:100%;object-fit:cover}
+.tw3-logo.letter{font-size:20px;font-weight:950;color:#2a0a5e}
+.tw3-logo.sm{width:30px;height:30px;border-radius:9px}
+.tw3-logo.sm img{width:22px;height:22px}.tw3-logo.sm svg{width:23px;height:23px}
+.tw3-logo-row{display:inline-flex;gap:5px;width:auto;height:auto;background:none;border:0;box-shadow:none;overflow:visible}
+.tw3-logo.detail{width:40px;height:40px;vertical-align:-12px;margin-right:4px}
+.tw3-logo.gcard{width:42px;height:42px;margin-bottom:8px}
+.tw3-logo.pill{width:20px;height:20px;border-radius:6px;vertical-align:-5px}
+.tw3-logo.pill img{width:15px;height:15px}
+.tw3-logo.slab{width:26px;height:26px;border-radius:8px}
+.tw3-logo.slab img{width:19px;height:19px}.tw3-logo.slab svg{width:20px;height:20px}
+.tw3-node.far .tw3-logo{width:38px;height:38px}.tw3-node.far .tw3-logo img{width:27px;height:27px}
+.tw3-orb{background:url(/images/orb-crystal-wave.jpg) center/cover no-repeat,
+ radial-gradient(circle at 32% 26%,#fff 0%,#a5f3fc 18%,#22d3ee 42%,#8b3dff 78%,#2a0a5e 100%)}
+@media(max-width:640px){.tw3-logo{width:38px;height:38px}.tw3-logo img{width:28px;height:28px}
+ .tw3-node.far{display:block;width:104px}
+ .tw3-node[data-tw3-node="nim"]{left:18%!important;top:79%!important}
+ .tw3-node[data-tw3-node="dead"]{left:82%!important;top:79%!important}
+ .tw3-scene{height:1080px}}

@@ -184,7 +184,7 @@ function buildHTML(){
      playerHTML({key:'weather',title:'Weather',chans:['foxweather','sky']}))+
   '</div></div>'+
   '<div class="nl-pbar"><button type="button" class="nl-btn hot" id="nlUpdateNow">↻ UPDATE NOW</button><button type="button" class="nl-btn" id="nlResetLayout">RESET WIDGET LAYOUT</button>'+
-  '<span class="nl-state" id="nlRssState">Relevant headlines + article images · updates every 2 hours · drag headers · corner resize</span></div></div>';
+  '<span class="nl-state" id="nlRssState">Relevant headlines + article images · updates every 2 hours · drag headers to swap slots · corner resize shrinks neighbours · never detach</span></div></div>';
 }
 /* RSS — relevant headlines w/ matching article thumbnails, 2h cycle */
 function relTime(d){var t=Date.parse(d);if(!t)return d;var m=Math.max(0,Math.round((Date.now()-t)/60000));
@@ -208,7 +208,7 @@ function loadNews(){
   if(t&&first)t.textContent='● NEWS LIVE — '+first+' · updated '+new Date(d.fetched_at||Date.now()).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})+' CT · refreshes every 2 hours';
   var rs=document.getElementById('nlRssState');
   var ct=function(x){return new Date(x).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})+' CT'};
-  if(rs)rs.textContent='Updated '+ct(Date.now())+' · next relevant update '+(d.next_update_at?ct(d.next_update_at):'in 2h')+' · images + live channels · drag headers · corner resize';
+  if(rs)rs.textContent='Updated '+ct(Date.now())+' · next relevant update '+(d.next_update_at?ct(d.next_update_at):'in 2h')+' · images + live channels · drag headers to swap slots · corner resize shrinks neighbours · never detach';
  }).catch(function(){
   ['stocks','political','tech','local'].forEach(function(k){var el=document.getElementById('hy-'+k);
    if(el)el.innerHTML='<li>News API unreachable — honest empty, auto-retry on the 2-hour cycle.</li>';});
@@ -277,45 +277,12 @@ function bindLocal(){
  var c=document.getElementById('nlClearLoc');
  if(c)c.onclick=function(){try{localStorage.removeItem('vision-news-loc');}catch(e){}loc=FALLBACK;refreshLocal();};
 }
-/* move/resize (news widgets only; orb/sidebar untouched) */
-function savedRects(){try{return JSON.parse(localStorage.getItem('vision-news-layout')||'{}');}catch(e){return{};}}
-function saveRect(key,r){var all=savedRects();all[key]=r;
- try{localStorage.setItem('vision-news-layout',JSON.stringify(all));}catch(e){}}
-function applySavedRect(key){
- var r=savedRects()[key],el=document.querySelector('[data-nl-widget="'+key+'"]');
- if(!r||!el)return;
- el.classList.add('nl-free');
- el.style.left=r.x+'px';el.style.top=r.y+'px';el.style.width=r.w+'px';el.style.height=r.h+'px';
-}
+/* BOARD LOCK: widgets never detach — drag swaps slots, resize shrinks neighbours */
+var board=null;
 function bindDragResize(root){
- root.addEventListener('pointerdown',function(e){
-  var drag=e.target.closest('[data-nl-drag]'),grip=e.target.closest('[data-nl-resize]');
-  if(!drag&&!grip)return;
-  if(e.target.closest('button,a'))return;
-  var key=(drag||grip).dataset.nlDrag||(grip||drag).dataset.nlResize;
-  var el=root.querySelector('[data-nl-widget="'+key+'"]');if(!el)return;
-  var r=el.getBoundingClientRect();
-  if(!el.classList.contains('nl-free')){
-    el.classList.add('nl-free');
-    el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';
-    r=el.getBoundingClientRect();
-  }
-  el.style.zIndex=70+Math.floor(Date.now()/1000)%20;
-  var sx=e.clientX,sy=e.clientY,orig={x:r.left,y:r.top,w:r.width,h:r.height};
-  e.preventDefault();
-  function move(ev){
-   if(drag){el.style.left=Math.max(0,orig.x+ev.clientX-sx)+'px';
-     el.style.top=Math.max(0,orig.y+ev.clientY-sy)+'px';}
-   else{el.style.width=Math.max(280,orig.w+ev.clientX-sx)+'px';
-     el.style.height=Math.max(160,orig.h+ev.clientY-sy)+'px';}
-  }
-  function up(){
-   removeEventListener('pointermove',move);removeEventListener('pointerup',up);
-   var b=el.getBoundingClientRect();
-   saveRect(key,{x:Math.round(b.left),y:Math.round(b.top),w:Math.round(b.width),h:Math.round(b.height)});
-  }
-  addEventListener('pointermove',move);addEventListener('pointerup',up);
- });
+ if(window.__boardLock)board=window.__boardLock.attach(root,'.nl-w',
+  {handle:'[data-nl-drag]',resizer:'[data-nl-resize]',key:'visionNewsBoardV2',
+   oldKeys:['vision-news-layout']});
 }
 function mount(){
  var host=document.getElementById('visionNewsLiveHost');if(!host)return;
@@ -352,13 +319,9 @@ function mount(){
   if(sym){document.querySelectorAll('[data-nl-sym]').forEach(function(b){b.classList.toggle('on',b===sym);});
     var tv=document.getElementById('hyTv');if(tv)tv.src=chartSrc(sym.dataset.nlSym);return;}
   if(e.target.id==='nlUpdateNow'){loadNews();loadWeather();return;}
-  if(e.target.id==='nlResetLayout'){
-    try{localStorage.removeItem('vision-news-layout');}catch(x){}
-    root.querySelectorAll('.nl-w.nl-free').forEach(function(el){el.classList.remove('nl-free');
-      el.style.cssText='';});}
+  if(e.target.id==='nlResetLayout'&&board)board.reset();
  });
  bindDragResize(root);bindLocal();
- Object.keys(savedRects()).forEach(applySavedRect);
  loadNews();loadWeather();
  timers.push(setInterval(function(){if(!document.hidden&&document.getElementById('visionNewsLive'))loadNews();},7200000)); /* 2h relevant cycle */
  timers.push(setInterval(function(){if(!document.hidden&&document.getElementById('visionNewsLive'))loadWeather();},900000));
