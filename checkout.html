@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout — in app</title>
+<link rel="stylesheet" href="/vision-hitech.css">
+<style>
+body{background:#050607;color:#f7f8f2;font-family:system-ui;margin:0;padding:20px}
+.card{max-width:640px;margin:24px auto;background:rgba(255,255,255,.05);border:1px solid rgba(216,255,61,.4);
+border-radius:22px;padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+h1{font-size:22px;margin:0 0 6px}.sub{opacity:.75;font-size:13px;margin:0 0 16px}
+#mount{background:#fff;border-radius:16px;min-height:320px;overflow:hidden}
+.msg{font-size:14px;line-height:1.5}.err{color:#ffb020}
+button{background:#d8ff3d;color:#050607;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}
+</style><link rel="stylesheet" href="/vision-widget-bg.css?v=wbg-2149">
+</head><body>
+<div class="card">
+<h1 id="title">Subscribe</h1>
+<p class="sub">Secure checkout inside the app. Nothing opens outside, and no owner account is ever shown — the card you see is your own.</p>
+<div id="mount"></div>
+<p class="msg" id="msg">Loading secure checkout…</p>
+</div>
+<script src="https://js.stripe.com/v3"></script>
+<script>
+(function(){
+'use strict';
+var q=new URLSearchParams(location.search);
+var plan=q.get('plan')||'asi-unlimited';
+var names={'asi-unlimited':'Anthony ASI Unlimited — $10/month',
+ 'anthony-pro':'Anthony Uncensored Pro — $15/month',
+ 'freechat-pro':'FreeChat Uncensored Pro — $15/month'};
+document.getElementById('title').textContent=names[plan]||'Subscribe';
+var msg=document.getElementById('msg');
+function say(t,err){msg.textContent=t;msg.className='msg'+(err?' err':'');}
+if(q.get('session_id')){
+  // Return from embedded checkout: entitlement comes from the verified
+  // webhook only — poll our own entitlement, never trust the URL.
+  say('Payment received check — confirming your subscription…');
+  var tries=0;
+  (function poll(){
+    fetch('/api/status?pay=1&action=entitlement',{credentials:'same-origin'})
+    .then(function(r){return r.json();}).then(function(j){
+      if(j.entitled){say('You are subscribed ('+(j.plan||plan)+'). Unlimited is on.');}
+      else if(++tries<10){setTimeout(poll,2000);}
+      else{say('Still confirming with the payment webhook. Refresh in a minute — do not pay again.',true);}
+    }).catch(function(){if(++tries<10)setTimeout(poll,2000);});
+  })();
+  return;
+}
+fetch('/api/status?pay=1&action=create-session',{method:'POST',credentials:'same-origin',
+ headers:{'content-type':'application/json'},body:JSON.stringify({plan:plan})})
+.then(function(r){return r.json().then(function(j){return{status:r.status,j:j};});})
+.then(function(x){
+  if(x.status===401){say('Sign in to your own account first, then come back to subscribe. ',true);
+    var b=document.createElement('button');b.textContent='Sign in';
+    b.onclick=function(){location.href='/login?next='+encodeURIComponent('/checkout.html?plan='+plan);};
+    msg.appendChild(b);return;}
+  if(!x.j.ok){say('Checkout is not seated yet ('+(x.j.error||'error')+'). No external payment page will open.',true);return;}
+  var stripe=Stripe(x.j.publishable_key);
+  stripe.initEmbeddedCheckout({clientSecret:x.j.client_secret}).then(function(co){
+    co.mount('#mount');say('Complete payment above — it stays inside the app.');
+  }).catch(function(){say('Checkout failed to load. Refresh to retry.',true);});
+}).catch(function(){say('Checkout failed to load. Refresh to retry.',true);});
+})();
+</script><script src="/vision-widget-bg.js?v=wbg-2149" defer></script>
+</body></html>

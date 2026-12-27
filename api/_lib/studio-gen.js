@@ -149,7 +149,7 @@ async function handler(req, res) {
   if (!me) return res.status(401).json({ ok: false, permission: 'deny', executed: false, error: 'sign_in_required: generation is Allow for signed-in owner/user, Deny unauthenticated' });
   if (action === 'queue' && req.method === 'POST') {
     let body = req.body;
-    if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+    if (!body || typeof body === 'string') { try { body = JSON.parse(typeof body==='string'?body:(await new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>r(d||'{}'));req.on('error',()=>r('{}'));}))); } catch (e) { body = {}; } }
     body = body || {};
     const prompt = String(body.prompt || '').trim().slice(0, 800);
     if (!prompt) return res.status(400).json({ ok: false, error: 'prompt required' });

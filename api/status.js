@@ -120,8 +120,27 @@ module.exports = async (req, res) => {
   if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('brain')==='vision') return require('./_lib/brain').handler(req,res);
   if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('manus')==='1') return require('./_lib/manus').handler(req,res);
   if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('ultron')==='1') return require('./_lib/ultron').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('feedtech')==='1') return require('./_lib/feedtech').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('local')==='1') return require('./_lib/localengine').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('unison')==='1') return require('./_lib/unison').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('workers')==='1') return require('./_lib/workers').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('miner')==='1') return require('./_lib/miner').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('desktop')==='1') return require('./_lib/desktop').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('desktopplugins')==='1') return require('./_lib/desktop-plugins').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('updater')==='1') return require('./_lib/updater').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('gateway')==='1') return require('./_lib/gateway').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('claw')==='1') return require('./_lib/claw').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('clawforge')==='1') return require('./_lib/clawforge').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('clawfree')==='1') return require('./_lib/clawfree').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('registry')==='1') return require('./_lib/registry').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('skills')==='1') return require('./_lib/skills').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('aegis')==='1') return require('./_lib/aegis').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('clawnano')==='1') return require('./_lib/clawnano').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('evolve')==='1') return require('./_lib/evolve').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('oversight')==='1') return require('./_lib/oversight').handler(req,res);
   // Notify merged here 2026-12-26 hourly fix: 12 api routes + middleware = 13 > Hobby 12.
   // /api/notify rewrites to /api/status?notify=1 (action param preserved); POST subscribe included.
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('pay')==='1') return require('./_lib/stripe-checkout').handler(req,res);
   if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('notify')==='1') return require('./_lib/notify').handle(req,res);
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'GET only' });
   const _news=new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('news');
@@ -184,3 +203,6 @@ module.exports = async (req, res) => {
     trading: { mode: 'paper', executor: 'locked' },
   });
 };
+
+// Raw body: webhook signature verification needs exact bytes (stripe-checkout).
+module.exports.config = { api: { bodyParser: false } };

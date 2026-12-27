@@ -141,6 +141,25 @@ async function getRecord(collection, id) {
   const r = (collection === 'vision_sessions' ? mem.sessions : mem.data).get(id);
   return r ? { ...r } : null;
 }
+// Generic append-log listing (skills log 2026-12-26): newest first by ts.
+async function listCollection(collection, limit) {
+  const n = Math.min(Math.max(Number(limit) || 100, 1), 1000);
+  const kind = storeKind();
+  let rows;
+  if (kind === 'firestore') {
+    const j = await fsCall('POST', ':runQuery', { structuredQuery: {
+      from: [{ collectionId: collection }],
+      orderBy: [{ field: { fieldPath: 'ts' }, direction: 'DESCENDING' }], limit: n } });
+    rows = (Array.isArray(j) ? j : []).map(x => fsParse(x.document)).filter(Boolean);
+  } else if (kind === 'supabase') {
+    rows = await sbCall('GET', collection + '?select=*&order=ts.desc&limit=' + n);
+    rows = Array.isArray(rows) ? rows : [];
+  } else {
+    rows = [...(collection === 'vision_sessions' ? mem.sessions : mem.data).values()]
+      .filter(r => r && r.collection === collection).map(r => ({ ...r }));
+  }
+  return rows.sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0)).slice(0, n);
+}
 async function listByUid(collection, uid) {
   const kind = storeKind();
   if (kind === 'firestore') return fsQuery(collection, 'uid', uid);
@@ -252,4 +271,5 @@ async function putUserData(uid, data) {
 module.exports = { SESSION_MS, storeKind, durable, dataNamespace, deviceKey,
   createSession, currentSession, revokeSession, listSessions, revokeAllSessions,
   getUserData, putUserData, cookieHeader, clearSessionCookie, sidFromCookie,
-  _test: { mem, putRecord, getRecord } };
+  putRecord, getRecord, listCollection,
+  _test: { mem, putRecord, getRecord, listCollection } };

@@ -32,6 +32,8 @@ const MATRIX = [
  {manus:'MCP connectors (~79)',vision:'125 connectors + 192 plugins + 152 approved sites',status:'wired',beat:'More connectors, real logos embedded, Allow/Deny'},
  {manus:'Flex BYOK',vision:'Any-LLM registry own Ollama/LM Studio/vLLM/cloud spend-ack',status:'wired',beat:'Own-host 9B first, paid never silent'},
  {manus:'Cloud Computer persistent',vision:'Towers: gen-x Lenovo, AWS, Selena VM, Kaggle/Colab lanes',status:'seat_owed',beat:'Own towers, honest GPU seat owed, no hourly bills'},
+ {manus:'Design View Mark tool (select region, precision edit, text edit, mobile press-hold)',vision:'Visio generator select/correct/inject + bottom agent chat upload image/video/text',status:'wired',beat:'Edit in front of user, before-after scan, free lanes, Anthony palette'},
+ {manus:'Deployed manus.space site (vendor subdomain, credits)',vision:'Legit owned domains vision.anthonyasi.com + big three, own repos',status:'wired',beat:'Anthony owns domain/deploy, nothing external, no credit burn'},
  {manus:'Desktop Studio own computer',vision:'Lenovo + Tailscale team mesh + mobile APK',status:'seat_owed',beat:'Team mesh renames verified, phone signaling owed'},
 ];
 const TOOLS = ['browser','code','slides','design','data-viz','image','video','voice','research','connectors','wallets','news','trading','studio','brains'];
@@ -55,6 +57,7 @@ async function handler(req,res){
   if(!requireOwner(req,res))return;
   if(action==='health')return res.status(200).json({ok:true,manus_parity:true,features:MATRIX.length,wired:MATRIX.filter(m=>m.status==='wired').length,seat_owed:MATRIX.filter(m=>m.status==='seat_owed').length,tools:TOOLS,durable:false,note:'in-memory projects/tasks until DB seat'});
   let body={}; if(req.method==='POST'){try{body=typeof req.body==='object'&&req.body?req.body:JSON.parse(await new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>r(d||'{}'))}))}catch(e){body={}}}
+  if(action==='kinos')return res.status(200).json({ok:true,kinos:{url:'https://kinos-5wb5zfj8.manus.space',fetch:'JS app, no readable text extracted 2026-12-26 21:16 CST, no bypass',compare:['render depth','Anthony palette vs sample','real logos','mobile fit','floating/stacking','working flow receipts','live legit domain','credits burned'],ours:'Vision Task Computer + Visio generator + Studio, fuller-eye, dark onyx',verdict:'pending Anthony screenshot/export of kinos for visual verdict'}});
   if(action==='matrix')return res.status(200).json({ok:true,matrix:MATRIX});
   if(action==='plan')return res.status(200).json({ok:true,plan:planTask(body.goal||u.searchParams.get('goal')),receipt:receipt('plan',body.goal||'')});
   if(action==='project'&&req.method==='POST'){const p={id:rid('proj'),name:String(body.name||'Untitled'),instructions:String(body.instructions||''),files:Array.isArray(body.files)?body.files:[],at:new Date().toISOString()};projects.set(p.id,p);return res.status(200).json({ok:true,project:p,receipt:receipt('project',p.name)});}
@@ -64,6 +67,6 @@ async function handler(req,res){
   if(action==='automation'&&req.method==='POST'){const a={id:rid('auto'),trigger:String(body.trigger||'schedule'),goal:String(body.goal||''),status:'armed',at:new Date().toISOString()};automations.set(a.id,a);return res.status(200).json({ok:true,automation:a,receipt:receipt('automation',a.trigger)});}
   if(action==='automations')return res.status(200).json({ok:true,automations:[...automations.values()]});
   if(action==='receipts')return res.status(200).json({ok:true,receipts});
-  return res.status(400).json({ok:false,error:'unknown action',actions:['health','matrix','plan','project','projects','task','tasks','automation','automations','receipts']});
+  return res.status(400).json({ok:false,error:'unknown action',actions:['health','matrix','plan','project','projects','task','tasks','automation','automations','receipts','kinos']});
 }
 module.exports={handler,MATRIX,planTask,TOOLS};

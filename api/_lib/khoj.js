@@ -76,7 +76,7 @@ async function handler(req, res) {
   }
   if (action === 'chat') {
     if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'POST only' });
-    let body = {}; try { body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {}); } catch (e) {}
+    let body = {}; try { body = req.body && typeof req.body==='object' ? req.body : JSON.parse(typeof req.body==='string'?req.body:(await new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>r(d||'{}'));req.on('error',()=>r('{}'));}))); } catch (e) {}
     const q = String(body.q || '').slice(0, 1000).trim();
     if (!q) return res.status(400).json({ ok: false, error: 'q required' });
     if (!seated) return res.status(200).json({ ok: true, source: 'vision-memory', answer: null, results: localMemorySearch(q, 5), note: 'Khoj chat seat owed — memory search results instead, no fake answer' });

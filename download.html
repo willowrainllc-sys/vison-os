@@ -114,7 +114,9 @@ nav{flex-wrap:wrap}.navright{flex-wrap:wrap;justify-content:flex-end}.wrap{overf
 .mcpstrip code,.verify code,.honest code{overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:1280px){.stable{display:none}}
 @media(max-width:640px){nav{gap:10px;padding:12px 14px}.navright{gap:8px}.ghcat{padding:6px 10px;font-size:12px}.get{padding:9px 12px}.logo small{letter-spacing:.3em}}
-</style></head><body><div class=stars></div>
+</style><link rel="stylesheet" href="/vision-hitech.css?v=hitech-2130">
+<link rel="stylesheet" href="/vision-widget-bg.css?v=wbg-2149">
+</head><body><div class=stars></div>
 <nav><a class=logo href=/><span class=logo-mark>V</span><span>VISION<small>AGENT OS</small></span></a><div class=navlinks><a href="/owner?next=/command">Product</a><a href="/command#page/agents">Agents</a><a href=/connector-docs>Connectors</a><a href=/connector-docs>Docs</a><a href=#install>Install</a><a href=/privacy>Privacy</a></div><div class=navright><span class=stable>● v2.1.0 · LOCAL</span><a class=ghcat href=/download title="Vision source — private repo" aria-label="Vision on GitHub (private repo)"><img src=/icons/brands/github.svg alt="GitHub"> Private repo</a><a class=ghcat href="/owner?next=/command" title="Open Command Deck">⌕ ⌘K</a><a class=ghcat href=/login title="Log in to your Vision account">Log in</a><a class=get href=#download>Get Vision →</a></div></nav>
 <main class=wrap>
 <div class=pill>● <b>VISION</b> — AGENT OS</div>
@@ -162,7 +164,7 @@ const GUIDE=[[/download|install|get vision|windows|mac|linux|android|iphone|apk/
 [/trading|pump|memecoin|ledger|wallet|bitcoin|phantom/i,'Vision Trading: live pump.fun/DexScreener charts, Ledger rug/signal scan, Visio Guardian stops bad plays, wallets connect per-user (keys never leave your wallet). Paper first — real trades need funded wallet + exact approval + risk limits.'],
 [/connector|gmail|github|google|login|sign in/i,'Vision seeds 125+ connectors with real logos; each user signs in with their own Google/GitHub/Firebase phone code and grants their own accounts. Owner deck stays owner-only — public chat never enters it.'],
 [/what (can|do)|who are you|visio|vision/i,'I am Visio, the orb agent of Vision — Anthony\'s agent harness/master command. I run browsers, tasks, trading, studio video, connectors and team lanes, with Allow/Deny gates (Ask only for money).'],
-[/studio|video|comfy|content/i,'Vision Studio edits video in-browser (timeline/captions/mixer) with ComfyUI generation behind it on our own GPU lanes — no weekly generation cap.'],
+[/studio|video|comfy|content/i,'Vision Studio edits video in-browser (timeline/captions/mixer) with Studio Engine generation behind it on our own GPU lanes — no weekly generation cap.'],
 [/privacy|safe|secure|data/i,'Public chat is inline only and never opens the owner system. Sessions are per-user, secrets stay in Secure Vault/official grants, never in chat.']];
 function guideAnswer(v){for(const [re,a] of GUIDE)if(re.test(v))return a;return null}
 document.getElementById('askform')?.addEventListener('submit',async e=>{e.preventDefault();
@@ -174,4 +176,5 @@ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),25000);const r=aw
 const j=await r.json();out.textContent=(j.result&&j.result.content&&j.result.content[0]&&j.result.content[0].text)||'Vision did not answer right now. No fallback faked.';}
 catch(_){out.textContent='Visio engine unreachable right now (own-host tunnel down — permanent funnel owed). No fallback faked. Try: download, trading, connectors, price — I answer those instantly.'}});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();location.href='/owner?next=/command';}});
-</script><script src=/vision-lang.js defer></script><script src=/vision-theme.js defer></script><link rel="stylesheet" href="/vision-sample.css"><link rel="stylesheet" href="/vision-ours.css"><script src="/vision-orb-crystal.js" defer></script><script src="/app-notify.js" data-app="Vision" defer></script></body></html>
+</script><script src=/vision-lang.js defer></script><script src=/vision-theme.js defer></script><link rel="stylesheet" href="/vision-sample.css"><link rel="stylesheet" href="/vision-ours.css"><script src="/vision-orb-crystal.js" defer></script><script src="/app-notify.js" data-app="Vision" defer></script><script src="/vision-widget-bg.js?v=wbg-2149" defer></script>
+</body></html>
