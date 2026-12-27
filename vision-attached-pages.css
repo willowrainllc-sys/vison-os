@@ -1,0 +1,43 @@
+/* VISION ATTACHED PAGES 2026-12-26 — Anthony: "all floating when I press
+   the side bar buttons". Sidebar click = ONE page attached to the board.
+   No floating overlays/panels/popups/dock pills over an inner page.
+   Browser window docks into the exact board rect (same as #pageView),
+   never a floating inset window. Wake/help pills live IN the sidebar. */
+
+/* page board: opaque, flush to sidebar + top bar + viewport edges */
+#pageView{border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:radial-gradient(900px 520px at 50% 0,rgba(91,61,245,.16),transparent 60%),#050607!important}
+body[data-mode="day"] #pageView{background:radial-gradient(900px 520px at 50% 0,rgba(109,40,255,.10),transparent 60%),#f7f8f2!important}
+
+/* browser: attached board, same rect as pageView — not floating */
+#browserPop{inset:auto!important;left:var(--side-w,214px)!important;top:148px!important;
+ right:0!important;bottom:0!important;border:0!important;border-left:1px solid rgba(91,61,245,.45)!important;
+ border-radius:0!important;box-shadow:none!important}
+@media(max-width:980px){#browserPop{left:0!important;top:0!important;border-left:0!important}}
+
+/* inner page open: every floating dock/popup layer is OFF the board.
+   (Guardian stop #vgStop stays — safety interrupt, not chrome.) */
+body.vision-page-open #vmPill,
+body.vision-page-open #vmPanel,
+body.vision-page-open #visionVoiceChip,
+body.vision-page-open .vu-bar,
+body.vision-page-open #vu-fab,
+body.vision-page-open .vah-toast,
+body.vision-page-open .hy-shot,
+body.vision-page-open .hy-trail,
+body.vision-page-open .hy-shotlab,
+body.vision-page-open #orbFx,
+body.vision-page-open #vgPopup,
+body.vision-page-open #teamTerm:not(.open){display:none!important}
+
+/* wake + help pills: attached inside the sidebar column, in flow */
+.side #visionWakePill,.side #vgToggle{position:static!important;display:block!important;
+ width:100%!important;max-width:none!important;margin:8px 0 0!important;
+ white-space:normal!important;text-align:center}
+body.side-collapsed .side #visionWakePill,body.side-collapsed .side #vgToggle{
+ font-size:0!important;padding:10px 2px!important}
+body.side-collapsed .side #visionWakePill::before{content:"🎤";font-size:15px}
+body.side-collapsed .side #vgToggle::before{content:"◎";font-size:15px}
+@media(max-width:980px){
+ .side #visionWakePill,.side #vgToggle{width:auto!important;flex:1 1 160px}
+}
