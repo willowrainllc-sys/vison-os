@@ -3,8 +3,8 @@
    Saved Sites reachable from Connectors, single help/unison stack. */
 (function(){
 'use strict';
-var IMGS=window.__VISION_IMGS||{};var FALLBACK=IMGS['orb-globe.jpg']||'/images/orb-globe.jpg';
-function embedded(src){var m=String(src||'').match(/([\w-]+\.(?:jpg|jpeg|png|webp))(?:\?|$)/i);return m?IMGS[m[1]]:null;}
+var IMGS=window.__VISION_IMGS||{};var FALLBACK=IMGS['images/orb-globe.jpg']||'';
+function embedded(src){return window.__visionImg?window.__visionImg(src):null;}
 /* broken images -> real fallback once, then hide icon box */
 document.addEventListener('error',function(e){
  var t=e.target;

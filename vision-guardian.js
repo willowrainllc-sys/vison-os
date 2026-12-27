@@ -100,12 +100,23 @@ function speak(text){
 }
 function setEnabled(on,announce){
  state.enabled=!!on;if(on)state.muted=false;save();build();renderToggle();
+ /* HELP-MODE WAKE FIX 2026-12-26 20:07 CST — Anthony in Visio Help
+    mode saying "hey visio" got no answer: Help ON never started the
+    mic, and a stuck voice-mute silenced answers. Help ON now also
+    unmutes Visio's voice and starts wake listening (the Allow/toggle
+    tap is the user gesture for the mic prompt; auto-enable only
+    succeeds if permission was already granted — pill stays honest). */
+ if(on&&window.__visionVoice){
+  try{window.__visionVoice.setMuted(false)}catch(e){}
+  try{if(!window.__visionVoice.wakeOn)window.__visionVoice.enableWake()}catch(e){}}
  if(announce)speak(on?tip(page()):'Visio Help off. I will not speak. Captions still stop a bad trade.');
  else if(on)caption(tip(page()),false);
  return state.enabled;
 }
 function setMuted(m){state.muted=!!m;save();renderToggle();
  try{if(m&&'speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+ /* unmuting Help also unmutes Visio's answer voice (stuck-mute fix) */
+ if(!m&&window.__visionVoice){try{window.__visionVoice.setMuted(false)}catch(e){}}
  caption(m?'Visio Help muted. Captions still warn you.':'Visio Help unmuted.',false);return state.muted}
 
 /* ---------- First-visit popup per page ---------- */

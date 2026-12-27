@@ -156,3 +156,176 @@ body[data-mode="day"] .tw3-detail{
  .tw3-node[data-tw3-node="nim"]{left:18%!important;top:79%!important}
  .tw3-node[data-tw3-node="dead"]{left:82%!important;top:79%!important}
  .tw3-scene{height:1080px}}
+
+/* ===== 2026-12-26 Anthony video: "make it dark theme now" =====
+   Towers defaults night onyx black + neon mesh (JS seats night unless
+   Anthony explicitly picked day); day ultra-white toggle preserved.
+   Fuller eye orb, neon rings purple/magenta/teal/highlighter, real
+   logos, readable cards. Later sheets were rounding nodes into dark
+   circles with dark-on-dark text — these rules win that back. */
+#pageView[data-design="towers"] .pv-head h1{color:#fff!important;text-shadow:0 4px 0 rgba(0,0,0,.4),0 14px 38px rgba(139,61,255,.75)}
+#pageView[data-design="towers"] .pv-head h1 b{color:#d8ff3d!important}
+#pageView[data-design="towers"] .pv-crumb{color:#14e0c8!important}
+body[data-mode="day"] #pageView[data-design="towers"] .pv-head h1{color:#14102e!important;text-shadow:0 10px 28px rgba(139,61,255,.35)}
+body[data-mode="day"] #pageView[data-design="towers"] .pv-head h1 b{color:#6d28ff!important}
+body[data-mode="day"] #pageView[data-design="towers"] .pv-crumb{color:#0f766e!important}
+
+/* night onyx board + mesh grid */
+.tw3{--tw-ink:#ffffff;--tw-dim:#c7d3ea;border-color:rgba(216,255,61,.45);
+ background:
+  radial-gradient(900px 480px at 50% -10%,rgba(139,61,255,.55),transparent 62%),
+  radial-gradient(720px 440px at 90% 112%,rgba(255,46,166,.36),transparent 62%),
+  radial-gradient(680px 440px at 4% 110%,rgba(20,224,200,.34),transparent 62%),
+  linear-gradient(180deg,#07060d 0%,#030305 58%,#050607 100%)!important;
+ box-shadow:0 44px 96px rgba(0,0,0,.78),0 0 0 1px rgba(139,61,255,.35),0 0 64px rgba(139,61,255,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.tw3-scene{background:
+  linear-gradient(rgba(139,61,255,.13) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(20,224,200,.11) 1px,transparent 1px);
+ background-size:46px 46px;
+ -webkit-mask-image:radial-gradient(88% 92% at 50% 46%,#000 55%,transparent 100%);
+ mask-image:radial-gradient(88% 92% at 50% 46%,#000 55%,transparent 100%)}
+.tw3-floor{background:
+  linear-gradient(rgba(20,224,200,.5) 2px,transparent 2px),
+  linear-gradient(90deg,rgba(255,46,166,.42) 2px,transparent 2px)!important;
+ background-size:52px 52px!important;opacity:.9}
+.tw3-horizon{background:radial-gradient(50% 100% at 50% 100%,rgba(216,255,61,.34),rgba(139,61,255,.2) 52%,transparent 76%)}
+.tw3-beams line{stroke-width:2.6}
+
+/* fuller eye orb, still, dead center of the core, neon rings */
+.tw3-core{width:228px}
+.tw3-orbwrap{position:relative;width:150px;height:150px;margin:0 auto -8px;z-index:3}
+.tw3-orb{width:150px!important;height:150px!important;margin:0!important;animation:none!important;
+ background:url(/images/orb-fuller-eye.jpg) center/cover no-repeat,#030305!important;
+ border:2px solid rgba(216,255,61,.75);
+ box-shadow:0 0 0 3px rgba(139,61,255,.55),0 0 54px rgba(139,61,255,.9),0 0 110px rgba(20,224,200,.55),0 26px 48px rgba(0,0,0,.75),inset 0 0 34px rgba(0,0,0,.35)}
+.tw3-orb:before{display:none}
+.tw3-orb:after{bottom:-26px;color:#d8ff3d}
+.tw3-ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;z-index:1}
+.tw3-ring.r-purple{width:252px;height:74px;border:3px solid rgba(139,61,255,.95);
+ transform:translate(-50%,-50%) rotate(-16deg);box-shadow:0 0 26px rgba(139,61,255,.95),inset 0 0 18px rgba(139,61,255,.6)}
+.tw3-ring.r-magenta{width:226px;height:64px;border:2px solid rgba(255,46,166,.9);
+ transform:translate(-50%,-50%) rotate(13deg);box-shadow:0 0 22px rgba(255,46,166,.9),inset 0 0 14px rgba(255,46,166,.55)}
+.tw3-ring.r-teal{width:204px;height:204px;border:2px dashed rgba(20,224,200,.75);
+ transform:translate(-50%,-50%);box-shadow:0 0 24px rgba(20,224,200,.55),inset 0 0 24px rgba(20,224,200,.3)}
+.tw3-ring.r-hi{width:238px;height:58px;border:3px solid rgba(216,255,61,.95);z-index:4;
+ transform:translate(-50%,-38%) rotate(-7deg);box-shadow:0 0 26px rgba(216,255,61,.85)}
+.tw3-prism{margin-top:40px}
+.tw3-slab{color:#fff!important;background:linear-gradient(115deg,rgba(139,61,255,.55),rgba(10,8,28,.92) 46%,rgba(20,224,200,.4))!important;
+ border-color:rgba(216,255,61,.5)!important}
+.tw3-core h2{color:#fff!important}
+.tw3-core p{color:#d8ff3d!important;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+
+/* readable onyx node cards + real-logo tiles with neon rims */
+.tw3 .tw3-node{width:178px;border-radius:18px!important;color:#fff!important;text-align:left;
+ background:linear-gradient(155deg,rgba(139,61,255,.34),rgba(8,6,20,.94) 46%,rgba(3,3,5,.97))!important;
+ border:1.5px solid var(--nc,rgba(34,211,238,.7))!important;
+ box-shadow:0 30px 52px rgba(0,0,0,.72),0 0 26px var(--nc,rgba(34,211,238,.4)),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.tw3 .tw3-node b{color:#fff!important;font-size:14.5px}
+.tw3 .tw3-node small{color:#dbe7ff!important;font-size:11px}
+.tw3 .tw3-node.far{width:142px;opacity:.96;filter:none}
+.tw3 .tw3-node.far b{font-size:12.5px}
+.tw3-logo{border:2px solid var(--nc,rgba(216,255,61,.7))!important;
+ box-shadow:0 12px 26px rgba(0,0,0,.6),0 0 16px var(--nc,rgba(216,255,61,.45)),inset 0 1px 0 #fff!important}
+.tw3-pill{color:#fff!important;background:rgba(5,4,14,.82)!important;border-color:rgba(216,255,61,.5)!important}
+.tw3-pill b{color:#d8ff3d!important}
+button.tw3-theme{cursor:pointer;font:inherit}
+button.tw3-theme:hover{background:#d8ff3d!important;color:#0a1600!important}
+button.tw3-theme:hover b{color:#0a1600!important}
+.tw3-detail{color:#fff!important;background:linear-gradient(155deg,rgba(60,32,140,.94),rgba(10,8,28,.96) 50%,rgba(3,3,5,.98))!important;
+ border-color:rgba(216,255,61,.55)!important}
+.tw3-detail h3{color:#fff!important}
+.tw3-detail p{color:#e3ecff!important}
+.tw3-gcard{color:#fff!important;background:linear-gradient(155deg,rgba(139,61,255,.3),rgba(8,6,20,.95) 50%,rgba(3,3,5,.98))!important;
+ border:1.5px solid var(--nc,rgba(255,255,255,.4))!important;border-radius:18px!important}
+.tw3-gcard b{color:#fff!important}
+.tw3-gcard small{color:#dbe7ff!important}
+.tw3-foot{color:#c7d3ea!important}
+.tw3-foot b{color:#d8ff3d!important}
+
+/* day ultra-white toggle preserved: board goes white, cards stay
+   readable onyx, orb + rings unchanged */
+body[data-mode="day"] .tw3{--tw-ink:#14102e;--tw-dim:#3d4763;border-color:rgba(109,40,255,.45);
+ background:
+  radial-gradient(900px 480px at 50% -10%,rgba(139,61,255,.3),transparent 62%),
+  radial-gradient(720px 440px at 90% 112%,rgba(255,46,166,.22),transparent 62%),
+  radial-gradient(680px 440px at 4% 110%,rgba(20,224,200,.26),transparent 62%),
+  linear-gradient(180deg,#ffffff 0%,#f4f7fc 72%,#eef2f8 100%)!important;
+ box-shadow:0 34px 76px rgba(40,24,90,.28),0 0 0 1px rgba(139,61,255,.3),inset 0 1px 0 #fff}
+body[data-mode="day"] .tw3-scene{background:
+  linear-gradient(rgba(109,40,255,.16) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(15,118,110,.15) 1px,transparent 1px);background-size:46px 46px}
+body[data-mode="day"] .tw3-floor{background:
+  linear-gradient(rgba(15,118,110,.42) 2px,transparent 2px),
+  linear-gradient(90deg,rgba(255,46,166,.34) 2px,transparent 2px)!important;background-size:52px 52px!important}
+body[data-mode="day"] .tw3-pill{color:#14102e!important;background:rgba(255,255,255,.88)!important;border-color:rgba(109,40,255,.5)!important}
+body[data-mode="day"] .tw3-pill b{color:#6d28ff!important}
+body[data-mode="day"] button.tw3-theme:hover{background:#14102e!important;color:#d8ff3d!important}
+body[data-mode="day"] button.tw3-theme:hover b{color:#d8ff3d!important}
+body[data-mode="day"] .tw3-core h2{color:#14102e!important;text-shadow:0 10px 28px rgba(139,61,255,.4)}
+body[data-mode="day"] .tw3-core p{color:#0f766e!important;text-shadow:none}
+body[data-mode="day"] .tw3-orb:after{color:#6d28ff;text-shadow:0 0 12px rgba(139,61,255,.6)}
+body[data-mode="day"] .tw3-foot{color:#3d4763!important}
+body[data-mode="day"] .tw3-foot b{color:#6d28ff!important}
+
+@media(max-width:640px){
+ .tw3-scene{height:1240px}
+ .tw3-node[data-tw3-node="kaggle"]{top:22%!important}
+ .tw3-node[data-tw3-node="colab"]{top:22%!important}
+ .tw3-node[data-tw3-node="cloudflare"]{top:60%!important}
+ .tw3-node[data-tw3-node="aws"]{top:60%!important}
+ .tw3-node[data-tw3-node="selena"]{top:72%!important}
+ .tw3-node[data-tw3-node="comfy"]{top:72%!important}
+ .tw3-node[data-tw3-node="nim"]{top:84%!important}
+ .tw3-node[data-tw3-node="dead"]{top:84%!important}
+ .tw3-core{width:168px;top:41%}
+ .tw3-orbwrap{width:112px;height:112px}
+ .tw3-orb{width:112px!important;height:112px!important}
+ .tw3-ring.r-purple{width:188px;height:56px}
+ .tw3-ring.r-magenta{width:170px;height:50px}
+ .tw3-ring.r-teal{width:152px;height:152px}
+ .tw3-ring.r-hi{width:178px;height:44px}
+ .tw3 .tw3-node{width:126px;padding:10px}
+ .tw3 .tw3-node b{font-size:12px}
+ .tw3 .tw3-node small{font-size:9.5px}
+ .tw3 .tw3-node.far{width:112px}
+ .tw3-logo{width:40px;height:40px}
+ .tw3-pill{font-size:8.5px}
+}
+.tw3 .st{color:#0a1600!important;text-shadow:none!important}
+.tw3 .st.ok{background:#d8ff3d!important}
+.tw3 .st.warn{background:#ffb020!important}
+.tw3 .st.bad{background:#ff3355!important;color:#fff!important}
+.tw3 .st.dim{background:#c7d3ea!important;color:#14102e!important}
+#pageView[data-design="towers"]>p{color:#c7d3ea!important}
+body[data-mode="day"] #pageView[data-design="towers"]>p{color:#3d4763!important}
+.tw3-core p{font-size:10px}
+#pageView[data-design="towers"] .pv-head h1{background:none!important;-webkit-text-fill-color:#fff!important}
+body[data-mode="day"] #pageView[data-design="towers"] .pv-head h1{-webkit-text-fill-color:#14102e!important}
+body[data-mode="day"] .tw3 .tw3-node b,body[data-mode="day"] .tw3-gcard b,body[data-mode="day"] .tw3-detail h3{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body[data-mode="day"] .tw3 .tw3-node small,body[data-mode="day"] .tw3-gcard small,body[data-mode="day"] .tw3-detail p{color:#dbe7ff!important}
+
+/* ===== 2026-12-26 19:55 Anthony Towers screenshot exact: dark mesh disc,
+   pedestal platforms, route-owed beam labels, fuller eye dead center.
+   Orbit ring sits BEHIND the eye (never crosses the fuller eye). ===== */
+.tw3-ring.r-hi{z-index:2}
+.tw3-mesh{position:absolute;left:50%;top:47%;width:64%;height:78%;z-index:1;pointer-events:none;
+ border-radius:50%;transform:translate(-50%,-50%) rotateX(57deg);
+ border:3px solid rgba(20,224,200,.85);
+ background:
+  repeating-radial-gradient(ellipse at center,transparent 0 34px,rgba(139,61,255,.4) 34px 36px,transparent 36px 68px,rgba(20,224,200,.34) 68px 70px),
+  repeating-conic-gradient(from 0deg at center,rgba(255,46,166,.16) 0deg 1.2deg,transparent 1.2deg 15deg),
+  radial-gradient(ellipse at center,rgba(139,61,255,.3),rgba(20,224,200,.1) 55%,transparent 78%);
+ box-shadow:0 0 44px rgba(20,224,200,.55),0 0 90px rgba(139,61,255,.55),inset 0 0 60px rgba(139,61,255,.45)}
+.tw3-mesh.m2{width:52%;height:64%;border:2px solid rgba(255,46,166,.8);
+ box-shadow:0 0 36px rgba(255,46,166,.6),inset 0 0 48px rgba(255,46,166,.35)}
+.tw3-route{position:absolute;z-index:2;pointer-events:none;font-size:9px;font-weight:900;letter-spacing:.14em;
+ color:#d8ff3d;background:rgba(5,4,14,.78);border:1px solid rgba(216,255,61,.55);border-radius:99px;padding:3px 9px;
+ box-shadow:0 0 16px rgba(216,255,61,.35);text-transform:lowercase}
+.tw3 .tw3-node{isolation:isolate}
+.tw3 .tw3-node:after{content:"";position:absolute;left:4%;right:4%;bottom:-17px;height:26px;z-index:-1;
+ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+ background:linear-gradient(90deg,transparent,var(--nc,#22d3ee) 22%,rgba(5,4,14,.92) 50%,var(--nc,#22d3ee) 78%,transparent);
+ filter:drop-shadow(0 10px 16px rgba(0,0,0,.75)) drop-shadow(0 0 14px var(--nc,rgba(34,211,238,.6)));opacity:.95}
+body[data-mode="day"] .tw3-route{color:#3f2a00;background:rgba(255,255,255,.88);border-color:rgba(109,40,255,.55)}
+@media(max-width:640px){.tw3-mesh{width:118%;height:34%;top:41%}.tw3-mesh.m2{width:96%;height:27%}
+ .tw3-route{display:none}.tw3 .tw3-node:after{bottom:-13px;height:20px}}

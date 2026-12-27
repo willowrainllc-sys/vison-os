@@ -183,12 +183,21 @@ function startRec(){
   if(!speaking)setPill(armed?'armed':'listening')};
  rec.onaudiostart=function(){recActive=true;if(!speaking)setPill(armed?'armed':'listening')};
  rec.onresult=function(e){
-  if(speaking||Date.now()-speakEndAt<400)return;
   for(var i=e.resultIndex;i<e.results.length;i++){
    /* pick alternative that contains wake word if present */
    var best=e.results[i][0].transcript;
    for(var a=1;a<e.results[i].length;a++){
     if(WAKE.test(e.results[i][a].transcript)){best=e.results[i][a].transcript;break}}
+   /* HELP-MODE BARGE-IN FIX 2026-12-26 20:07 CST — Anthony: "I keep
+      saying hey visio and won't answer saying in Visio help mode."
+      Help tips speaking used to DROP every recognition result, so a
+      wake spoken during a tip vanished. Now a real wake (not echo of
+      Visio's own speech) cancels the tip and executes. Non-wake
+      results while speaking are still ignored (own-voice echo). */
+   if(speaking||Date.now()-speakEndAt<400){
+    if(!(WAKE.test(best)&&!isEcho(best)))continue;
+    try{speechSynthesis.cancel()}catch(err){}
+    speaking=false;speakEndAt=0}
    handleTranscript(best,e.results[i].isFinal)}};
  rec.onerror=function(e){
   if(e.error==='not-allowed'||e.error==='service-not-allowed'){

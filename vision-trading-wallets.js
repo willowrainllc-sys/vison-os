@@ -38,51 +38,51 @@ function ethProviders(){var e=window.ethereum;if(!e)return[];
  return (e.providers&&e.providers.length)?e.providers:[e]}
 function findEth(flag){return ethProviders().find(function(p){return p[flag]})||null}
 var WALLETS=[
- {id:'phantom',name:'Phantom',chain:'sol',icon:'👻',install:'https://phantom.app/download',
+ {id:'phantom',name:'Phantom',chain:'sol',domain:'phantom.app',chainLabel:'SOLANA',accent:'#ab9ff2',install:'https://phantom.app/download',
   deep:function(u){return 'https://phantom.app/ul/browse/'+encodeURIComponent(u)+'?ref='+encodeURIComponent(location.origin)},
   detect:function(){return (window.phantom&&window.phantom.solana)||(window.solana&&window.solana.isPhantom?window.solana:null)},
   connect:function(p){return p.connect().then(function(r){return String((r&&r.publicKey)||p.publicKey)})},
   disconnect:function(p){return p.disconnect?p.disconnect():Promise.resolve()},
   sign:function(p,msg){return p.signMessage(new TextEncoder().encode(msg),'utf8').then(function(r){return btoa(String.fromCharCode.apply(null,r.signature||r)).slice(0,24)+'…'})}},
- {id:'solflare',name:'Solflare',chain:'sol',icon:'☀️',install:'https://solflare.com/download',
+ {id:'solflare',name:'Solflare',chain:'sol',domain:'solflare.com',chainLabel:'SOLANA',accent:'#ffb020',install:'https://solflare.com/download',
   deep:function(u){return 'https://solflare.com/ul/v1/browse/'+encodeURIComponent(u)+'?ref='+encodeURIComponent(location.origin)},
   detect:function(){return window.solflare&&window.solflare.isSolflare?window.solflare:null},
   connect:function(p){return p.connect().then(function(){return String(p.publicKey)})},
   disconnect:function(p){return p.disconnect?p.disconnect():Promise.resolve()},
   sign:function(p,msg){return p.signMessage(new TextEncoder().encode(msg),'utf8').then(function(r){return btoa(String.fromCharCode.apply(null,r.signature||r)).slice(0,24)+'…'})}},
- {id:'metamask',name:'MetaMask',chain:'evm',icon:'🦊',install:'https://metamask.io/download',
+ {id:'metamask',name:'MetaMask',chain:'evm',domain:'metamask.io',chainLabel:'EVM',accent:'#ff7a18',install:'https://metamask.io/download',
   deep:function(){return 'https://metamask.app.link/dapp/'+location.host+location.pathname},
   detect:function(){return findEth('isMetaMask')},
   connect:function(p){return p.request({method:'eth_requestAccounts'}).then(function(a){return a[0]})},
   disconnect:function(){return Promise.resolve()},
   sign:function(p,msg,addr){return p.request({method:'personal_sign',params:[msg,addr]}).then(function(s){return String(s).slice(0,24)+'…'})}},
- {id:'coinbase',name:'Coinbase Wallet',chain:'evm',icon:'🔵',install:'https://www.coinbase.com/wallet/downloads',
+ {id:'coinbase',name:'Coinbase Wallet',chain:'evm',domain:'coinbase.com',chainLabel:'EVM',accent:'#22d3ee',install:'https://www.coinbase.com/wallet/downloads',
   deep:function(){return 'https://go.cb-w.com/dapp?cb_url='+encodeURIComponent(location.href)},
   detect:function(){return findEth('isCoinbaseWallet')},
   connect:function(p){return p.request({method:'eth_requestAccounts'}).then(function(a){return a[0]})},
   disconnect:function(){return Promise.resolve()},
   sign:function(p,msg,addr){return p.request({method:'personal_sign',params:[msg,addr]}).then(function(s){return String(s).slice(0,24)+'…'})}},
- {id:'xverse',name:'Xverse (Bitcoin)',chain:'btc',icon:'₿',install:'https://www.xverse.app/download',
+ {id:'xverse',name:'Xverse (Bitcoin)',chain:'btc',domain:'xverse.app',chainLabel:'BITCOIN',accent:'#ffb020',install:'https://www.xverse.app/download',
   deep:function(){return 'https://wallet.xverse.app/'},
   detect:function(){return (window.XverseProviders&&window.XverseProviders.BitcoinProvider)||null},
   connect:function(p){return p.request('getAccounts',{purposes:['payment','ordinals'],message:'Vision Trading — connect Bitcoin wallet'}).then(function(r){
     var a=(r&&r.result)||r||[];var pay=a.find(function(x){return x.purpose==='payment'})||a[0];return pay&&(pay.address||pay)})},
   disconnect:function(){return Promise.resolve()},
   sign:function(p,msg,addr){return p.request('signMessage',{address:addr,message:msg}).then(function(r){return String((r&&r.result&&r.result.signature)||'signed').slice(0,24)+'…'})}},
- {id:'leather',name:'Leather (Bitcoin)',chain:'btc',icon:'₿',install:'https://leather.io/install-extension',
+ {id:'leather',name:'Leather (Bitcoin)',chain:'btc',domain:'leather.io',chainLabel:'BITCOIN',accent:'#ff2ea6',install:'https://leather.io/install-extension',
   deep:function(){return 'https://leather.io/'},
   detect:function(){return window.LeatherProvider||window.HiroWalletProvider||null},
   connect:function(p){return p.request('getAddresses').then(function(r){var a=(r&&r.result&&r.result.addresses)||[];
     var b=a.find(function(x){return x.symbol==='BTC'})||a[0];return b&&b.address})},
   disconnect:function(){return Promise.resolve()},
   sign:function(p,msg){return p.request('signMessage',{message:msg}).then(function(r){return String((r&&r.result&&r.result.signature)||'signed').slice(0,24)+'…'})}},
- {id:'unisat',name:'UniSat (Bitcoin)',chain:'btc',icon:'₿',install:'https://unisat.io/download',
+ {id:'unisat',name:'UniSat (Bitcoin)',chain:'btc',domain:'unisat.io',chainLabel:'BITCOIN',accent:'#14e0c8',install:'https://unisat.io/download',
   deep:function(){return 'https://unisat.io/'},
   detect:function(){return window.unisat||null},
   connect:function(p){return p.requestAccounts().then(function(a){return a[0]})},
   disconnect:function(){return Promise.resolve()},
   sign:function(p,msg){return p.signMessage(msg).then(function(s){return String(s).slice(0,24)+'…'})}},
- {id:'walletconnect',name:'WalletConnect (QR)',chain:'evm',icon:'🔗',install:'https://walletconnect.com',
+ {id:'walletconnect',name:'WalletConnect (QR)',chain:'evm',domain:'walletconnect.com',chainLabel:'EVM · QR',accent:'#8b3dff',install:'https://walletconnect.com',
   deep:function(){return 'https://walletconnect.com/'},
   detect:function(){return window.WalletConnectEthereumProvider&&window.VISION_WC_PROJECT_ID?{wc:true}:null},
   connect:function(){return Promise.reject(new Error('WalletConnect seat owed: projectId + SDK bundle not seated — QR cannot pair yet. Use MetaMask/Coinbase extension or mobile deep link.'))},
@@ -107,20 +107,22 @@ var CONNECTORS=[
 function panel(id,title,inner){return '<section class="vt-panel" id="'+id+'"><h3 title="Drag to move">'+title+'</h3>'+inner+'<span class="vt-resize" title="Drag corner to resize"></span></section>'}
 function html(){
  var cards=WALLETS.map(function(w){
-  return '<div class="vt-wallet" data-wallet="'+w.id+'"><div class="vt-wallet-head"><b>'+w.icon+' '+esc(w.name)+'</b>'
+  return '<div class="vt-wallet" data-wallet="'+w.id+'" style="--acc:'+w.accent+'">'
+  +'<div class="vt-wallet-head"><span class="vt-wlogo" data-logo="'+w.domain+'" aria-hidden="true"></span>'
+  +'<span class="vt-wname"><b>'+esc(w.name)+'</b><small>'+w.chainLabel+'</small></span>'
   +'<span class="vt-wallet-state" id="vtWs-'+w.id+'">checking…</span></div>'
   +'<div class="vt-wallet-addr" id="vtWa-'+w.id+'">not connected</div>'
-  +'<div class="vt-wallet-btns"><button class="vt-btn" data-connect="'+w.id+'">CONNECT</button>'
+  +'<div class="vt-wallet-btns"><button class="vt-btn vt-connect" data-connect="'+w.id+'">CONNECT</button>'
   +'<button class="vt-btn" data-verify="'+w.id+'" disabled>VERIFY SIGN</button>'
   +'<button class="vt-btn" data-disconnect="'+w.id+'" disabled>DISCONNECT</button>'
-  +'<a class="vt-btn vt-wallet-link" data-deep="'+w.id+'" href="#" rel="noopener noreferrer" title="Open in wallet app (mobile)">📱 APP</a>'
+  +'<a class="vt-btn vt-wallet-link" data-deep="'+w.id+'" href="#" rel="noopener noreferrer" title="Open in wallet app (mobile)">APP</a>'
   +'<a class="vt-btn vt-wallet-link" href="'+w.install+'" target="_blank" rel="noopener noreferrer">INSTALL</a></div>'
   +'<div class="vt-wallet-receipt" id="vtWr-'+w.id+'"></div></div>'}).join('');
  return '<div class="vt-grid" style="margin-top:10px"><div class="vt-col">'
- +panel('vtWalletPanel','👛 CONNECT YOUR WALLET · SOLANA · EVM · BITCOIN',
+ +panel('vtWalletPanel','CONNECT YOUR WALLET · SOLANA · EVM · BITCOIN',
    '<p class="vt-src">Your wallet, your keys — keys/seeds <b>never</b> leave your wallet, never asked, never sent to Vision. '
    +'Only your public address is kept, scoped to <b>your</b> session (<span id="vtUid">device</span>). Signing happens inside your wallet. '
-   +'Not installed = honest INSTALL / 📱 APP deep link, no fake connect.</p>'
+   +'Not installed = honest INSTALL / APP deep link, no fake connect.</p>'
    +'<div class="vt-wallets">'+cards+'</div>'
    +'<h3 style="margin-top:12px">₿ BITCOIN WATCH-ONLY ADDRESS</h3>'
    +'<div class="vt-form"><label>BTC ADDRESS (bc1… / 1… / 3…)<input class="vt-in" id="vtBtcWatch" placeholder="bc1q…" autocomplete="off"></label>'
@@ -157,7 +159,11 @@ function html(){
 
 /* ---------- render / receipts ---------- */
 function receipt(id,msg,ok){var el=$('vtWr-'+id);if(el){el.textContent=msg;el.className='vt-wallet-receipt '+(ok?'ok':'err')}}
-function renderWallets(){
+function fillLogos(){if(!window.BrandLogos)return;
+ document.querySelectorAll('.vt-wlogo[data-logo]').forEach(function(el){
+  if(el.dataset.done)return;var src=window.BrandLogos.forDomain(el.dataset.logo);
+  if(src){el.innerHTML='<img alt="" src="'+src+'">';el.dataset.done='1'}})}
+function renderWallets(){fillLogos();
  WALLETS.forEach(function(w){
   var p=null;try{p=w.detect()}catch(e){}
   var conn=store.wallets[w.id];

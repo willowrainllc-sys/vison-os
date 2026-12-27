@@ -3,7 +3,7 @@
    OUR palette (onyx/ultra-white/highlighter/purple/magenta/cyan/teal/gold), not sample blue.
    Photoreal crystal plates (faceted eye orb + glass waveform orb), grade-mapped to palette. */
 (function(){
-var EYE='/images/orb-crystal-eye.jpg', WAVE='/images/orb-crystal-wave.jpg';
+var EYE='/images/orb-crystal-eye.jpg?v=fuller-eye-1948', WAVE='/images/orb-crystal-wave.jpg';
 var css=""
 /* clean: kill old flat orb drawings */
 +".orb-eye,#orbEyeMain{display:none!important}"
@@ -15,6 +15,7 @@ var css=""
 +"mask-image:radial-gradient(circle at 50% 50%,#000 62%,rgba(0,0,0,.85) 76%,transparent 98%)}"
 +".crystal-orb img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:50% 50%;"
 +"filter:saturate(1.12) contrast(1.06) brightness(1.05);animation:crystalBreathe 5.2s ease-in-out infinite;will-change:transform}"
++".crystal-orb.eye-full img{inset:-2%;width:104%;height:104%}"
 +".crystal-orb.wide{-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 58%,rgba(0,0,0,.8) 76%,transparent 98%);"
 +"mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 58%,rgba(0,0,0,.8) 76%,transparent 98%)}"
 /* specular sweep + depth */
@@ -56,7 +57,7 @@ var css=""
 +"@media(prefers-reduced-motion:reduce){.crystal-orb img,.crystal-ring,.crystal-orb:after{animation:none}}";
 var st=document.createElement('style');st.id='vision-orb-crystal-css';st.textContent=css;document.head.appendChild(st);
 function plate(wide){
- var d=document.createElement('div');d.className='crystal-orb'+(wide?' wide':'');
+ var d=document.createElement('div');d.className='crystal-orb'+(wide?' wide':' eye-full');
  d.innerHTML='<img alt="" src="'+(wide?WAVE:EYE)+'">';
  return d;
 }
@@ -70,7 +71,7 @@ function mount(){
   if(o.querySelector('.crystal-orb'))return;
   var wide=o.offsetWidth>150;
   o.appendChild(plate(wide));
-  var r=document.createElement('div');r.className='crystal-ring';o.appendChild(r);
+  if(wide){var r=document.createElement('div');r.className='crystal-ring';o.appendChild(r)}
   if(wide)o.appendChild(waveBars());
  });
  var center=document.querySelector('.center');

@@ -64,7 +64,7 @@ h1 .o:after{background:linear-gradient(90deg,#1456d8,#7cc4ff,#fff)!important}
 #vgPopup{width:min(560px,94vw)!important;border-radius:30px!important}
 .vg-pop-glow{background:radial-gradient(ellipse,rgba(47,123,255,.65),rgba(124,196,255,.22) 55%,transparent 72%)!important}
 .vg-pop-head{gap:18px!important;padding:24px 24px 12px!important}
-.vg-orb-eye{flex:0 0 92px!important;width:92px!important;height:76px!important;border:0!important;border-radius:0!important;background:url(/images/orb-crystal-eye.jpg) center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 16px 30px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(47,123,255,.85))}
+.vg-orb-eye{flex:0 0 92px!important;width:96px!important;height:96px!important;border:0!important;border-radius:0!important;background:url(/images/orb-crystal-eye.jpg?v=fuller-eye-1948) center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 16px 30px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(47,123,255,.85))}
 .vg-orb-eye .orb-eye{display:none!important}
 .vg-pop-title b{-webkit-text-fill-color:transparent!important;font-size:clamp(26px,6vw,38px)!important;letter-spacing:.01em!important;font-weight:900;background:linear-gradient(180deg,#fff 10%,#eaf6ff 34%,#8fd0ff 58%,#2f7bff 88%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 4px 16px rgba(47,123,255,.55))}
 .vg-auto-chip{color:#d8ff3d!important;background:rgba(120,160,10,.22)!important;border:1px solid rgba(216,255,61,.75)!important;box-shadow:0 0 22px rgba(216,255,61,.35),inset 0 1px 0 rgba(255,255,255,.4)!important;padding:6px 13px!important;font-size:11px!important}

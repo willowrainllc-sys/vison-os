@@ -5,7 +5,10 @@
 // Vision is the frontend + execution layer on top. Zero Khoj code copied.
 // This lib adds, owner/API-key gated, merged into /api/status?brain=vision:
 //  1. Any LLM: own Ollama gen-x 9B, LM Studio/vLLM/any OpenAI-compatible,
-//     OpenAI/Anthropic/Gemini/DeepSeek (paid lanes spend-ack gated).
+//     OpenRouter FREE models only (openrouter/free or *:free, $0; any paid
+//     model/fallback hard-blocked unless BRAIN_PAID_ACK=1 +
+//     OPENROUTER_ALLOW_PAID=1), OpenAI/Anthropic/Gemini/DeepSeek (paid
+//     lanes spend-ack gated).
 //  2. Knowledge index: Markdown/Org/text, PDF, Word (.docx), Notion, GitHub
 //     repos, images (metadata; OCR seat owed), live web page reading.
 //  3. Multi-step research loops + custom agents (persona/knowledge/model/
@@ -54,6 +57,28 @@ function llmRegistry(env = process.env) {
     { id: 'khoj-headless', label: 'Khoj headless backend :42110', kind: 'local', paid: false,
       seated: !!env.KHOJ_BASE_URL, seat: 'KHOJ_BASE_URL + KHOJ_API_KEY secure env (docker gen-x/AWS)',
       khoj: true },
+    // OpenRouter (Anthony keys "vision os api" + "ultron api", $0.000,
+    // never used, 2026-12-26): FREE models only. Default openrouter/free
+    // router ($0, 20 req/min, 50 req/day on a $0 account; failed attempts
+    // count). A model is free iff it is openrouter/free or ends in :free.
+    // Any non-free model or fallback is hard-blocked (lane unseated) unless
+    // BOTH BRAIN_PAID_ACK=1 and OPENROUTER_ALLOW_PAID=1 — spend gated, so a
+    // $0 key can never silently bill. Fallback list is filtered to free.
+    (() => {
+      const isFree = m => m === 'openrouter/free' || /:free$/.test(m);
+      const model = env.OPENROUTER_MODEL || 'openrouter/free';
+      const fallbacks = (env.OPENROUTER_FALLBACK_MODELS || '')
+        .split(',').map(s => s.trim()).filter(Boolean);
+      const paidAllowed = paidAck && env.OPENROUTER_ALLOW_PAID === '1';
+      const allFree = isFree(model) && fallbacks.every(isFree);
+      return { id: 'openrouter-free', label: 'OpenRouter free models ($0)', kind: 'cloud',
+        paid: !allFree, openrouter: true, isFree, fallbacks: () => fallbacks,
+        seated: !!env.OPENROUTER_API_KEY && (allFree || paidAllowed),
+        seat: 'OPENROUTER_API_KEY secure env x4 (vision os api key; free models only, ' +
+          'paid needs BRAIN_PAID_ACK=1 + OPENROUTER_ALLOW_PAID=1)',
+        base: () => 'https://openrouter.ai/api/v1',
+        key: () => env.OPENROUTER_API_KEY || '', model: () => model };
+    })(),
     { id: 'deepseek', label: 'DeepSeek', kind: 'cloud', paid: true,
       seated: !!env.DEEPSEEK_API_KEY && paidAck, seat: 'DEEPSEEK_API_KEY + BRAIN_PAID_ACK=1 (spend ack)',
       base: () => 'https://api.deepseek.com/v1', key: () => env.DEEPSEEK_API_KEY || '',
@@ -101,15 +126,34 @@ async function llmChat(messages, opts = {}) {
         const j = await r.json();
         return { ok: true, lane: lane.id, model: lane.model(), text: (j.content || []).map(c => c.text || '').join(''), attempts };
       }
+      // OpenRouter spend guard, re-checked at call time: never send a
+      // non-free model/fallback unless both spend acks are seated.
+      let models;
+      if (lane.openrouter) {
+        const paidAllowed = process.env.BRAIN_PAID_ACK === '1' &&
+          process.env.OPENROUTER_ALLOW_PAID === '1';
+        const wanted = [lane.model(), ...lane.fallbacks()];
+        if (!paidAllowed && !wanted.every(lane.isFree))
+          throw new Error('openrouter_paid_model_blocked_spend_gate');
+        // Fallbacks only ever free models unless paid is explicitly acked
+        // (a paid fallback bills even when the first model is :free).
+        models = wanted.filter(m => paidAllowed || lane.isFree(m));
+      }
       const r = await fetch(lane.base() + '/chat/completions', {
         method: 'POST', signal: AbortSignal.timeout(60000),
-        headers: { 'Content-Type': 'application/json', ...(lane.key() ? { Authorization: 'Bearer ' + lane.key() } : {}) },
-        body: JSON.stringify({ model: lane.model(), messages, stream: false }) });
+        headers: { 'Content-Type': 'application/json',
+          ...(lane.key() ? { Authorization: 'Bearer ' + lane.key() } : {}),
+          ...(lane.openrouter ? { 'HTTP-Referer': 'https://vision.anthonyasi.com',
+            'X-Title': 'Vision (Visio)' } : {}) },
+        body: JSON.stringify({ model: lane.model(), messages, stream: false,
+          ...(models && models.length > 1 ? { models } : {}) }) });
       if (!r.ok) throw new Error(lane.id + '_' + r.status);
       const j = await r.json();
       const text = (((j.choices || [])[0] || {}).message || {}).content || '';
       if (!text) throw new Error(lane.id + '_empty');
-      return { ok: true, lane: lane.id, model: lane.model(), text: String(text), attempts };
+      // openrouter/free resolves to a real free model — report it exact.
+      return { ok: true, lane: lane.id, model: j.model || lane.model(),
+        text: String(text), attempts };
     } catch (e) { attempts.push({ lane: lane.id, error: String(e.message || e).slice(0, 120) }); }
   }
   return { ok: false, lane: null, text: null, attempts,

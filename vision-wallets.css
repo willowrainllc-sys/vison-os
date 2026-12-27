@@ -1,0 +1,75 @@
+/* Vision wallets redo 2026-12-26 — dark render, real logos, our palette.
+   Dark slab always (Anthony dark standard); day toggle keeps panel readable. */
+#vtWalletPanel,#vtConnectorPanel,#vtAutoPanel{
+  background:
+    radial-gradient(120% 90% at 8% 0%,rgba(139,61,255,.28),transparent 55%),
+    radial-gradient(100% 80% at 100% 0%,rgba(20,224,200,.16),transparent 50%),
+    linear-gradient(165deg,#12101f,#050607 70%)!important;
+  border:1px solid rgba(139,61,255,.45)!important;border-radius:20px!important;
+  padding:18px!important;color:#f7f8f2!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)!important}
+#vtWalletPanel>h3,#vtConnectorPanel>h3,#vtAutoPanel>h3{
+  font-size:14px!important;letter-spacing:.18em;color:#d8ff3d!important;margin-bottom:6px!important}
+#vtWalletPanel .vt-src,#vtConnectorPanel .vt-src,#vtAutoPanel .vt-src{color:#c9cbe0!important;font-size:12.5px;line-height:1.55}
+#vtWalletPanel h3{color:#f7f8f2}
+.vt-wallets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.vt-wallet{position:relative;border-radius:18px;padding:16px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%),#0b0a14;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 16px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .18s ease,border-color .18s ease}
+.vt-wallet::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--acc,#8b3dff),transparent 85%)}
+.vt-wallet:hover{transform:translateY(-2px);border-color:var(--acc,#8b3dff)}
+.vt-wallet-head{display:flex;align-items:center;gap:12px}
+.vt-wlogo{flex:0 0 52px;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#ffffff,#dfe3f5);padding:8px;box-sizing:border-box;
+  box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.25)}
+.vt-wlogo img{width:100%;height:100%;object-fit:contain;display:block}
+.vt-wname{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.vt-wname b{font-size:16px;color:#f7f8f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-wname small{font-size:10px;font-weight:800;letter-spacing:.22em;color:var(--acc,#b6ff2e)}
+.vt-wallet-state{font-size:9.5px;font-weight:900;letter-spacing:.12em;padding:5px 9px;border-radius:99px;
+  color:#ffb020;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);white-space:nowrap}
+.vt-wallet-addr{margin:12px 0 4px;font-size:12.5px;color:#9aa0bd;font-family:ui-monospace,monospace;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-wallet-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#vtWalletPanel .vt-btn,#vtAutoPanel .vt-btn{
+  background:rgba(255,255,255,.06)!important;color:#e8eaf6!important;
+  border:1px solid rgba(255,255,255,.22)!important;border-radius:99px!important;
+  padding:8px 15px!important;font-size:11px!important;font-weight:900;letter-spacing:.08em;
+  text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+#vtWalletPanel .vt-btn:hover,#vtAutoPanel .vt-btn:hover{border-color:#d8ff3d!important;color:#d8ff3d!important}
+#vtWalletPanel .vt-btn:disabled{opacity:.38;cursor:not-allowed}
+#vtWalletPanel .vt-connect{
+  background:linear-gradient(95deg,#8b3dff,#ff2ea6 60%,#ff7a18)!important;color:#fff!important;
+  border:0!important;box-shadow:0 10px 26px rgba(255,46,166,.4),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#vtWalletPanel .vt-connect:hover{color:#fff!important;filter:brightness(1.12)}
+.vt-wallet-receipt{font-size:11.5px;margin-top:8px;color:#9aa0bd;min-height:0}
+.vt-wallet-receipt.ok{color:#b6ff2e}.vt-wallet-receipt.err{color:#ff5d7a}
+#vtWalletPanel .vt-form label,#vtAutoPanel .vt-form label,#vtConnectorPanel .vt-form label{
+  color:#c9cbe0!important;font-size:10.5px;font-weight:800;letter-spacing:.14em}
+#vtWalletPanel .vt-in,#vtAutoPanel .vt-in,#vtConnectorPanel .vt-in{
+  background:rgba(255,255,255,.06)!important;color:#f7f8f2!important;
+  border:1px solid rgba(255,255,255,.22)!important;border-radius:12px!important;padding:10px 12px!important}
+#vtWalletPanel .vt-in::placeholder{color:#7c82a0}
+.vt-conn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;margin-top:8px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#f7f8f2}
+.vt-conn small{color:#9aa0bd}
+.vt-auto-state{color:#ffb020!important;font-weight:800}
+@media(max-width:640px){.vt-wallets{grid-template-columns:1fr}.vt-wlogo{flex-basis:46px;width:46px;height:46px}}
+/* beat day-mode white cards — dark slab always */
+body[data-mode="day"] .vt-wallet,.vt-wallet{
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%),#0b0a14!important;
+  border-color:rgba(255,255,255,.14)!important}
+body[data-mode="day"] .vt-wallet-addr{color:#9aa0bd!important}
+body[data-mode="day"] #vtWalletPanel .vt-btn{color:#e8eaf6!important}
+.vt-wname b{color:#f7f8f2!important}
+.vt-wallet-head{flex-wrap:wrap}
+.vt-wallet-state{order:3;margin-left:64px;margin-top:2px}
+.vt-wname b{white-space:normal}
+.vt-wallet-state{flex:0 0 auto}
+@media(max-width:640px){.vt-wallet-state{flex-basis:calc(100% - 58px);margin-left:58px;width:fit-content}}
+@media(max-width:640px){.vt-wallet-state{flex-basis:auto;margin-right:auto}}
+.vt-wallet-head::after{content:"";flex-basis:100%;order:2;height:0}

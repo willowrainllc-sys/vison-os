@@ -52,8 +52,8 @@ function planTask(goal){
 async function handler(req,res){
   const u=new URL(req.url,'https://vision.anthonyasi.com');
   const action=u.searchParams.get('action')||'health';
-  if(action==='health')return res.status(200).json({ok:true,manus_parity:true,features:MATRIX.length,wired:MATRIX.filter(m=>m.status==='wired').length,seat_owed:MATRIX.filter(m=>m.status==='seat_owed').length,tools:TOOLS,durable:false,note:'in-memory projects/tasks until DB seat'});
   if(!requireOwner(req,res))return;
+  if(action==='health')return res.status(200).json({ok:true,manus_parity:true,features:MATRIX.length,wired:MATRIX.filter(m=>m.status==='wired').length,seat_owed:MATRIX.filter(m=>m.status==='seat_owed').length,tools:TOOLS,durable:false,note:'in-memory projects/tasks until DB seat'});
   let body={}; if(req.method==='POST'){try{body=typeof req.body==='object'&&req.body?req.body:JSON.parse(await new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>r(d||'{}'))}))}catch(e){body={}}}
   if(action==='matrix')return res.status(200).json({ok:true,matrix:MATRIX});
   if(action==='plan')return res.status(200).json({ok:true,plan:planTask(body.goal||u.searchParams.get('goal')),receipt:receipt('plan',body.goal||'')});
