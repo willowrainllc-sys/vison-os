@@ -1,6 +1,6 @@
 /* VISION STUDIO — real editor design (Anthony Dec 26: "studio doesn't look
    like a real studio"). Timeline / preview / media bin / mixer / captions /
-   render queue / ComfyUI / calendar / publish gate. Orb + sidebar untouched.
+   render queue / Studio Engine / calendar / publish gate. Orb + sidebar untouched.
    Full palette: purple violet magenta cyan teal gold highlighter on onyx. */
 #pageView[data-design="studio"]{--acc:#ff2ea6}
 .st-wrap{--st-bg:#07060e;--st-panel:#0d0b18;--st-line:#2a2145;--st-txt:#f2eefc;--st-dim:#a79cc4;

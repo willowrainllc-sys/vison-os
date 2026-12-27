@@ -1,10 +1,10 @@
-/* VISION STUDIO PRESETS — preset library like CapCut/TikTok (Anthony Dec 26:
-   "CapCut has preset designs, trending designs and more" + TikTok effects tray
+/* VISION STUDIO PRESETS — preset library, Vision originals (Anthony Dec 26:
+   preset designs + effects tray standard
    screenshot: Add sound, Save, Trending / Games tabs).
    Trending row + Templates / Effects / Filters / Sounds / Games / Saved.
    Apply = real preview change (filter + overlay + caption style + aspect).
    Save = bookmark persisted. Add sound = A2 track chip + WebAudio preview.
-   All presets Vision originals — no copied TikTok/CapCut effects or sounds.
+   All presets Vision originals — no copied vendor effects or sounds.
    Nothing posts from here; publish gate + Anthony exact approval unchanged. */
 (function(){
 'use strict';

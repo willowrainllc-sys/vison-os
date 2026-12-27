@@ -67,7 +67,7 @@ function tailored(){var p=pageKind();
 /* ---------- 2) Money-video pipeline ---------- */
 var queue=store.get('queue',[]);
 var GENERATORS=[
- {id:'comfyui',name:'ComfyUI on tower (gen-x/Lenovo)',state:'BLOCKED — GPU/checkpoint not verified; seat steps in report'},
+ {id:'comfyui',name:'Studio Engine on tower (gen-x/Lenovo)',state:'BLOCKED — GPU/checkpoint not verified; seat steps in report'},
  {id:'nvidia',name:'NVIDIA tower GPU (free 12h lane)',state:'SEAT OWED — account/session + endpoint not seated; no fake render'},
  {id:'local',name:'Local Studio timeline render',state:'READY — captions/timeline prep, export via render queue'}];
 function queueVideo(coin){
@@ -75,7 +75,7 @@ function queueVideo(coin){
  var job={id:'mv-'+Date.now().toString(36),coin:coin,t:now(),stage:'script',
   script:'Hook: "Chatbots talk. Auto agents work." Show '+coin+' live chart, Ledger BLOCK/WATCH score, Visio guardian moment. CTA: comment name ideas.',
   captions:'#ad · my own project · paper only · no coin of ours exists · not financial advice · creator fees disclosed if any',
-  generator:'comfyui+nvidia queue → local fallback',publish:'GATE: Anthony exact media+caption+account+time approval — nothing posts itself'};
+  generator:'studio-engine+gpu queue → local fallback',publish:'GATE: Anthony exact media+caption+account+time approval — nothing posts itself'};
  queue.unshift(job);queue=queue.slice(0,20);store.set('queue',queue);handoffChain(coin);renderQueue();return job;
 }
 function renderQueue(){var el=$('#vu-queue');if(!el)return;

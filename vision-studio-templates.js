@@ -1,13 +1,13 @@
-/* VISION STUDIO TEMPLATES (Anthony Dec 26) — Krea-grade template gallery.
+/* VISION STUDIO TEMPLATES (Anthony Dec 26) — Vision-grade template gallery.
    Swap the Performer / Car / Dancer / Pets, Film & Animation, Content
    Creation, Branding, Marketing, Home & Space — real image covers with
    baked display type, category rows, hero feature, and the Generate
    panel (Mode / Model / References / Prompt / Aspect / Duration /
    Resolution / Audio / Format / Enhance).
    Template tap arms the Generate panel for real (prompt + model + aspect
-   + duration + preview monitor). Generate queues on OUR ComfyUI system
+   + duration + preview monitor). Generate queues on OUR Studio Engine system
    (POST /api/status?studio=1&action=queue — Visio own-host expands,
-   ComfyUI gateway renders; GPU seat owed = honest receipt, no fake
+   Studio Engine gateway renders; GPU seat owed = honest receipt, no fake
    render, no commercial fallback). Additive Studio-slug mount;
    Overview/sidebar/orb/editor untouched. Nothing posts without
    Anthony exact approval. */
@@ -105,7 +105,7 @@ function html(){
  var refs=S.refs.length?S.refs:[I.pov,I.guardian,I.wallet];
  return '<section id="stTpl" class="'+(S.closed?'tp-closed':'')+'" aria-label="Vision Studio templates">'
  +'<div class="tp-head"><span class="tp-crumb">Home › <b>Video</b></span>'
- +'<span class="tp-pill lime">TEMPLATES · COMFYUI SYSTEM</span>'
+ +'<span class="tp-pill lime">TEMPLATES · STUDIO ENGINE SYSTEM</span>'
  +'<span class="tp-pill gold">GPU SEAT OWED · HONEST RECEIPTS</span><span class="sp"></span>'
  +'<button type="button" class="tp-pill" id="tpMin">'+(S.closed?'▢ EXPAND':'– MINIMIZE')+'</button></div>'
  +'<div class="tp-layout"><div class="tp-main">'
@@ -150,7 +150,7 @@ function html(){
  +'" id="tpEnhance" aria-label="Toggle enhance prompt"></button></div></div>'
  +'</div>'
  +'<button type="button" class="tp-generate" id="tpGo">Generate ↑</button>'
- +'<p class="tp-gennote">Runs on <b>our ComfyUI system</b> — Visio own-host expands the prompt, '
+ +'<p class="tp-gennote">Runs on <b>our Studio Engine system</b> — Visio own-host expands the prompt, '
  +'own GPU renders, no weekly limit, no commercial fallback. GPU seat owed: queue receipts say so, '
  +'never a fake render. Nothing posts without Anthony exact approval.</p>'
  +'<div class="tp-log" aria-live="polite">'
@@ -203,7 +203,7 @@ function generate(){
    +' — Allow signed-in / Deny unauthenticated, no fake render');
   mount()})
  .catch(function(){logLine('Queued locally — Studio backend unreachable from this preview, '
-  +'no fake render claimed. Deploy + sign in to render on ComfyUI.');mount()})}
+  +'no fake render claimed. Deploy + sign in to render on Studio Engine.');mount()})}
 document.addEventListener('click',function(e){
  if(!e.target.closest||!e.target.closest('#stTpl'))return;
  var q=function(s){return e.target.closest(s)},el;

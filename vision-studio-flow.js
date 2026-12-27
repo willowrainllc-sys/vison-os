@@ -2,8 +2,8 @@
    Text / Frames / Ingredients / Extend to video, reusable characters (@name),
    SceneBuilder, camera controls, voices/dialogue, asset versions, agent
    batch variations. Backend: POST /api/status?studio=1&action=queue
-   (Visio own-host LLM expands -> own ComfyUI gateway queue; GPU not seated
-   = honest local-render receipt labeled NOT COMFYUI, no commercial fallback).
+   (Visio own-host LLM expands -> own Studio Engine gateway queue; GPU not seated
+   = honest local-render receipt labeled NOT STUDIO ENGINE, no commercial fallback).
    Additive wrap of the studio page only; orb/sidebar/layout untouched.
    Nothing posts from here — publish gate + Anthony exact approval stand. */
 (function(){
@@ -79,9 +79,9 @@ function flowMeta(parentId,batchId){
   comfy_nodes:['CheckpointLoaderSimple','CLIPTextEncode','IPAdapter(ingredients)',
    'VAEEncode(start-frame)','AnimateDiff/WAN(video)','CameraLoRA','VHS_VideoCombine']}}
 function healthChip(){
- if(!S.health)return '<span class="sf-chip blocked" id="sfHealth">COMFYUI · CHECKING…</span>';
+ if(!S.health)return '<span class="sf-chip blocked" id="sfHealth">STUDIO ENGINE · CHECKING…</span>';
  return S.health.comfyui&&S.health.comfyui.ok
-  ?'<span class="sf-chip live" id="sfHealth">COMFYUI LIVE · OWN TOWER</span>'
+  ?'<span class="sf-chip live" id="sfHealth">STUDIO ENGINE LIVE · OWN TOWER</span>'
   :'<span class="sf-chip blocked" id="sfHealth">GPU SEAT OWED · HONEST LOCAL-RENDER RECEIPTS</span>'}
 function checkHealth(){
  fetch('/api/status?studio=1&action=health').then(function(r){return r.json()})
@@ -95,7 +95,7 @@ function flowHtml(){
   +'<h2>STUDIO <b>FLOW</b> · GENERATION DESK</h2>'
   +'<p class="sf-sub">Flow-type filmmaking on our own system: text / frames / ingredients / extend, '
   +'reusable characters with @name, camera controls, voices, versions, SceneBuilder, agent batch variations. '
-  +'Visio expands the prompt on our own-host model → ComfyUI gateway queue on our towers. '
+  +'Visio expands the prompt on our own-host model → Studio Engine gateway queue on our towers. '
   +'No weekly-generation limits, no commercial fallback.</p></div>'+healthChip()+'</div>';
  h+='<div class="sf-modes" role="tablist" aria-label="Generation mode">'
   +MODES.map(function(m){return '<button type="button" data-sfmode="'+m[0]+'" class="'
@@ -120,7 +120,7 @@ function flowHtml(){
   +'<div class="sf-row"><button type="button" class="sf-btn hot" id="sfGenerate">◎ GENERATE SHOT</button>'
   +'<button type="button" class="sf-btn" id="sfPreviewPrompt">PREVIEW COMPOSED PROMPT</button></div>'
   +'<p class="sf-note" id="sfNote">'+esc(S.note||'Generate queues a version below with a receipt. '
-   +'GPU seated = ComfyUI file receipt; not seated = local-render receipt labeled NOT COMFYUI.')+'</p></div>';
+   +'GPU seated = Studio Engine file receipt; not seated = local-render receipt labeled NOT STUDIO ENGINE.')+'</p></div>';
 
  /* characters */
  var chars='<div class="sf-card"><h3>REUSABLE CHARACTERS</h3>'
@@ -154,7 +154,7 @@ function flowHtml(){
     +'<button type="button" class="sf-btn" data-sfframecap="'+k+'">USE PREVIEW</button>'
     +'<label class="sf-btn" style="display:inline-block">UPLOAD<input type="file" accept="image/*" '
     +'data-sfframeup="'+k+'" style="display:none"></label></div></div>'}).join('')
-  +'</div><small>Start only, or start + end — Visio/ComfyUI fills the motion between.</small></div>';
+  +'</div><small>Start only, or start + end — Visio/Studio Engine fills the motion between.</small></div>';
 
  /* camera + voices */
  var cam='<div class="sf-card"><h3>CAMERA CONTROLS</h3><div class="sf-cam">'
@@ -230,7 +230,7 @@ function flowHtml(){
   +'<button type="button" class="sf-btn go" id="sfSceneExport"'
   +(S.scene.length?'':' disabled')+'>EXPORT SCENE MANIFEST</button>'
   +'<button type="button" class="sf-btn" id="sfSceneClear">CLEAR SCENE</button></div>'
-  +'<small>Export = JSON manifest (clips, trims, dialogue, camera, ingredients) for OpenCut/render queue. '
+  +'<small>Export = JSON manifest (clips, trims, dialogue, camera, ingredients) for the Vision render queue. '
   +'Final MP4 only with a rendered-file receipt; publish still needs Anthony exact approval.</small></div>';
 
  h+='<div class="sf-grid">'+gen+chars+ing+cam+ext+'</div>'
@@ -270,7 +270,7 @@ function queueShot(label,extra,parent,agent,batchId){
    save();rerender();return v})
  .catch(function(){v.status='local_queued';v.pct=15;
    S.note=label+': Studio backend unreachable from this preview — version queued locally, '
-    +'no fake render claimed. Deploy + sign in to queue on ComfyUI.';
+    +'no fake render claimed. Deploy + sign in to queue on Studio Engine.';
    save();rerender();return v})}
 function latest(){return S.versions[S.versions.length-1]}
 
@@ -358,7 +358,7 @@ document.addEventListener('click',function(e){
    camera:{move:S.camera,angle:S.angle,lens:S.lens,speed:S.speed},
    dialogue:S.lines,clips:S.scene.map(function(c,i){return{order:i+1,label:c.label,
     version_id:c.id,status:c.status,trim_in:c.in,trim_out:c.out}}),
-   note:'Manifest for OpenCut/render queue. MP4 only with rendered-file receipt; publish needs Anthony exact approval.'};
+   note:'Manifest for the Vision render queue. MP4 only with rendered-file receipt; publish needs Anthony exact approval.'};
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}));
   a.download='vision-studio-scene-manifest.json';a.click();
@@ -397,7 +397,7 @@ document.addEventListener('change',function(e){
  if(el.dataset&&el.dataset.sfframeup&&el.files&&el.files[0]){
   var k=el.dataset.sfframeup,f=el.files[0];
   S.frames[k]={name:f.name,img:URL.createObjectURL(f)};S.mode='frames';
-  S.note=k+' frame set from upload (session preview; tower upload seats with ComfyUI gateway).';
+  S.note=k+' frame set from upload (session preview; tower upload seats with Studio Engine gateway).';
   save();rerender();return}
  if(el.dataset&&el.dataset.sftrim){var p=el.dataset.sftrim.split(':');
   var c=S.scene[+p[0]];if(c){c[p[1]]=Math.max(0,+el.value||0);

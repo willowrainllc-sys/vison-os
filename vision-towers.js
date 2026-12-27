@@ -27,7 +27,7 @@ document.addEventListener('click',function(e){
 },true);
 
 /* Real brand logos: embedded BrandLogos map (no favicon service, no external).
-   Colab/Azure/ComfyUI marks drawn as inline SVG (not in the embedded map);
+   Colab/Azure/Studio Engine marks drawn as inline SVG (not in the embedded map);
    Selena = crystal eye orb asset; gen-x = Ollama logo. */
 var MARKS={
  colab:'<svg viewBox="0 0 48 32" aria-hidden="true"><path fill="#E8710A" d="M13.5 3.2A12.8 12.8 0 0 0 4.6 25l4.3-4.3a6.7 6.7 0 0 1 0-9.5L4.6 6.9A12.8 12.8 0 0 1 13.5 3.2z"/><path fill="#F9AB00" d="M34.5 28.8A12.8 12.8 0 0 0 43.4 7l-4.3 4.3a6.7 6.7 0 0 1 0 9.5l4.3 4.3a12.8 12.8 0 0 1-8.9 3.7z"/><path fill="#E8710A" d="M30.6 3.2a12.8 12.8 0 0 1 8.9 3.7l-4.3 4.3a6.7 6.7 0 0 0-9.5 0l-3.1-5.4a12.8 12.8 0 0 1 8-2.6z"/><path fill="#F9AB00" d="M17.4 28.8a12.8 12.8 0 0 1-8.9-3.7l4.3-4.3a6.7 6.7 0 0 0 9.5 0l3.1 5.4a12.8 12.8 0 0 1-8 2.6z"/></svg>',
@@ -51,11 +51,11 @@ var NODES=[
  {id:'genx',lg:'ollama.com',ic:'🧠',name:'gen-x · Lenovo rig',x:50,y:47,core:true,c:'#22d3ee',st:'warn',stt:'9B EXACT · CPU',
   sub:'Ollama own-host · GPU unverified',
   detail:'The only verified own-host brain: eriktonon/deepseek-v4.1-flash-1017, 9B exact Q4_K_M on CPU. Not 763B/1214, no commercial fallback.',
-  spec:['Ollama 0.40.25','9B exact','CPU evidence','ComfyUI not running'],
+  spec:['Ollama 0.40.25','9B exact','CPU evidence','Studio Engine not running'],
   next:'SEAT: wake rig · sleep=Never · check-host GPU proof · permanent Tailscale Funnel gateway — never raw :8787 public.'},
  {id:'kaggle',lg:'kaggle.com',ic:'⚡',name:'Kaggle GPU',x:19,y:24,c:'#22d3ee',st:'warn',stt:'SEAT OWED',
   sub:'2× NVIDIA T4 · 16GB · 30 GPU-h/wk',
-  detail:'Free batch GPU lane for ComfyUI image/video chunks. 12h is a session ceiling, not a promise. Batch jobs only — never a public tunneled service.',
+  detail:'Free batch GPU lane for Studio Engine image/video chunks. 12h is a session ceiling, not a promise. Batch jobs only — never a public tunneled service.',
   spec:['2× T4 16GB','30 h/week','12h session max','batch only'],
   next:'SEAT: Anthony Kaggle account + phone verify, then notebook batch jobs.'},
  {id:'colab',ic:'🔥',name:'Colab free',x:81,y:24,c:'#ff7a18',st:'warn',stt:'SEAT OWED',
@@ -78,7 +78,7 @@ var NODES=[
   detail:'Control plane: GPU router, ffmpeg stitch, captions, receipts, self-cleansing. No GPU here and none claimed.',
   spec:['router 16/16','ffmpeg stitch','no GPU','receipts'],
   next:'Nothing owed — this tower is doing its job.'},
- {id:'comfy',ic:'🎬',name:'ComfyUI',x:64,y:84,c:'#8b3dff',st:'bad',stt:'NOT RUNNING',
+ {id:'comfy',ic:'🎬',name:'Studio Engine',x:64,y:84,c:'#8b3dff',st:'bad',stt:'NOT RUNNING',
   sub:'Wan 2.2 · FLUX Schnell · RealVisXL',
   detail:'Studio generation backend, wired in code, blocked on hardware: no GPU seated anywhere yet. Model picker + licenses ready, nothing downloaded.',
   spec:['Wan 2.2 A14B','FLUX Schnell','RealVisXL','AnimateDiff+IPAdapter'],
@@ -113,7 +113,7 @@ function towersHTML(p,slugs,PAGES){
   return '<line x1="50%" y1="47%" x2="'+n.x+'%" y2="'+n.y+'%" stroke="'+n.c+'" color="'+n.c+'" opacity="'+(n.far?0.35:0.8)+'"/>'}).join('');
  var gpu=[[{id:'kaggle',lg:'kaggle.com',name:'Kaggle'},'Kaggle 2×T4','16GB · 30 GPU-h/week · batch','#22d3ee',80,'SEAT OWED'],
   [{id:'colab',name:'Colab'},'Colab T4-class','~12h ceiling · chunk lane','#ff7a18',55,'SEAT OWED'],
-  [{id:'comfy',name:'ComfyUI'},'gen-x ComfyUI','GPU unverified · checkpoint owed','#8b3dff',18,'NOT RUNNING'],
+  [{id:'comfy',name:'Studio Engine'},'gen-x Studio Engine','GPU unverified · checkpoint owed','#8b3dff',18,'NOT RUNNING'],
   [{id:'nim',lg:'nvidia.com',name:'NVIDIA'},'NVIDIA NIM','explicit opt-in · never fallback','#b6ff2e',35,'EXPLICIT ONLY']]
   .map(function(g){return '<div class="tw3-gcard" style="--nc:'+g[3]+'">'+logoHTML(g[0],'tw3-logo gcard')+'<b>'+g[1]+'</b><small>'+g[2]+'</small>'
    +'<div class="tw3-vram"><i style="width:'+g[4]+'%"></i></div><small style="margin-top:7px;font-weight:900;letter-spacing:.12em">'+g[5]+'</small></div>'}).join('');
@@ -137,12 +137,12 @@ function towersHTML(p,slugs,PAGES){
   +nodes
   +'<div class="tw3-core"><div class="tw3-orbwrap"><i class="tw3-ring r-purple"></i><i class="tw3-ring r-magenta"></i>'
   +'<i class="tw3-ring r-teal"></i><i class="tw3-ring r-hi"></i><div class="tw3-orb" role="img" aria-label="Visio fuller eye orb"></div></div><div class="tw3-prism">'
-  +'<div class="tw3-slab">'+logoHTML({id:'ollama',lg:'ollama.com',name:'Ollama'},'tw3-logo slab')+' OLLAMA · 9B EXACT</div><div class="tw3-slab">'+logoHTML({id:'comfy',name:'ComfyUI'},'tw3-logo slab')+' COMFYUI SEAT</div>'
+  +'<div class="tw3-slab">'+logoHTML({id:'ollama',lg:'ollama.com',name:'Ollama'},'tw3-logo slab')+' OLLAMA · 9B EXACT</div><div class="tw3-slab">'+logoHTML({id:'comfy',name:'Studio Engine'},'tw3-logo slab')+' STUDIO ENGINE SEAT</div>'
   +'<div class="tw3-slab">'+logoHTML({id:'tailscale',lg:'tailscale.com',name:'Tailscale'},'tw3-logo slab')+' GATEWAY · FUNNEL OWED</div></div>'
   +'<h2>GEN-X</h2><p>LENOVO RIG · CPU LIVE · GPU UNVERIFIED</p><div class="tw3-shadow"></div></div>'
   +'<div class="tw3-detail min" id="tw3Detail">'+detailHTML(byId.genx)+'</div>'
   +'</div><div class="tw3-gpu">'+gpu+'</div>'
-  +'<div class="tw3-foot">How it runs: <b>Visio expands the prompt on gen-x</b> → GPU router splits batch/frame-chunks across Kaggle 2×T4 + Colab (+ gen-x ComfyUI if its GPU proves out) → stitch/captions on Selena VM/AWS → receipt logged. '
+  +'<div class="tw3-foot">How it runs: <b>Visio expands the prompt on gen-x</b> → GPU router splits batch/frame-chunks across Kaggle 2×T4 + Colab (+ gen-x Studio Engine if its GPU proves out) → stitch/captions on Selena VM/AWS → receipt logged. '
   +'Dashed beams = route owed, never fake-live. Permanent gateway is Tailscale Funnel / Cloudflare Tunnel with auth — raw :8787/:8188 never public.</div></div>'
   +'<div class="pv-card" style="margin-top:12px"><h3>ASSOCIATED PAGES →</h3><div class="pv-chips">'
   +p.a.map(function(a){return '<button class="pv-chip" data-page="'+a+'">'+esc(PAGES&&PAGES[a]?PAGES[a].t:a)+'</button>'}).join('')

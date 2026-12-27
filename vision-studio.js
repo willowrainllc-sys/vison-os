@@ -1,6 +1,6 @@
 /* VISION STUDIO — real editor (Anthony Dec 26).
    Preview monitor + media bin + timeline tracks + audio mixer + captions +
-   render queue + ComfyUI (honest blocked) + content calendar + publish gate.
+   render queue + Studio Engine (honest blocked) + content calendar + publish gate.
    Local edit state only: nothing renders/posts from this page without the
    pipeline + Anthony's exact approval. Panels move/resize (grip + corner),
    layout persists. Orb dead center + sidebar hard-coded, untouched. */
@@ -40,12 +40,12 @@ var PROJECTS=[
 var BIN_EXTRA=[
  {name:'Visio hero loop',meta:'login / public plate · live animated',cls:'posted',st:'IN USE',img:'/images/orb-globe.jpg'},
  {name:'YouTube queue — 10 drafts',meta:'Dec 24–Jan 3 · 0 approved',cls:'held',st:'HELD',img:'/images/content-pod.jpg'},
- {name:'ComfyUI generations',meta:'no checkpoint verified · GPU host owed',cls:'blocked',st:'BLOCKED',img:'/images/studio-thumb.jpg'}];
+ {name:'Studio Engine generations',meta:'no checkpoint verified · GPU host owed',cls:'blocked',st:'BLOCKED',img:'/images/studio-thumb.jpg'}];
 var JOBS=[
  {name:'Tier-0 Day 1 talking commercial',meta:'rendered · 38s 720×1280 · approved, posts 6:30pm CT',pct:100,cls:'sched',st:'DONE · SCHEDULED'},
  {name:'Tier-0 Day 2 commercial',meta:'script stage · real people talking · approval owed',pct:12,cls:'held',st:'PREP'},
  {name:'Christmas pack finals (7)',meta:'placeholder cuts · final media owed',pct:25,cls:'held',st:'HELD'},
- {name:'ComfyUI generation lane',meta:'blocked — GPU host + checkpoint proof owed',pct:0,cls:'blocked',st:'BLOCKED'}];
+ {name:'Studio Engine generation lane',meta:'blocked — GPU host + checkpoint proof owed',pct:0,cls:'blocked',st:'BLOCKED'}];
 var CAL=[['SAT 26','Day 1 posts 6:30pm CT',1],['SUN 27','Day 2 draft + approval',0],
  ['MON 28','Day 3 · championship workshop',0],['TUE 29','Day 4 · Q&A',0],
  ['WED 30','Day 5 · Kirchner check-back',0],['THU 31','Day 6',0],['FRI 1','Day 7',0],
@@ -150,7 +150,7 @@ function studioPage(p,slugs){
   +'<div class="st-tltools"><button type="button" class="st-btn" id="stExportSrt">EXPORT SRT</button>'
   +'<button type="button" class="st-btn" id="stExportProject">EXPORT PROJECT JSON</button>'
   +'<label class="st-btn">IMPORT MEDIA<input type="file" id="stImport" accept="video/*,image/*,audio/*" hidden></label></div>'
-  +'<small id="stImportNote">Local Vision Studio render: ffmpeg/OpenCut-style timeline, no Muse weekly generation.</small>');
+  +'<small id="stImportNote">Local Vision Studio render: Vision timeline, no Muse weekly generation.</small>');
 
  var render=panel('render','RENDER QUEUE',JOBS.map(function(j){
    return '<div class="st-job"><b>'+esc(j.name)+'</b> <span class="st-chip '+j.cls+'">'+esc(j.st)+'</span>'
@@ -160,21 +160,21 @@ function studioPage(p,slugs){
   +'<button type="button" class="st-btn hot" id="stQueueRender">QUEUE RENDER</button></div>'
   +'<small id="stRenderNote">Queueing is prep only — a job is DONE only with a rendered file receipt.</small>');
 
- var comfy=panel('comfy','VISIO → COMFYUI GENERATION',
+ var comfy=panel('comfy','VISIO → STUDIO ENGINE GENERATION',
   '<span class="st-chip blocked" id="stGenHealth">CHECKING ENGINE…</span>'
   +'<div class="st-comfy" style="margin-top:9px"><textarea id="stComfyPrompt" aria-label="Visio generation prompt" '
-  +'placeholder="Tell Visio what to create — image or video. Visio (own-host 9B) expands it, ComfyUI on our tower renders it…"></textarea></div>'
+  +'placeholder="Tell Visio what to create — image or video. Visio (own-host 9B) expands it, Studio Engine on our tower renders it…"></textarea></div>'
   +'<div class="st-tltools"><select id="stGenKind" aria-label="Generation kind" style="background:#171233;color:#f2eefc;border:1px solid #2a2145;border-radius:9px;padding:7px">'
   +'<option value="image">IMAGE</option><option value="video">VIDEO 9:16</option></select>'
-  +'<select id="stGenModel" aria-label="ComfyUI model" style="background:#171233;color:#f2eefc;border:1px solid #2a2145;border-radius:9px;padding:7px;max-width:100%">'
+  +'<select id="stGenModel" aria-label="Studio Engine model" style="background:#171233;color:#f2eefc;border:1px solid #2a2145;border-radius:9px;padding:7px;max-width:100%">'
   +'<option value="flux-schnell">FLUX Schnell · Apache · 8-16GB</option><option value="sdxl-realvis">RealVisXL SDXL · OpenRAIL++ · 8GB</option>'
   +'<option value="wan22-i2v">Wan 2.2 A14B video · Apache · 12-24GB</option><option value="wan22-5b">Wan 2.2 5B video · Apache · 8-12GB</option>'
   +'<option value="ltx-video">LTX-Video · rev-cap license · 8-16GB</option><option value="animatediff">AnimateDiff · Apache · 6-12GB</option></select>'
   +'<button type="button" class="st-btn hot" id="stGenQueue">QUEUE GENERATION</button>'
   +'<button type="button" class="st-btn" id="stComfySave">SAVE PROMPT</button></div>'
   +'<div id="stGenOut" style="margin-top:9px"></div>'
-  +'<div class="st-note"><small>Own system only: Visio LLM → ComfyUI gateway → receipt. No commercial fallback, no weekly limits. '
-  +'GPU not seated yet = honest local-render poster labeled NOT COMFYUI. ComfyUI GPL-3.0 · OpenCut MIT.</small></div>'
+  +'<div class="st-note"><small>Own system only: Visio LLM → Studio Engine gateway → receipt. No commercial fallback, no weekly limits. '
+  +'GPU not seated yet = honest local-render poster labeled NOT STUDIO ENGINE. Engine licenses + attribution: third-party notices (backend).</small></div>'
   +'<small id="stComfyNote"></small>');
 
  var calendar=panel('calendar','CONTENT CALENDAR · TIER-0',
@@ -270,7 +270,7 @@ document.addEventListener('click',function(e){
    pct:0,cls:'held',st:'QUEUED'});rerender();return}
  if(q('#stComfySave')){var ta=document.getElementById('stComfyPrompt'),nt=document.getElementById('stComfyNote');
   try{localStorage.setItem('visionStudioComfyPrompt',ta?ta.value:'')}catch(err){}
-  if(nt)nt.textContent='Prompt prep saved locally · generates nothing until ComfyUI seats.';
+  if(nt)nt.textContent='Prompt prep saved locally · generates nothing until Studio Engine seats.';
   return}
  if(q('#stGenQueue')){var ta2=document.getElementById('stComfyPrompt'),out=document.getElementById('stGenOut'),kind=(document.getElementById('stGenKind')||{}).value||'image';
   if(out)out.innerHTML='<small>Visio expanding prompt… queueing…</small>';
@@ -322,7 +322,7 @@ function wirePanels(){
  var ta=document.getElementById('stComfyPrompt');
  if(ta){try{ta.value=localStorage.getItem('visionStudioComfyPrompt')||''}catch(e){}}
  fetch('/api/status?studio=1&action=health').then(function(r){return r.json()}).then(function(j){var h=document.getElementById('stGenHealth');if(!h)return;
-  h.textContent=j.comfyui&&j.comfyui.ok?'COMFYUI LIVE · OWN TOWER':'GPU SEAT OWED · LOCAL RENDER FALLBACK';
+  h.textContent=j.comfyui&&j.comfyui.ok?'STUDIO ENGINE LIVE · OWN TOWER':'GPU SEAT OWED · LOCAL RENDER FALLBACK';
   h.className='st-chip '+(j.comfyui&&j.comfyui.ok?'sched':'blocked');}).catch(function(){});
  paint();
 }
