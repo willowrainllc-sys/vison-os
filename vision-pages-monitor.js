@@ -32,7 +32,7 @@ var TOWERS=[
  ['Firebase','Auth hub · no GPU · config seat owed','warn',38,84,74],
  ['Oracle','No VM / no A1 capacity','bad',8,16,78],
  ['Azure · Google','Quota 0 · billing suspended','bad',5,50,84],
- ['ComfyUI','Not running · GPU proof owed','bad',10,68,58]];
+ ['Studio Engine','Not running · GPU proof owed','bad',10,68,58]];
 function towersPage(p){
  var nodes=TOWERS.map(function(t){
   return '<div class="tw-node" style="left:'+t[4]+'%;top:'+t[5]+'%"><i class="'+t[2]+'"></i>'+esc(t[0].split(' ·')[0])+'</div>'}).join('');

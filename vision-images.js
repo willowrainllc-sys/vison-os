@@ -1,7 +1,7 @@
 /* VISION IMAGES (Anthony Dec 26) — same as their Images page, better:
    Trending / Templates / My images, real covers, describe-a-new-image bar.
    27 templates (anime, aerial, 80s, sketch, stickers, bobblehead, mini,
-   blueprint, comic, film, hyperreal + more) made from OUR Studio/ComfyUI
+   blueprint, comic, film, hyperreal + more) made from OUR Studio/Studio Engine
    system — FLUX Schnell / RealVisXL, Visio expands the prompt, no weekly
    limit, no commercial fallback. GPU seat owed = honest QUEUED receipt,
    no fake render. My images saves every queue + favorites persist; media
@@ -77,7 +77,7 @@ function card(x,mine){
   '<div class="vi-name">'+esc(x.t)+'</div></article>'}
 function grid(){
  if(S.tab==='mine'){
-  if(!S.mine.length)return '<div class="vi-empty">No images yet — describe one below, Visio makes it on our ComfyUI.</div>';
+  if(!S.mine.length)return '<div class="vi-empty">No images yet — describe one below, Visio makes it on our Studio Engine.</div>';
   return '<div class="vi-grid">'+S.mine.map(function(x){return card(x,true)}).join('')+'</div>'}
  var xs=S.tab==='trending'?T.filter(function(x){return x.hot}).concat(
    T.filter(function(x){return !x.hot}).slice(0,5)):T;
@@ -86,7 +86,7 @@ function render(el){
  el.className=S.min?'min':'';
  el.innerHTML=
  '<div class="vi-head"><div class="vi-orb"></div><h2>Images <b>· Visio Studio</b></h2>'+
- '<span class="vi-pill">OUR COMFYUI · NO WEEKLY LIMIT</span>'+
+ '<span class="vi-pill">OUR STUDIO ENGINE · NO WEEKLY LIMIT</span>'+
  '<span class="vi-pill warn">GPU SEAT OWED · QUEUES HONEST</span>'+
  '<button class="vi-min" id="viMin">'+(S.min?'▢ Expand':'– Minimize')+'</button></div>'+
  '<div class="vi-body"><div class="vi-tabs">'+
@@ -100,7 +100,7 @@ function render(el){
  '<select class="vi-sel" id="viAspect"><option>1:1</option><option>9:16</option><option>16:9</option><option>4:5</option></select>'+
  '<button class="vi-think'+(S.think?' on':'')+'" id="viThink" title="Visio expands your prompt first">◐ Think</button>'+
  '<button class="vi-mic" id="viMic" title="Hey Visio voice">🎙</button>'+
- '<button id="viGo" title="Generate on our ComfyUI">↑</button></div>'+
+ '<button id="viGo" title="Generate on our Studio Engine">↑</button></div>'+
  '<div class="vi-log">'+S.log.slice(-4).map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'</div></div>';
  wire(el)}
 function arm(el,x,mode){
@@ -121,7 +121,7 @@ function generate(el){
   h:aspect==='9:16'?1.6:aspect==='16:9'?.7:1.15,model:model,at:Date.now(),state:'queued'};
  S.mine.unshift(item);S.tab='mine';
  logLine('Queued "'+item.t+'" · '+model+' · '+aspect+
-  (S.think?' · Visio Think expands prompt':'')+' — sending to our ComfyUI…');
+  (S.think?' · Visio Think expands prompt':'')+' — sending to our Studio Engine…');
  render(el);
  fetch('/api/status?studio=1&action=queue',{method:'POST',
   headers:{'content-type':'application/json'},

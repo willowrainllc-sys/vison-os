@@ -3,8 +3,7 @@
    search, grid/list, New. Everything Studio makes lands here. Auto-clear:
    media clears after the period the user picks (24h default, self-cleansing
    hourly job server-side) to save room/storage — Favorites/Keep pin exempt,
-   receipts/metadata kept. Generator compete strip: our ComfyUI models vs
-   Krea/Seedance honest — remake/variation queues on OUR system, GPU seat
+   receipts/metadata kept. Generator compete strip: our Studio Engine models, honest — remake/variation queues on OUR system, GPU seat
    owed = honest receipt, no fake render. Mounts Content page; Overview/
    sidebar/orb untouched. Nothing posts without Anthony exact approval. */
 (function(){
@@ -143,15 +142,15 @@ function html(){
  +body
  +'<div class="lb-compete"><h3>⚔ Studio generator — built to compete</h3>'
  +'<div style="font-size:13px;color:#e6efd6">Their generator made your '
- +'library above. Ours makes the same grade from <b>our ComfyUI system</b> '
+ +'library above. Ours makes the same grade from <b>our Studio Engine system</b> '
  +'— no weekly limit, no per-render bill, presets/templates/remakes all '
  +'from Studio. Honest: GPU seat owed, so Generate queues with a receipt '
  +'today and renders the moment the tower seats — no fake render.</div>'
  +'<div class="lb-vs">'
- +'<div><b>OURS · Wan 2.2 A14B</b><br>Best video, own GPU, references + camera + audio lane. vs Seedance 2.6: same job, $0/render.</div>'
+ +'<div><b>OURS · Wan 2.2 A14B</b><br>Best video, own GPU, references + camera + audio lane. same job as metered vendor video, $0/render.</div>'
  +'<div><b>OURS · FLUX Schnell + RealVisXL</b><br>Flyers, logos, product ads, photo/control. Text-heavy ads get a type pass so phone numbers stay exact.</div>'
  +'<div><b>OURS · Templates + Presets</b><br>Swap Performer/Car/Dancer/Pets, trending presets — every cover in this Library is remakeable in one tap.</div>'
- +'<div><b>THEIRS · Krea / Seedance</b><br>Pretty, fast — and metered, capped, theirs. We copy the grade, keep the library + storage ours.</div>'
+ +'<div><b>METERED VENDOR APPS</b><br>Pretty, fast — and metered, capped, theirs. We copy the grade, keep the library + storage ours.</div>'
  +'</div><div class="row" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">'
  +'<button class="lb-btn lime" data-lbgo="studio">Open Studio generator</button>'
  +'<button class="lb-btn" id="lbBench">Queue compete benchmark</button></div>'
@@ -189,7 +188,7 @@ function mount(){var pv=document.getElementById('pageView');if(!pv)return;
  var host=pv.querySelector('.pv-card')||pv;
  host.insertAdjacentHTML('beforebegin',html())}
 function queueStudio(prompt,kind,label){
- logLine(label+' queued on our ComfyUI system — GPU seat owed, honest receipt, no fake render');
+ logLine(label+' queued on our Studio Engine system — GPU seat owed, honest receipt, no fake render');
  mount();
  try{fetch('/api/status?studio=1&action=queue',{method:'POST',
   headers:{'content-type':'application/json'},
@@ -213,7 +212,7 @@ document.addEventListener('click',function(e){
  if(q('#lbNew')){queueStudio('New Library design from Studio templates',
   'image','New design');return}
  if(q('#lbClear')){clearExpired(true);mount();return}
- if(q('#lbBench')){queueStudio('Compete benchmark: same prompt, Wan 2.2 vs Seedance grade, POV trader 5s 16:9',
+ if(q('#lbBench')){queueStudio('Compete benchmark: same prompt, Wan 2.2 vendor-grade benchmark, POV trader 5s 16:9',
   'video','Benchmark');return}
  if(el=q('[data-lbgo]')){if(window.__visionFlow)
   window.__visionFlow.openPage(el.dataset.lbgo);return}

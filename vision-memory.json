@@ -67,6 +67,14 @@
   {
    "topic": "ram",
    "fact": "RAM guard: monitor, shed/queue heavy jobs, offload to towers/team, alert only if blocked."
+  },
+  {
+   "topic": "storage-clean",
+   "fact": "Storage clean 2026-12-26: disk 8% used (not full), RAM pressure is the full part. Archived 177 reports + 58 memory files to brains-archive-2026-12-26, deleted 7291 old media files >24h from Dec24/25 project dirs freeing 224MB plus pip cache. EYI, user uploads, goals, approved/posted media untouched."
+  },
+  {
+   "topic": "ram-offload",
+   "fact": "2026-12-26 RAM audit: Selena VM disk 8% used, no stale heavy lanes in-cell; state archived to brains-archive + Vision memory bridge. RAM pressure is host/cell-shared, not local processes. Heavy parallel headless lanes throttled; towers/Khoj seat owed for true offload."
   }
  ]
 }
