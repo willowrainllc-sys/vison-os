@@ -31,7 +31,9 @@ body.vision-page-open #vgPopup,
 body.vision-page-open #teamTerm:not(.open){display:none!important}
 
 /* wake + help pills: attached inside the sidebar column, in flow */
-.side #visionWakePill,.side #vgToggle{position:static!important;display:block!important;
+.side #visionWakePill{position:sticky!important;bottom:52px!important;z-index:5}
+.side #vgToggle{position:sticky!important;bottom:6px!important;z-index:5}
+.side #visionWakePill,.side #vgToggle{display:block!important;
  width:100%!important;max-width:none!important;margin:8px 0 0!important;
  white-space:normal!important;text-align:center}
 body.side-collapsed .side #visionWakePill,body.side-collapsed .side #vgToggle{
