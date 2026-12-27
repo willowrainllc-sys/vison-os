@@ -90,6 +90,10 @@
  ],
  "rewrites": [
   {
+   "source": "/api/notify",
+   "destination": "/api/status?notify=1"
+  },
+  {
    "source": "/api/auth/google/callback",
    "destination": "/api/owner-login?action=auth-google-callback"
   },

@@ -116,6 +116,12 @@ async function liveHandler(req,res){
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('studio')==='1') return require('./_lib/studio-gen').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('brain')==='khoj') return require('./_lib/khoj').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('brain')==='vision') return require('./_lib/brain').handler(req,res);
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('manus')==='1') return require('./_lib/manus').handler(req,res);
+  // Notify merged here 2026-12-26 hourly fix: 12 api routes + middleware = 13 > Hobby 12.
+  // /api/notify rewrites to /api/status?notify=1 (action param preserved); POST subscribe included.
+  if (new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('notify')==='1') return require('./_lib/notify').handle(req,res);
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'GET only' });
   const _news=new URL(req.url,'https://vision.anthonyasi.com').searchParams.get('news');
   if (_news==='1') return newsHandler(req,res);
