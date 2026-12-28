@@ -45,7 +45,7 @@ var WALLETS=[
  ['rainbow','Rainbow','EVM'],['walletconnect','WalletConnect','QR · seat owed'],['bank','Bank wallet','Plaid / Stripe · seat owed']];
 var STARTER=[
  ['google','Google sign-in','identity'],['github','GitHub sign-in','willow / your account'],
- ['phone','Firebase phone code','6-digit SMS'],['phantom','Phantom wallet','Solana / pump.fun'],
+['phantom','Phantom wallet','Solana / pump.fun'],
  ['cashapp','Cash App','$cashtag payout'],['bank','Bank (Plaid/Stripe)','payouts · seat owed'],
  ['youtube','YouTube','post shorts'],['tiktok','TikTok','post shorts'],
  ['instagram','Instagram','reels'],['facebook','Facebook','reels']];

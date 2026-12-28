@@ -56,4 +56,4 @@ function requireOwner(req,res){
   res.status(401).json({ok:false,executed:false,error:'owner_sign_in_required',next_step:'Vision owner sign-in at /owner. Public chat on the home page does not enter the owner system.'});
   return false;
 }
-module.exports={isOwner,requireOwner,issueCookie,clearCookie,ownerSid,verifyCookie,eq,keyMaterial};
+module.exports={isOwner,requireOwner,issueCookie,clearCookie,ownerSid,verifyCookie,cookieValue,eq,keyMaterial};

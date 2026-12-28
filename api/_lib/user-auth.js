@@ -1,5 +1,7 @@
-// Vision USER login — Google / GitHub / Firebase phone 6-digit (2026-12-26).
-// Phone verify is Firebase Auth only (Anthony direction).
+// Vision USER login — Google / GitHub only + owner passcode (2026-12-27).
+// Phone auth REMOVED (Anthony direction 2026-12-27): no phone form, no SMS
+// code, phone ID tokens rejected. Firebase, if seated, is only an alternate
+// Google/GitHub popup transport when direct OAuth env is not seated.
 // Separate from Anthony's owner deck (/owner, vision_owner cookie) and from
 // the Muse MCP connector (/api/connector/mcp): a user session NEVER opens
 // /command, /mobile, /api/team, or connector writes. Fail-closed: any
@@ -65,9 +67,8 @@ function safeNext(n) {
 // One login same for everyone (Anthony 2026-12-26): routing is by verified
 // identity only. Owner identity -> his deck; everyone else -> their own
 // separate workspace, never his deck/team/connectors/data.
-async function issueLogin(req, user, phone, deviceRaw) {
-  const owner = !!ownerLib.keyMaterial() &&
-    ((phone && isOwnerIdentity(null, phone)) || isOwnerIdentity(user));
+async function issueLogin(req, user, deviceRaw) {
+  const owner = !!ownerLib.keyMaterial() && isOwnerIdentity(user);
   const record = await sessions.createSession({
     user, role: owner ? 'owner' : 'user',
     deviceRaw: deviceRaw || cookie(req, 'vision_device'),
@@ -77,24 +78,22 @@ async function issueLogin(req, user, phone, deviceRaw) {
   return { record, cookies, owner, next: owner ? '/command' : '/workspace' };
 }
 // Owner sign-in (2026-12-26): Anthony logs into his own deck with the same
-// Google / GitHub / Firebase phone buttons as regular users — no passcode he never
+// Google / GitHub buttons as regular users — owner passcode is Anthony-only.
 // created. Owner access is granted ONLY when the verified identity matches
 // an allowlist seated in env (values never in code/chat):
 //   VISION_OWNER_EMAILS          comma list, Google/GitHub verified email
 //   VISION_OWNER_GITHUB_LOGINS   comma list, GitHub login
-//   VISION_OWNER_PHONES          comma list, E.164 e.g. +13145550100
 // Empty allowlist = nobody is owner via login (fail closed). A non-owner
 // identity still gets a normal user session and never enters the deck.
 const envList = name => String(process.env[name] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
 function ownerAllowlist() {
   // Defaults (verified Willow Gmail + GitHub willowrainllc-sys) merged with env.
-  const a = teamWire.ownerAllowlist(process.env);
-  return { ...a, phones: a.phones.map(x => normalizePhone(x)).filter(Boolean) };
+  return teamWire.ownerAllowlist(process.env);
 }
-function isOwnerIdentity(user, phone) {
+function isOwnerIdentity(user) {
   // Email counts ONLY when emailVerified === true (unverified/public GitHub
   // profile email never opens the deck). See team-wire.js.
-  return teamWire.isOwnerIdentity(user, phone ? normalizePhone(phone) : null, process.env);
+  return teamWire.isOwnerIdentity(user, process.env);
 }
 function safeOwnerNext(n) {
   const ok = ['/command', '/mobile', '/flow'];
@@ -118,20 +117,46 @@ function providers() {
   const fb = firebaseSeated();
   const gDirect = !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
   const ghDirect = !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET);
+  // Legacy booleans = a route exists to ATTEMPT sign-in. They never prove
+  // the Firebase Console provider is enabled: config seated in env cannot
+  // see Console toggles or authorized domains. That
+  // truth lives in provider_detail below — no fake "seated/working" claim.
   return {
-    // Unified Firebase Auth seats Google + GitHub + phone with one config;
-    // direct OAuth env remains a fallback route.
     google: gDirect || fb,
     github: ghDirect || fb,
     google_mode: gDirect ? 'direct' : (fb ? 'firebase' : null),
     github_mode: ghDirect ? 'direct' : (fb ? 'firebase' : null),
-    phone: fb,
+    phone: false, // phone auth removed 2026-12-27 — never re-enable here
+    phone_auth: 'removed',
     firebase: fb,
     session: !!secret()
   };
 }
-// In-memory rate limits (warm instance). Firebase enforces its own SMS
-// send/check limits server-side; OAuth state is single-use signed cookie.
+function providerDetail() {
+  const p = providers();
+  const fb = p.firebase;
+  const detail = (routeReady, mode, directEnv) => ({
+    route_ready: !!routeReady,
+    mode: mode || null,
+    config_seated: mode === 'direct' ? true : fb,
+    console_enablement: mode === 'direct' ? 'direct_oauth_env_seated'
+      : fb ? 'unverified_until_first_successful_signin' : 'not_seated',
+    next_step: routeReady
+      ? (mode === 'firebase'
+        ? 'Config seated. Provider must also be enabled in Firebase Console; first successful sign-in is the proof. Owner passcode at /owner works regardless.'
+        : 'Direct OAuth env seated; register the exact callback URI with the provider.')
+      : 'Fastest everyone-login: seat ' + directEnv + ' in Vercel env (direct OAuth, free, no Firebase needed) + register the exact /api/auth callback, redeploy. Or FIREBASE_* + Console enable Google/GitHub. Phone auth is removed. Values never in chat. Owner passcode at /owner works now (owner only).'
+  });
+  return {
+    google: detail(p.google, p.google_mode, 'GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET'),
+    github: detail(p.github, p.github_mode, 'GITHUB_CLIENT_ID/GITHUB_CLIENT_SECRET'),
+    phone_auth: 'removed',
+    methods: ['google', 'github', 'owner-passcode'],
+    firebase_config_seated: fb,
+    session_secret_seated: p.session
+  };
+}
+// In-memory rate limits (warm instance). OAuth state is single-use signed cookie.
 const g = globalThis; if (!g.__visionAuthRate) g.__visionAuthRate = new Map();
 function rateLimited(key, max, windowMs) {
   const now = Date.now();
@@ -142,12 +167,6 @@ function rateLimited(key, max, windowMs) {
   return false;
 }
 const clientIp = req => String((req.headers && (req.headers['x-forwarded-for'] || '')) || '').split(',')[0].trim() || 'unknown';
-function normalizePhone(raw) {
-  let p = String(raw || '').replace(/[\s().-]/g, '');
-  if (/^\d{10}$/.test(p)) p = '+1' + p;
-  else if (/^1\d{10}$/.test(p)) p = '+' + p;
-  return /^\+[1-9]\d{7,14}$/.test(p) ? p : null;
-}
 async function fetchJson(url, opts) {
   const r = await fetch(url, { ...opts, signal: AbortSignal.timeout(10000) });
   const j = await r.json().catch(() => ({}));
@@ -180,6 +199,7 @@ async function verifyGoogleIdToken(idToken, nonce) {
   if (!['accounts.google.com', 'https://accounts.google.com'].includes(payload.iss)) return null;
   if (payload.aud !== process.env.GOOGLE_CLIENT_ID) return null;
   if (!payload.exp || Date.now() / 1000 > payload.exp) return null;
+  if (payload.iat && payload.iat > Date.now() / 1000 + 300) return null;
   if (nonce && payload.nonce !== nonce) return null;
   if (payload.email_verified !== true && payload.email_verified !== 'true') return null;
   if (!payload.sub) return null;
@@ -201,15 +221,24 @@ function body(req) {
   return b || {};
 }
 function csrfOk(req) {
-  // Custom header cannot be set by a cross-site form; Origin checked if sent.
+  // Custom header cannot be set by a cross-site form; Origin checked if sent
+  // against the public base OR this deployment's own Host (preview domains).
   if ((req.headers && req.headers['x-vision-auth']) !== '1') return false;
   const origin = req.headers && req.headers.origin;
-  return !origin || origin === BASE();
+  if (!origin) return true;
+  if (origin === BASE()) return true;
+  try { return new URL(origin).host === String((req.headers && req.headers.host) || ''); }
+  catch { return false; }
 }
 function startOAuth(req, res, provider, next, intent) {
   const p = providers();
   if (!p.session) return json(res, 503, { ok: false, error: 'session_secret_not_seated', next_step: 'Seat VISION_USER_SESSION_SECRET in Vercel env (never in chat), redeploy, then sign in.' });
-  if (!p[provider]) return json(res, 503, { ok: false, error: provider + '_not_seated', next_step: 'Seat the ' + provider + ' OAuth client id/secret in Vercel env (never in chat), register redirect ' + BASE() + '/api/auth/' + provider + '/callback, redeploy.' });
+  if (!p[provider]) return json(res, 503, { ok: false, error: provider + '_not_seated', next_step: 'Seat the ' + provider + ' OAuth client id/secret in Vercel env (never in chat), register redirect ' + BASE() + '/api/auth/' + provider + '/callback, redeploy. Owner passcode at /owner works now.' });
+  // Firebase mode has no direct OAuth client: this GET route cannot start
+  // it (client_id would be empty). Fail closed to the login page, where the
+  // Firebase popup runs, instead of redirecting to a broken provider URL.
+  if (p[provider + '_mode'] !== 'direct') return json(res, 503, { ok: false, error: provider + '_firebase_mode',
+    next_step: provider + ' sign-in runs through Firebase on /login (or /owner). Direct OAuth env is not seated.' });
   const state = b64u(crypto.randomBytes(24));
   const verifier = b64u(crypto.randomBytes(32));
   const challenge = b64u(crypto.createHash('sha256').update(verifier).digest());
@@ -275,11 +304,10 @@ async function oauthCallback(req, res, provider, q) {
     return redirect(res, dest, [...issued.cookies, clearCookie('vision_auth_state')]);
   } catch { return fail(provider); }
 }
-// Firebase phone sign-in: browser runs reCAPTCHA + signInWithPhoneNumber +
-// 6-digit confirm with the Firebase JS SDK, then posts the Firebase ID token
-// here. Server verifies RS256 signature against Google securetoken JWKS,
-// issuer/audience/expiry, and the phone_number claim before issuing any
-// Vision session/owner cookie. No SMS is sent by this server.
+// Firebase Google/GitHub popup sign-in (alternate transport only): browser
+// posts the Firebase ID token here. Server verifies RS256 signature against
+// Google securetoken JWKS + issuer/audience/expiry before issuing any Vision
+// session/owner cookie. Phone-provider tokens are rejected below.
 let fbJwksCache = { at: 0, keys: [] };
 async function verifyFirebaseIdToken(idToken) {
   const projectId = firebaseConfig().projectId;
@@ -308,33 +336,33 @@ async function verifyFirebaseIdToken(idToken) {
   if (payload.iss !== 'https://securetoken.google.com/' + projectId) return null;
   if (payload.aud !== projectId) return null;
   if (!payload.exp || Date.now() / 1000 > payload.exp) return null;
+  if (payload.iat && payload.iat > Date.now() / 1000 + 300) return null;
+  if (payload.auth_time && payload.auth_time > Date.now() / 1000 + 300) return null;
   if (!payload.sub) return null;
   const signInProvider = payload.firebase && payload.firebase.sign_in_provider;
-  if (!['phone', 'google.com', 'github.com'].includes(signInProvider)) return null;
-  if (signInProvider === 'phone' && !payload.phone_number) return null;
+  if (!['google.com', 'github.com'].includes(signInProvider)) return null; // phone tokens rejected
   return payload;
 }
 async function firebaseVerify(req, res) {
   const p = providers();
   if (!p.session) return json(res, 503, { ok: false, error: 'session_secret_not_seated' });
   if (!p.firebase) return json(res, 503, { ok: false, error: 'firebase_not_seated',
-    next_step: 'Seat FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID and FIREBASE_APP_ID in Vercel env (never in chat), enable Phone provider + authorized domain vision.anthonyasi.com in Firebase Console, redeploy.' });
+    next_step: 'Seat direct GOOGLE_/GITHUB_ OAuth env (preferred) or FIREBASE_* web config + enable Google/GitHub + authorized domain vision.anthonyasi.com in Firebase Console, redeploy. Phone auth is removed.' });
   const b = body(req);
   if (rateLimited('firebase-verify:' + clientIp(req), 20, 600000))
     return json(res, 429, { ok: false, error: 'too_many_attempts', hint: 'Wait a few minutes, then try again.' });
   const claims = await verifyFirebaseIdToken(String(b.idToken || ''));
-  if (!claims) return json(res, 401, { ok: false, error: 'firebase_token_not_accepted', hint: 'That Firebase sign-in did not verify — request a new code.' });
-  const phone = claims.phone_number ? normalizePhone(claims.phone_number) : null;
+  if (!claims) return json(res, 401, { ok: false, error: 'firebase_token_not_accepted', hint: 'That sign-in did not verify — try Google or GitHub again.' });
   const sp = claims.firebase && claims.firebase.sign_in_provider;
   const ghIds = claims.firebase && claims.firebase.identities && claims.firebase.identities['github.com'];
-  const provider = sp === 'google.com' ? 'google' : sp === 'github.com' ? 'github' : 'firebase-phone';
+  const provider = sp === 'google.com' ? 'google' : 'github';
   const user = { sub: 'firebase:' + claims.sub, provider,
     email: claims.email || null,
     emailVerified: claims.email_verified === true || claims.email_verified === 'true',
     githubId: Array.isArray(ghIds) && ghIds.length ? String(ghIds[0]) : null,
-    name: claims.name || claims.email || (phone ? '•••' + phone.slice(-4) : 'Vision user'),
+    name: claims.name || claims.email || 'Vision user',
     avatar: claims.picture || null };
-  const issued = await issueLogin(req, user, phone, b.deviceId);
+  const issued = await issueLogin(req, user, b.deviceId);
   return json(res, 200, { ok: true, owner: issued.owner, role: issued.record.role,
     next: issued.owner ? safeOwnerNext(b.next) : '/workspace',
     session: { durable: sessions.durable(), store: sessions.storeKind() },
@@ -348,12 +376,27 @@ module.exports = async (req, res) => {
   try {
     if (req.method === 'GET' && action === 'status') {
       const a = ownerAllowlist();
-      return json(res, 200, { ok: true, providers: providers(),
+      const pv = providers();
+      return json(res, 200, { ok: true, providers: pv,
+        everyone: { login_route: '/login', workspace_route: '/workspace',
+          owner_route: '/command', owner_login_route: '/owner',
+          google: pv.google, github: pv.github, phone: false, phone_auth: 'removed',
+          methods: ['google', 'github', 'owner-passcode'],
+          google_mode: pv.google_mode, github_mode: pv.github_mode,
+          any_provider_ready: !!(pv.google || pv.github),
+          passcode_owner_only: true,
+          routing: 'verified owner identity -> /command; everyone else -> own /workspace, never owner deck' },
+        provider_detail: providerDetail(),
         sessions: { durable: sessions.durable(), store: sessions.storeKind(),
-          stay_logged_in: 'until logout (1-year sliding, revocable)' },
+          stay_logged_in: 'until logout (1-year sliding, revocable)',
+          cookie: 'vision_session HttpOnly Secure SameSite=Lax; owner adds vision_owner (same flags)' },
         owner: { emails_seated: a.emails.length > 0, github_logins_seated: a.githubLogins.length > 0,
-          phones_seated: a.phones.length > 0, github_ids_seated: a.githubIds.length > 0,
-          owner_key_seated: !!ownerLib.keyMaterial() } });
+          github_ids_seated: a.githubIds.length > 0,
+          owner_key_seated: !!ownerLib.keyMaterial(),
+          passcode_seated: !!process.env.VISION_OWNER_PASSCODE,
+          passcode_route: '/api/owner-login',
+          owner_login_route: '/owner', login_route: '/login' },
+        checked_at: new Date().toISOString() });
     }
     if (req.method === 'GET' && action === 'firebase-config') {
       if (!firebaseSeated()) return json(res, 503, { ok: false, error: 'firebase_not_seated' });
@@ -400,8 +443,8 @@ module.exports = async (req, res) => {
       return startOAuth(req, res, action, q.next, q.intent);
     if (req.method === 'GET' && (action === 'google-callback' || action === 'github-callback'))
       return oauthCallback(req, res, action.replace('-callback', ''), q);
-    if (action === 'sms-send' || action === 'sms-verify')
-      return json(res, 410, { ok: false, error: 'phone_verify_moved_to_firebase', hint: 'Phone sign-in uses Firebase Auth now.' });
+    if (['sms-send', 'sms-verify', 'phone', 'phone-verify'].includes(action))
+      return json(res, 410, { ok: false, error: 'phone_auth_removed', hint: 'Phone sign-in was removed. Use Google, GitHub, or the owner passcode.' });
     if (req.method === 'POST' &&
         ['firebase-verify', 'logout', 'logout-all', 'revoke-session', 'workspace-data'].includes(action)) {
       if (!csrfOk(req)) return json(res, 403, { ok: false, error: 'csrf_check_failed' });
@@ -435,4 +478,4 @@ module.exports = async (req, res) => {
     return json(res, 500, { ok: false, error: 'auth_unavailable' });
   }
 };
-module.exports._test = { normalizePhone, safeNext, safeOwnerNext, sign, verify, providers, sessionCookie, isOwnerIdentity, ownerAllowlist, firebaseSeated, verifyFirebaseIdToken, issueLogin, sessions };
+module.exports._test = { safeNext, safeOwnerNext, sign, verify, providers, providerDetail, csrfOk, sessionCookie, isOwnerIdentity, ownerAllowlist, firebaseSeated, verifyFirebaseIdToken, issueLogin, sessions };

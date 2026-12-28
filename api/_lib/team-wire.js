@@ -1,7 +1,7 @@
 // Team VPN + GitHub sign-in shared wire — all 4 apps (2026-12-26).
 // Vision (CJS) copy lives at site/api/_lib/team-wire.js; big-three use team-wire.ts.
 // Rules: owner = verified Willow Gmail OR GitHub login willowrainllc-sys OR
-// seated owner GitHub numeric id / phone. Unverified email NEVER owner.
+// seated owner GitHub numeric id. Phone auth removed. Unverified email NEVER owner.
 // Everyone else = separate per-app session/workspace. No IPs, no secrets here.
 'use strict';
 
@@ -29,15 +29,13 @@ function ownerAllowlist(env = process.env) {
     emails: [...new Set([...OWNER_EMAILS_DEFAULT, ...envList(env, 'VISION_OWNER_EMAILS'), ...envList(env, 'OWNER_EMAILS')])],
     githubLogins: [...new Set([...OWNER_GITHUB_LOGINS_DEFAULT, ...envList(env, 'VISION_OWNER_GITHUB_LOGINS'), ...envList(env, 'OWNER_GITHUB_LOGINS')])],
     githubIds: [...envList(env, 'VISION_OWNER_GITHUB_IDS'), ...envList(env, 'OWNER_GITHUB_IDS')],
-    phones: [...envList(env, 'VISION_OWNER_PHONES'), ...envList(env, 'OWNER_PHONES')],
   };
 }
 
-// user: {provider:'google'|'github'|'firebase-phone', email, emailVerified, login, githubId}
-// phone: normalized E.164 or null. Email counts ONLY when emailVerified === true.
-function isOwnerIdentity(user, phone, env = process.env) {
+// user: {provider:'google'|'github', email, emailVerified, login, githubId}
+// Email counts ONLY when emailVerified === true. Phone identity never counts.
+function isOwnerIdentity(user, env = process.env) {
   const a = ownerAllowlist(env);
-  if (phone) return a.phones.includes(String(phone).trim());
   if (!user) return false;
   if (user.email && user.emailVerified === true && a.emails.includes(String(user.email).toLowerCase())) return true;
   if (user.provider === 'github' && user.login && a.githubLogins.includes(String(user.login).toLowerCase())) return true;

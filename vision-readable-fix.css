@@ -1,0 +1,232 @@
+/* VISION READABLE + UNSHRUNK FIX 2026-12-27 — Anthony: dark theme text
+   unreadable, words should be white to offset the dark; main page shrunk.
+   Root causes: (1) deck body[data-mode=day] dark text vars (#0a0f1c)
+   colliding with late-loaded dark-glass cards (vision-ours/widget-bg),
+   purple/dim secondary text on onyx; (2) fixed 404px+628px mid columns
+   at every width >=1024px (g-theme + overview-grid) crushing the centre
+   orb column to ~180px at 1440px, worse with saved px tracks.
+   Loaded LAST. Night = white/off-white text on onyx. Day = dark text on
+   ultra-white cards. Layout fluid; board resize var honoured >1750px. */
+
+/* ---------- NIGHT: white text, readable secondary ---------- */
+body[data-mode="night"]{
+  --g-text:#ffffff;--g-soft:#eef1f8;--dim:#cdd6e6;--lime:#d8ff3d;--lime2:#7df3ff;
+  --g-pri:#c9a8ff;--g-sec:#22d3ee;--g-bg:#050607;--g-card:#0b0d12;--g-card2:#07080c;
+  --panel:rgba(8,9,13,.96);--line:rgba(216,255,61,.45);--line2:rgba(247,248,242,.20);
+  color:#ffffff!important;background:#050607!important}
+body[data-mode="night"] .side{background:#07080c!important;color:#fff!important}
+body[data-mode="night"] .card,body[data-mode="night"] .box,body[data-mode="night"] .tile,
+body[data-mode="night"] .pv-card,body[data-mode="night"] .hy-person,body[data-mode="night"] .hy-kpi,
+body[data-mode="night"] .roster-card,body[data-mode="night"] .flow-node,body[data-mode="night"] .mini{
+  color:#ffffff!important}
+body[data-mode="night"] h1,body[data-mode="night"] h2,body[data-mode="night"] h3,
+body[data-mode="night"] h4,body[data-mode="night"] b,body[data-mode="night"] strong,
+body[data-mode="night"] .row b,body[data-mode="night"] .task b,body[data-mode="night"] .li,
+body[data-mode="night"] .crumb b,body[data-mode="night"] .clock b,body[data-mode="night"] .logo b,
+body[data-mode="night"] .pv-head h1,body[data-mode="night"] .hy-person b,
+body[data-mode="night"] .roster-card b,body[data-mode="night"] .flow-node b,
+body[data-mode="night"] .vt-kpi b,body[data-mode="night"] .vt-detail b{color:#ffffff!important}
+body[data-mode="night"] p,body[data-mode="night"] li,body[data-mode="night"] small,
+body[data-mode="night"] .row small,body[data-mode="night"] .task small,body[data-mode="night"] .li small,
+body[data-mode="night"] .pv-card p,body[data-mode="night"] .pv-card li,body[data-mode="night"] .pv-crumb,
+body[data-mode="night"] .crumb,body[data-mode="night"] .clock,body[data-mode="night"] .ver,
+body[data-mode="night"] .lvl,body[data-mode="night"] .cmdr,body[data-mode="night"] .cmdr small,
+body[data-mode="night"] .logo small,body[data-mode="night"] .tag,body[data-mode="night"] .hero p,
+body[data-mode="night"] .stats span,body[data-mode="night"] .tile span,body[data-mode="night"] .box span,
+body[data-mode="night"] .hy-person small,body[data-mode="night"] .roster-card small,
+body[data-mode="night"] .flow-node small,body[data-mode="night"] .hy-kpi span,
+body[data-mode="night"] .hy-headlines small,body[data-mode="night"] .vt-dim,body[data-mode="night"] .vt-src,
+body[data-mode="night"] .sessRow,body[data-mode="night"] .sessionPane small,body[data-mode="night"] .mini p,
+body[data-mode="night"] .mini small,body[data-mode="night"] .brainGraph small,body[data-mode="night"] .mgrid span,
+body[data-mode="night"] .mgrid small,body[data-mode="night"] .gauge div,body[data-mode="night"] .search span{
+  color:#dbe2ef!important}
+body[data-mode="night"] .nav{color:#f4f6fb!important}
+body[data-mode="night"] .nav i{color:#d8ff3d!important}
+body[data-mode="night"] .nav.on{background:linear-gradient(90deg,#d8ff3d,rgba(216,255,61,.25))!important;color:#0a0d02!important}
+body[data-mode="night"] .nav.on i{color:#0a0d02!important}
+body[data-mode="night"] a{color:#7df3ff!important}
+body[data-mode="night"] .st,body[data-mode="night"] .row .st{color:#d8ff3d!important}
+body[data-mode="night"] .pv-card h3,body[data-mode="night"] .flow-group h3,body[data-mode="night"] .roster-head{color:#e3d1ff!important}
+body[data-mode="night"] input,body[data-mode="night"] textarea,body[data-mode="night"] select{
+  color:#ffffff!important;background:rgba(5,6,7,.85)!important;border-color:rgba(247,248,242,.35)!important}
+body[data-mode="night"] input::placeholder,body[data-mode="night"] textarea::placeholder{color:#b9c3d6!important;opacity:1}
+body[data-mode="night"] .btn,body[data-mode="night"] .chip,body[data-mode="night"] .pv-chip,
+body[data-mode="night"] .pv-back,body[data-mode="night"] #modeSwitch,body[data-mode="night"] #vwReset{
+  color:#ffffff!important;background:#10131c!important;border-color:rgba(216,255,61,.5)!important}
+body[data-mode="night"] .btn.solid,body[data-mode="night"] .btn.go{color:#0a0d02!important;background:#d8ff3d!important}
+body[data-mode="night"] #pageView{background:#050607!important;color:#ffffff!important}
+body[data-mode="night"] .vt{color:#ffffff!important}
+body[data-mode="night"] .vt-tv{--tv-txt:#ffffff;--tv-dim:#cdd6e6;--tv-bg:#050607;--tv-panel:#0b0d12;--tv-line:#2c3140}
+body[data-mode="night"] .vt-table td{color:#f4f6fb!important}
+body[data-mode="night"] .vt-table th{color:#dbe2ef!important;background:#10131c!important}
+body[data-mode="night"] .vt-flags,body[data-mode="night"] .vt-journal,body[data-mode="night"] .vt-legend{color:#e6ebf5!important}
+body[data-mode="night"] [data-wbg]{text-shadow:0 1px 8px rgba(0,0,0,.92)}
+body[data-mode="night"] .card [data-wbg],body[data-mode="night"] .card[data-wbg]{color:#ffffff!important}
+
+/* ---------- DAY: dark text on ultra-white, no dark-glass collision ---------- */
+body[data-mode="day"]{--g-text:#0d1017;--g-soft:#232936;--dim:#39435a;--g-bg:#f7f8f2;
+  color:#0d1017!important;background:#f7f8f2!important}
+body[data-mode="day"] .side{background:#ffffff!important;color:#0d1017!important}
+body[data-mode="day"] .card,body[data-mode="day"] .box,body[data-mode="day"] .tile,
+body[data-mode="day"] .pv-card,body[data-mode="day"] .hy-person,body[data-mode="day"] .hy-kpi,
+body[data-mode="day"] .roster-card,body[data-mode="day"] .flow-node{
+  background:linear-gradient(160deg,#ffffff,#eef1e6)!important;color:#0d1017!important;
+  border-color:rgba(109,40,255,.30)!important}
+body[data-mode="day"] .card p,body[data-mode="day"] .pv-card p,body[data-mode="day"] .pv-card li,
+body[data-mode="day"] .row small,body[data-mode="day"] .task small,body[data-mode="day"] .li small,
+body[data-mode="day"] small{color:#39435a!important}
+body[data-mode="day"] h1,body[data-mode="day"] h2,body[data-mode="day"] h3,body[data-mode="day"] b,
+body[data-mode="day"] .row b,body[data-mode="day"] .li,body[data-mode="day"] .nav{color:#0d1017!important}
+body[data-mode="day"] .nav.on{color:#0a0d02!important}
+body[data-mode="day"] #pageView{background:#f7f8f2!important;color:#0d1017!important}
+body[data-mode="day"] .pv-head h1,body[data-mode="day"] .pv-head h2{color:#ffffff!important}
+body[data-mode="day"] .vt-dim,body[data-mode="day"] .vt-src{color:#39435a!important}
+body[data-mode="day"] input,body[data-mode="day"] textarea{color:#0d1017!important}
+body[data-mode="day"] input::placeholder{color:#5a6478!important;opacity:1}
+
+/* ---------- MAIN PAGE UNSHRUNK: fluid columns, centre never crushed ---------- */
+.app{width:100%!important;max-width:none!important}
+main{min-width:0!important;width:100%!important}
+.hero h1{font-size:clamp(30px,3.4vw,52px)!important}
+@media(min-width:1024px) and (max-width:1750px){
+  .mid{grid-template-columns:minmax(250px,23%) minmax(330px,1fr) minmax(310px,33%)!important}
+  main{grid-template-rows:42px minmax(440px,1fr) 252px 96px!important}
+}
+@media(min-width:1751px){
+  .mid{grid-template-columns:var(--vw-mid-cols,minmax(340px,24%) minmax(420px,1fr) minmax(420px,34%))!important}
+}
+@media(max-width:1750px),(max-height:1020px){
+  body{overflow:auto!important}
+  .app{height:auto!important;min-height:100dvh!important;overflow:visible!important}
+  .side{position:sticky!important;top:0!important;height:100dvh!important;overflow-y:auto!important}
+  main{overflow:visible!important;height:auto!important}
+}
+@media(max-width:1180px) and (min-width:981px){
+  .app{grid-template-columns:150px minmax(0,1fr)!important}
+  .mid{grid-template-columns:minmax(220px,30%) minmax(0,1fr)!important}
+  .colR{grid-column:1/-1}
+}
+@media(max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+  main{grid-template-rows:auto auto auto auto!important;padding:8px!important}
+  .mid,.bottom,.foot{grid-template-columns:minmax(0,1fr)!important}
+  .center{min-height:480px!important}
+  .side{position:static!important;height:auto!important}
+  body{font-size:14px!important}
+  .nav{font-size:13px!important}
+}
+
+/* Image-background widgets are dark renders in BOTH modes: white text
+   always (Anthony), dark veil so words offset the image. */
+html body .card[data-wbg],html body .pv-card[data-wbg],html body [data-wbg].card{
+  color:#ffffff!important;text-shadow:0 1px 8px rgba(0,0,0,.95)!important}
+html body .card[data-wbg] *,html body .pv-card[data-wbg] *{
+  color:#ffffff!important;text-shadow:0 1px 8px rgba(0,0,0,.95)!important}
+html body .card[data-wbg] small,html body .card[data-wbg] .row small,
+html body .card[data-wbg] .task small,html body .card[data-wbg] p{
+  color:#e2e8f4!important}
+html body .card[data-wbg] .st,html body .card[data-wbg] .row .st{color:#d8ff3d!important}
+html body .card[data-wbg] .nav.on,html body .card[data-wbg] .btn.solid{color:#0a0d02!important;text-shadow:none!important}
+/* Day top bar / pills: ultra-white, dark words */
+body[data-mode="day"] .top{background:#f7f8f2!important;color:#0d1017!important}
+body[data-mode="day"] .pill,body[data-mode="day"] #modeSwitch,body[data-mode="day"] #vwReset,
+body[data-mode="day"] .search{background:#ffffff!important;color:#0d1017!important;border-color:rgba(109,40,255,.4)!important}
+body[data-mode="day"] .pill b{color:#3d21c9!important}
+body[data-mode="day"] .crumb,body[data-mode="day"] .clock,body[data-mode="day"] .cmdr{color:#232936!important}
+body[data-mode="day"] .crumb b,body[data-mode="day"] .clock b{color:#0d1017!important}
+body[data-mode="day"] .search input{background:#ffffff!important;color:#0d1017!important}
+
+/* ===== v2 FULL DEBUG 2026-12-27: warped/readable/too-much, look kept ===== */
+/* Orb never warped oval: true circle, contain, centred still */
+.orb{aspect-ratio:1/1!important;width:min(88%,500px)!important;max-height:62vh!important;
+ background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
+ margin:auto!important;flex:none!important}
+img,video,canvas,svg{max-width:100%}
+img{height:auto}
+.tile img,.hy-logo,[class*="logo"] img{height:auto}
+/* Busy widget-bg cards: white words + dark scrim in BOTH modes */
+[data-wbg]{color:#ffffff!important;text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.7)!important}
+[data-wbg] h1,[data-wbg] h2,[data-wbg] h3,[data-wbg] h4,[data-wbg] b,[data-wbg] strong,
+[data-wbg] .li,[data-wbg] .row,[data-wbg] td{color:#ffffff!important}
+[data-wbg] p,[data-wbg] small,[data-wbg] li,[data-wbg] span,[data-wbg] .st{color:#eef2fb!important}
+[data-wbg] a{color:#7df3ff!important}
+/* Day mode: any dark card gets white text, light card dark text (no collision) */
+body[data-mode="day"] .card[data-wbg],body[data-mode="day"] .box[data-wbg],
+body[data-mode="day"] .tile[data-wbg],body[data-mode="day"] .panel[data-wbg]{
+ background-color:#0b0d12!important;color:#ffffff!important}
+body[data-mode="day"] [data-wbg] small,body[data-mode="day"] [data-wbg] p{color:#eef2fb!important}
+/* Readable floor: no micro text, breathing room */
+body{line-height:1.45}
+small,.tag,.lvl,.ver,.crumb,.st{font-size:max(11px,.72em)!important;line-height:1.35!important}
+p,li,td,th{overflow-wrap:anywhere}
+h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}
+/* No clipping: sidebar scrolls, topbar wraps, pages scroll inside board */
+.side{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin}
+.topbar,.top,.bar{flex-wrap:wrap!important;min-width:0!important}
+#pageView{overflow:auto!important;min-width:0!important}
+.card,.box,.tile,.panel{min-width:0!important;overflow-wrap:anywhere}
+/* Too much: calm the noise, keep the look */
+[data-wbg]{background-blend-mode:multiply}
+.card,.box,.tile{box-shadow:0 10px 28px rgba(0,0,0,.45)!important}
+@media(max-width:980px){
+ .orb{width:min(92vw,420px)!important}
+ h1{font-size:clamp(26px,8vw,40px)!important}
+ .side{max-height:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:980px){
+  .side #visionWakePill,.side #vgToggle{position:static!important;width:auto!important;flex:1 1 150px!important;margin:6px 4px 0!important}
+}
+/* scope correction: logo orb small circle, centre orb true circle */
+.logo .orb{width:34px!important;height:34px!important;aspect-ratio:1/1!important;flex:none!important}
+.center .orb,#orbFx{aspect-ratio:1/1!important;width:min(88%,480px)!important;height:auto!important;
+ max-height:60vh!important;background-size:contain!important;margin:auto!important}
+
+/* ===== v3 TRANSPARENCY SCRIM 2026-12-27: Anthony login screenshot —
+   "Some of the transparancy parts of the app are too light and can't
+   see right". Root causes: auth card rgba .55-.64 + saturate(1.4)
+   over the bright fuller-eye orb, buttons/inputs rgba(0,0,0,.5),
+   disabled primary opacity .45 washing the highlighter button pale,
+   placeholder .55, widget-bg image veil only .30-.52.
+   Fix: darker onyx scrim everywhere text sits, white words, hyper
+   look kept (edge-light, blur, image still shows through edges). */
+/* --- Auth (login + owner): near-opaque dark glass, white text --- */
+body.auth-page .shade{background:linear-gradient(180deg,rgba(5,6,7,.42),rgba(5,6,7,.18) 30%,rgba(5,6,7,.30) 55%,rgba(5,6,7,.78))!important}
+body.auth-page .card,html[data-mode="day"] body.auth-page .card,
+html body.auth-page .card[data-wbg][data-wbg]{
+ background-image:linear-gradient(160deg,rgba(16,8,34,.94),rgba(5,6,7,.96) 55%,rgba(4,22,26,.94)),var(--wbg-img,none)!important;
+ background-size:cover,cover!important;background-position:center,center!important;
+ color:#ffffff!important;border:1.5px solid rgba(216,255,61,.55)!important;
+ backdrop-filter:blur(18px) saturate(1.15)!important;-webkit-backdrop-filter:blur(18px) saturate(1.15)!important;
+ box-shadow:0 34px 80px rgba(0,0,0,.78),0 0 0 1px rgba(247,248,242,.10) inset,0 0 42px rgba(139,61,255,.28)!important}
+body.auth-page .btn{background:rgba(5,6,7,.92)!important;color:#ffffff!important;
+ border:1px solid rgba(247,248,242,.45)!important;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+body.auth-page .btn.google{background:#f7f8f2!important;color:#141613!important;text-shadow:none}
+body.auth-page .btn.github,html[data-mode="day"] body.auth-page .btn.github{background:rgba(5,6,7,.94)!important;color:#ffffff!important}
+body.auth-page .btn.primary{background:linear-gradient(180deg,#eaff7a,#d8ff3d 55%,#b6ff2e)!important;
+ color:#10130a!important;text-shadow:none;opacity:1!important}
+body.auth-page .btn[disabled]{opacity:.88!important;filter:saturate(.8);cursor:not-allowed}
+body.auth-page input,html[data-mode="day"] body.auth-page input{
+ background:rgba(5,6,7,.92)!important;color:#ffffff!important;
+ border:1px solid rgba(247,248,242,.45)!important}
+body.auth-page input::placeholder{color:#dbe2ef!important;opacity:1!important}
+body.auth-page .divider,html[data-mode="day"] body.auth-page .divider{color:#ffffff!important;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+body.auth-page summary{color:#ffffff!important;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+body.auth-page #msg{color:#ffffff;font-weight:650}
+body.auth-page #msg.err{color:#ffd9ce!important;background:rgba(80,10,4,.72);border:1px solid rgba(255,122,24,.65);
+ border-radius:14px;padding:10px 14px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+body.auth-page #msg.ok{color:#d8ff3d!important}
+body.auth-page #signed .sub{color:#e6ebf5!important}
+body.auth-page #mode{background:rgba(5,6,7,.88)!important;color:#ffffff!important;border-color:rgba(216,255,61,.7)!important}
+/* --- Widget image backgrounds: veil .30-.52 -> .68-.86 onyx --- */
+html body [data-wbg][data-wbg],html body #pageView [data-wbg][data-wbg]{
+ background-image:linear-gradient(160deg,rgba(5,6,7,.68),rgba(5,6,7,.78) 68%,rgba(5,6,7,.88)),var(--wbg-img)!important}
+html body [data-wbg][data-wbg]:hover{
+ background-image:linear-gradient(160deg,rgba(5,6,7,.62),rgba(5,6,7,.74) 68%,rgba(5,6,7,.85)),var(--wbg-img)!important}
+#pageView{background-image:linear-gradient(180deg,rgba(5,6,7,.80),rgba(5,6,7,.92)),var(--wbg-page,var(--wbg-overview))!important}
+#pageView .pv-head{background-image:linear-gradient(100deg,rgba(5,6,7,.90) 30%,rgba(5,6,7,.66) 72%,rgba(5,6,7,.42)),var(--wbg-page,var(--wbg-overview))!important}
+/* --- General glass: no pale translucent text surfaces --- */
+.vu-wallet,.vu-row{background:linear-gradient(160deg,rgba(10,12,20,.88),rgba(5,6,7,.92))!important;color:#ffffff!important}
+body[data-mode="night"] .card,body[data-mode="night"] .box,body[data-mode="night"] .tile,
+body[data-mode="night"] .panel{background-color:rgba(7,8,12,.94)}
+input::placeholder,textarea::placeholder{opacity:1!important}

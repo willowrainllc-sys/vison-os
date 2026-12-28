@@ -17,7 +17,7 @@
 //     voice flag, image generation via free-gen-router.
 //  5. Clients: Browser panel, Obsidian plugin (headless Khoj + Vision API),
 //     Emacs.  6. Auth: anonymous (localhost self-host only, never public),
-//     Google/GitHub/Firebase phone (existing), generic OIDC, magic links.
+//     Google/GitHub (existing) + owner passcode, generic OIDC, magic links.
 // Honest labels: in-memory index/agents/automations durable:false until DB
 // seat; every unseated lane says seat_owed, never fakes a result.
 'use strict';
@@ -397,8 +397,8 @@ function authModes(req) {
     anonymous: { seated: env.BRAIN_ANONYMOUS === '1' && local,
       rule: 'Khoj --anonymous-mode / BRAIN_ANONYMOUS=1 ONLY on 127.0.0.1 self-host. Never on public Vision — owner seal stands.',
       this_request_local: local },
-    google_github_phone: { seated: !!(env.FIREBASE_API_KEY || env.GOOGLE_CLIENT_ID),
-      how: 'Existing Vision login: Google/GitHub/Firebase phone, owner identity opens deck, others separate sessions' },
+    google_github: { seated: !!(env.FIREBASE_API_KEY || env.GOOGLE_CLIENT_ID),
+      how: 'Existing Vision login: Google/GitHub + owner passcode only (phone auth removed), owner identity opens deck, others separate sessions' },
     oidc: { seated: !!(env.OIDC_ISSUER && env.OIDC_CLIENT_ID),
       seat: 'OIDC_ISSUER + OIDC_CLIENT_ID + OIDC_CLIENT_SECRET secure env; discovery at <issuer>/.well-known/openid-configuration',
       authorize_url: env.OIDC_ISSUER ? env.OIDC_ISSUER.replace(/\/$/, '') + '/authorize?response_type=code&client_id=' +

@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><head><script src="/vision-images-embedded.js"></script><script src="/vision-images-swap.js"></script><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vision — Log in</title>
-<meta name=description content="Log in to Vision with Google, GitHub, or a Firebase phone code. Your session and data stay yours.">
+<meta name=description content="Log in to Vision with Google or GitHub. Owner passcode for Anthony only. Your session and data stay yours.">
 <link rel=icon href=/images/vision-lime-512.png>
 <style>
 :root{--onyx:#050607;--white:#f7f8f2;--muted:rgba(247,248,242,.8);--hl:#d8ff3d;--lime:#b6ff2e;--err:#ffb4a2;--purple:#8b3dff;--magenta:#ff2ea6;--cyan:#22d3ee;--gold:#ffb020}
@@ -35,8 +35,7 @@ html[data-mode=day] .divider{color:rgba(16,19,10,.7)}
 input{width:100%;padding:15px 18px 15px 46px;margin:0 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:var(--white);font:inherit;font-size:16.5px}
 input::placeholder{color:rgba(247,248,242,.55)}
 html[data-mode=day] input{background:rgba(255,255,255,.9);color:#10130a}
-#code,#pc{padding-left:18px}
-#code{letter-spacing:.45em;text-align:center;font-size:22px;font-weight:800}
+#pc{padding-left:18px}
 #msg{margin:12px 2px 0;line-height:1.45;font-size:14.5px;text-align:center}
 #msg:empty{display:none}#msg.err{color:var(--err)}#msg.ok{color:var(--hl)}
 #signed{display:none;text-align:center}
@@ -48,7 +47,7 @@ summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:reduce){.bg,.glow{animation:none}}
 </style><link rel="stylesheet" href="/vision-hitech.css?v=hitech-2130">
 <link rel="stylesheet" href="/vision-widget-bg.css?v=wbg-2149">
-</head><body>
+<link rel="stylesheet" href="/vision-readable-fix.css?v=readable-1227c"></head><body class=auth-page>
 <div class=bg aria-hidden=true></div><div class=glow aria-hidden=true></div><div class=shade aria-hidden=true></div>
 <button id=mode type=button aria-label="Switch day / night">☀ Day</button>
 <main>
@@ -57,18 +56,15 @@ summary::-webkit-details-marker{display:none}
     <div id=forms>
       <a class="btn google" id=google href="/api/auth/google"><svg viewBox="0 0 48 48" aria-hidden=true><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Continue with Google</a>
       <a class="btn github" id=github href="/api/auth/github"><img class=gh src=/icons/brands/github.svg alt="">Continue with GitHub</a>
-      <div class=divider>or Firebase phone code</div><div id=recaptcha-container></div>
-      <form id=phoneform>
-        <label class=sr-only for=phone>Mobile phone number</label>
-        <input id=phone type=tel autocomplete=tel inputmode=tel placeholder="Mobile phone number">
-        <button class="btn primary" id=send type=submit>Text me a 6-digit code</button>
-      </form>
-      <form id=codeform hidden>
-        <label class=sr-only for=code>6-digit code from the text</label>
-        <input id=code inputmode=numeric autocomplete=one-time-code maxlength=6 pattern="[0-9]{6}" placeholder="------">
-        <button class="btn primary" type=submit>Verify &amp; log in</button>
-        <button class=btn id=resend type=button>Send a new code</button>
-      </form>
+      <div class=divider>or owner passcode</div>
+      <details id=pcdetails>
+        <summary>Owner passcode — works now</summary>
+        <form id=pcform>
+          <label class=sr-only for=pc>Owner passcode</label>
+          <input id=pc type=password autocomplete=current-password placeholder="Owner passcode">
+          <button class="btn primary" type=submit>Sign in as owner</button>
+        </form>
+      </details>
     </div>
     <div id=signed>
       <p class=who id=who></p>
@@ -87,12 +83,19 @@ const $=id=>document.getElementById(id),msg=$('msg');
 if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem('vision-device-id',d)}
 document.cookie='vision_device='+encodeURIComponent(d)+'; Path=/; Max-Age=31536000; Secure; SameSite=Lax';}catch(_){}})();
 function say(t,cls){msg.textContent=t||'';msg.className=cls||''}
+function openPasscode(t){const d=$('pcdetails');if(d)d.open=true;say(t,'err');const pc=$('pc');if(pc)setTimeout(()=>pc.focus(),50);}
+function fbErr(err,fallback){const c=String((err&&err.code)||err&&err.message||'');
+  if(/operation-not-allowed/.test(c))return 'That sign-in provider is not enabled yet — owner is seating it. Owner only: use the Owner passcode below, that route works now.';
+  if(/unauthorized-domain/.test(c))return 'This domain is not authorized for that sign-in yet — owner is seating it, or Owner: use the Owner passcode below.';
+  if(/popup-closed|cancelled-popup|popup-blocked/.test(c))return 'Sign-in popup was closed or blocked — allow the popup and retry.';
+  if(/too-many-requests/.test(c))return 'Too many attempts — wait a few minutes, then retry.';
+  return fallback;}
 const modeBtn=$('mode');
 function setMode(m){document.documentElement.dataset.mode=m;modeBtn.textContent=m==='day'?'☾ Night':'☀ Day';try{localStorage.setItem('vision-mode',m)}catch(_){}}
 setMode((()=>{try{return localStorage.getItem('vision-mode')}catch(_){return null}})()||'night');
 modeBtn.onclick=()=>setMode(document.documentElement.dataset.mode==='day'?'night':'day');
 const err=new URLSearchParams(location.search).get('error');
-if(err)say('That sign-in did not finish — try again, or use the Firebase phone code.','err');
+if(err)say('That sign-in did not finish — try Google or GitHub again. Owner only: use the Owner passcode below.','err');
 async function post(action,data){
   const r=await fetch('/api/auth/'+action,{method:'POST',headers:{'content-type':'application/json','x-vision-auth':'1'},body:JSON.stringify(data||{})});
   return {r,j:await r.json().catch(()=>({}))};
@@ -104,15 +107,15 @@ async function refresh(){
     for(const id of ['google','github']){
       const mode=p[id+'_mode'];
       if(!p[id]||!p.session){$(id).setAttribute('aria-disabled','true');$(id).style.opacity=.45;
-        $(id).addEventListener('click',e=>{e.preventDefault();say((id==='google'?'Google':'GitHub')+' login is being seated — Firebase config still needed.','err')});}
+        $(id).addEventListener('click',e=>{e.preventDefault();say((id==='google'?'Google':'GitHub')+' login is not seated yet — owner is seating it. Owner only: the Owner passcode below works now.','err')});}
       else if(mode==='firebase'){
         $(id).addEventListener('click',async e=>{e.preventDefault();say('Opening '+(id==='google'?'Google':'GitHub')+'…');
           try{const {r,j}=await fbPopup(id,'user',null);
             if(r.ok&&j.ok){say('Logged in.','ok');location.href=j.next||'/workspace';}
             else say(j.hint||'Sign-in did not verify — try again.','err');}
-          catch(err){say('Sign-in was cancelled or blocked — allow the popup and retry.','err');}});}
+          catch(err){const m=fbErr(err,'Sign-in was cancelled or blocked — allow the popup and retry.');if(/passcode/i.test(m))openPasscode(m);else say(m,'err');}});}
     }
-    if(!p.phone||!p.session){$('send').disabled=true;say('Firebase phone login is being seated — check back shortly.','err');}
+    if(!p.google&&!p.github)say('Google and GitHub login are not seated yet — owner is seating them. Owner only: the Owner passcode below works now.','err');
     const me=await fetch('/api/auth/me');
     if(me.ok){const j=await me.json();
       $('forms').style.display='none';$('signed').style.display='block';
@@ -123,7 +126,7 @@ async function refresh(){
   }catch(_){/* status is best-effort; buttons still fail closed server-side */}
 }
 
-let fbAuth=null,fbConfirm=null,fbRecaptcha=null;
+let fbAuth=null;
 async function fbInit(){
   if(fbAuth)return fbAuth;
   const r=await fetch('/api/auth/firebase-config');const j=await r.json().catch(()=>({}));
@@ -133,8 +136,6 @@ async function fbInit(){
   const app=appMod.initializeApp(j.config);
   fbAuth=authMod.getAuth(app);
   try{await authMod.setPersistence(fbAuth,authMod.browserLocalPersistence);}catch(_){} // stay logged in unless logged out
-  fbAuth._signInWithPhoneNumber=authMod.signInWithPhoneNumber;
-  fbAuth._RecaptchaVerifier=authMod.RecaptchaVerifier;
   fbAuth._signInWithPopup=authMod.signInWithPopup;
   fbAuth._GoogleAuthProvider=authMod.GoogleAuthProvider;
   fbAuth._GithubAuthProvider=authMod.GithubAuthProvider;
@@ -150,30 +151,14 @@ async function fbPopup(id,intent,next){
   const idToken=await cred.user.getIdToken();
   return post('firebase-verify',{idToken,intent,next});
 }
-function fbPhone(raw){let p=String(raw||'').replace(/[\s().-]/g,'');if(/^\d{10}$/.test(p))p='+1'+p;else if(/^1\d{10}$/.test(p))p='+'+p;return p;}
-async function fbSendCode(rawPhone){
-  const auth=await fbInit();
-  if(!fbRecaptcha)fbRecaptcha=new auth._RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'});
-  fbConfirm=await auth._signInWithPhoneNumber(auth,fbPhone(rawPhone),fbRecaptcha);
-}
-async function fbConfirmCode(code){
-  if(!fbConfirm)throw new Error('no_confirmation');
-  const cred=await fbConfirm.confirm(String(code||'').trim());
-  return cred.user.getIdToken();
-}
-
-$('phoneform').addEventListener('submit',async e=>{e.preventDefault();say('Sending code…');
-  try{await fbSendCode($('phone').value);$('phoneform').hidden=true;$('codeform').hidden=false;$('code').focus();say('6-digit code texted by Firebase.','ok');}
-  catch(err){say('Could not send the Firebase code — check the number and retry.','err');}});
-$('resend').onclick=()=>{$('codeform').hidden=true;$('phoneform').hidden=false;say('');};
-$('codeform').addEventListener('submit',async e=>{e.preventDefault();say('Verifying…');
-  try{const idToken=await fbConfirmCode($('code').value);
-    const {r,j}=await post('firebase-verify',{idToken});
-    if(r.ok&&j.ok){say('Logged in.','ok');location.href=j.next||'/workspace';}
-    else say(j.hint||'That code did not match — request a new one.','err');}
-  catch(err){say('That code did not match — request a new one.','err');}});
+$('pcform').addEventListener('submit',async e=>{e.preventDefault();say('Checking…');
+  try{const r=await fetch('/api/owner-login',{method:'POST',headers:{'content-type':'application/json','x-vision-auth':'1'},body:JSON.stringify({passcode:$('pc').value})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){say('Welcome back.','ok');location.href='/command';}
+    else say(j.hint||'Invalid passcode.','err');}
+  catch(_){say('Owner sign-in did not reach the server — retry.','err');}});
 $('logout').onclick=async()=>{await post('logout');location.href='/login';};
 $('logoutall').onclick=async()=>{await post('logout-all');location.href='/login';};
 refresh();
-</script><script src="/app-notify.js" data-app="Vision" defer></script><script src="/vision-widget-bg.js?v=wbg-2149" defer></script>
-</body></html>
+</script><script src="/app-notify.js?v=bell-1227" data-app="Vision" defer></script><script src="/vision-widget-bg.js?v=wbg-2149" defer></script>
+<script src="/vision-lang.js?v=lang-1227" defer></script></body></html>
