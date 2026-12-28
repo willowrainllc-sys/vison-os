@@ -41,6 +41,7 @@
     '.an-btn.alt{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));color:#f7f8f2;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.4)}',
     '#anStatus{font-size:12px;color:#14e0c8;margin-top:12px;min-height:16px;font-weight:700}',
     '@media(max-width:520px){#appNotifyPanel{right:14px;top:14px;bottom:118px;width:calc(100vw - 28px);max-height:calc(100dvh - 132px);padding:16px 14px 14px}.an-orb{width:62px;height:62px}#appNotifyPanel h3{font-size:21px}.an-chip{font-size:8.5px;padding:3px 8px}#appNotifyPanel p{margin:6px 2px 8px;font-size:12px}.an-row{padding:8px 10px;margin:6px 0}.an-ico{width:32px;height:32px;border-radius:11px}.an-btn{padding:12px;margin-top:9px}}',
+    '@media(max-height:720px){#appNotifyPanel{padding:14px 16px 12px}.an-orb{width:44px;height:44px}#appNotifyPanel h3{font-size:19px}.an-chip{margin-top:4px;padding:3px 8px;font-size:8.5px}#appNotifyPanel p{margin:5px 2px 7px;font-size:12px;line-height:1.35}.an-row{padding:6px 10px;margin:5px 0;border-radius:14px}.an-ico{width:28px;height:28px;border-radius:9px;font-size:9px;font-weight:900}.an-row b{font-size:13px}.an-row small{font-size:10px}.an-sw{width:46px;height:26px}.an-sw::after{width:20px;height:20px}.an-sw[aria-checked="true"]::after{left:22px}.an-btn{padding:10px;margin-top:8px;font-size:14px}#anStatus{margin-top:7px}}',
     '#anReceipts{font-size:11px;color:#9aa1af;margin-top:6px;line-height:1.7;word-break:break-word}'
   ].join('');
   document.head.appendChild(css);
@@ -49,7 +50,7 @@
   bell.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'+'<path d="M12 3a6 6 0 0 0-6 6v3.6c0 .5-.2 1-.5 1.4L4 16h16l-1.5-2c-.3-.4-.5-.9-.5-1.4V9a6 6 0 0 0-6-6Z" fill="#f7f8f2" stroke="#050607" stroke-width="1.1"/>'+'<path d="M9.5 19a2.6 2.6 0 0 0 5 0Z" fill="#d8ff3d" stroke="#050607" stroke-width="1"/>'+'<circle cx="12" cy="3" r="1.4" fill="#ff2ea6"/></svg>'+'<span class="an-bell-label">ALERTS</span><span class="dot"></span>';
   var panel = document.createElement('section');
   panel.id = 'appNotifyPanel'; panel.setAttribute('aria-label', APP + ' notification center');
-  panel.innerHTML = '<div class="an-head"><img class="an-orb" src="/images/orb-fuller-eye.jpg" alt=""><div><h3>' + APP + '<br>Notifications</h3><span class="an-chip">CRYSTAL EYE · WATCHING</span></div><div class="an-ctl"><button type="button" id="anMin" aria-label="Minimize">–</button><button type="button" id="anClose" aria-label="Close">✕</button></div></div><p>Alerts for tasks, trading, news, team and system — only what you allow, per app.</p>' +
+  panel.innerHTML = '<div class="an-head"><img class="an-orb" src="/images/orb-fuller-eye.jpg" alt=""><div><h3>' + APP + '<br>Notifications</h3><span class="an-chip">CRYSTAL EYE - WATCHING</span></div><div class="an-ctl"><button type="button" id="anMin" aria-label="Minimize">-</button><button type="button" id="anClose" aria-label="Close">x</button></div></div><p>Alerts for tasks, trading, news, team and system — only what you allow, per app.</p>' +
     CATS.map(function(c){ return '<div class="an-row"><span class="an-lab"><span class="an-ico">'+ICONS[c[0]]+'</span><span><b>'+c[1]+'</b><small>'+SUBS[c[0]]+'</small></span></span><button type="button" class="an-sw" role="switch" data-cat="'+c[0]+'" aria-checked="'+!!state[c[0]]+'" aria-label="'+c[1]+'"></button></div>'; }).join('') +
     '<button type="button" class="an-btn" id="anEnable">✓ Enable notifications</button>' +
     '<button type="button" class="an-btn alt" id="anTest">Send test notification</button>' +
@@ -61,12 +62,12 @@
   function renderReceipts(){
     var el=document.getElementById('anReceipts'); if(!el) return;
     var r=[]; try{r=JSON.parse(localStorage.getItem(RKEY)||'[]');}catch(e){}
-    el.innerHTML = r.slice(0,5).map(function(x){ return '✓ '+x.kind+' · '+new Date(x.at).toLocaleTimeString()+(x.detail?' · '+x.detail:''); }).join('<br>');
+    el.innerHTML = r.slice(0,5).map(function(x){ return x.kind+' · '+new Date(x.at).toLocaleTimeString()+(x.detail?' · '+x.detail:''); }).join('<br>');
   }
   function refresh(){
     var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
     bell.querySelector('.dot').style.display = (perm !== 'granted' && state.master) ? 'block' : 'none';
-    status(perm === 'granted' ? '● Notifications on for ' + APP : perm === 'denied' ? 'Blocked in browser settings for this site' : 'Not enabled yet — tap Enable');
+    status(perm === 'granted' ? 'Notifications on for ' + APP : perm === 'denied' ? 'Blocked in browser settings for this site' : 'Not enabled yet — tap Enable');
     renderReceipts();
   }
   async function registerSW(){
