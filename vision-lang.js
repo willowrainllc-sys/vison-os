@@ -103,7 +103,7 @@ function build(){
   var host=document.querySelector(".navright");
   var wrap=document.createElement("span");wrap.className="vl-wrap notranslate";
   wrap.innerHTML='<button type=button id=vision-lang-btn class=ghcat aria-haspopup=listbox aria-expanded=false '
-    +'title="Language — auto matches your phone/computer, or pick"> <span class=vl-globe aria-hidden=true>🌐</span> <span class=vl-name>'+nameOf(cur())[1]+'</span> ▾</button>'
+    +'title="Language — auto matches your phone/computer, or pick"> <span class=vl-globe aria-hidden=true>🌐</span> <span class=vl-name>'+nameOf(cur())[1]+'</span> v</button>'
     +'<div id=vision-lang-menu role=listbox aria-label="Choose language" hidden>'
     +'<div class=vl-head><b>🌐 Language</b><span>'+LANGS.length+' languages</span></div>'
     +'<button type=button class=vl-auto id=vision-lang-auto>Auto — match my phone / computer<small>Detected: '+nameOf(detect())[1]+' ('+detect()+')'+(saved()?' · manual choice saved':' · active now')+'</small></button>'
