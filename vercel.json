@@ -131,5 +131,6 @@
    "destination": "/images/vision-lime-512.png"
   }
  ],
- "buildCommand": "node vision-ui-decode.js"
+ "buildCommand": "node vision-ui-decode.js",
+ "outputDirectory": "."
 }
