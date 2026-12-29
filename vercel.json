@@ -130,5 +130,6 @@
    "source": "/favicon.ico",
    "destination": "/images/vision-lime-512.png"
   }
- ]
+ ],
+ "buildCommand": "node vision-ui-decode.js"
 }
