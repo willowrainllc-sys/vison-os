@@ -10,6 +10,16 @@
 const crypto = require('crypto');
 
 const LANES = ['agents', 'browser', 'code', 'docker', 'desktop'];
+/* Approval policy - Tony's Dec 25, 2026 order, applied Dec 30, 2026 on his
+   "Handle it": routine tasks AUTO-APPROVE by default. Owner approval is
+   reserved for body-gate classes only: payments, legal signatures,
+   gov-ID/selfie steps, secrets entry, seed phrases. A creator may also flag
+   a task explicitly (requiresApproval / bodyGate / gate:'owner'). */
+const BODY_GATE_RE = /\b(pay|payment|charge|checkout|purchase|refund|sign|signature|contract|legal|agreement|government id|gov id|id verification|selfie|kyc|seed phrase|private key|mnemonic|secret|password|credential|api key)\b/i;
+function isBodyGate(body) {
+  if (body.requiresApproval === true || body.bodyGate === true || body.gate === 'owner') return true;
+  return BODY_GATE_RE.test(String(body.title || '') + ' ' + String(body.detail || ''));
+}
 const tasks = new Map();       // id -> task
 const receipts = new Map();    // taskId -> receipt
 const activity = [];           // newest last, capped
@@ -57,11 +67,16 @@ function createTask(body) {
   const title = clean(body.title, 160);
   if (!title) return { status: 400, json: { ok: false, error: 'title required' } };
   const lane = LANES.includes(body.lane) ? body.lane : 'agents';
-  const needsApproval = true; // server-enforced: creator cannot bypass Anthony approval
+  const needsApproval = isBodyGate(body); // Dec 30, 2026 policy: routine auto-approves; body-gate classes wait for the owner
   const t = {
     id: id('task'), title, lane, detail: clean(body.detail, 500),
     source: body.source === 'phone' ? 'phone' : 'desktop',
-    status: 'awaiting-approval', history: [{ action: 'created', at: now(), from: body.source === 'phone' ? 'phone' : 'desktop' }],
+    gate: needsApproval ? 'body-gate' : 'routine',
+    status: needsApproval ? 'awaiting-approval' : 'queued',
+    history: needsApproval
+      ? [{ action: 'created', at: now(), from: body.source === 'phone' ? 'phone' : 'desktop' }]
+      : [{ action: 'created', at: now(), from: body.source === 'phone' ? 'phone' : 'desktop' },
+         { action: 'approve', at: now(), from: 'auto-policy' }],
     createdAt: now(), updatedAt: now(), startedAt: null, completedAt: null, result: null,
   };
   if (tasks.size >= 500) return { status: 429, json: { ok: false, error: 'task store full (500) - complete/deny tasks first' } };
@@ -99,7 +114,7 @@ function transition(taskId, action, body) {
       result: t.result, spokenText, activityId: entry.id, source: t.source, completedFrom: from,
       checklist: [
         { step: 'Task received by Vision OS', ok: true },
-        { step: 'Approved by Anthony', ok: (t.history || []).some((h) => h.action === 'approve') },
+        { step: 'Approved (owner or auto-policy)', ok: (t.history || []).some((h) => h.action === 'approve') },
         { step: 'Pipeline lane: ' + t.lane, ok: true },
         { step: 'Result recorded', ok: true },
         { step: 'Receipt sent to phone + activity log', ok: true },
