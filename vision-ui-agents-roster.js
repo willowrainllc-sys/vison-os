@@ -642,7 +642,7 @@ function rosterAgents(free){
    tasks:['Models: '+a.models,'Limits: '+a.limits,'Sign-up: '+a.signup],target:'page13-connectors',free:true}));
  return REGISTRY_AGENTS.concat(list);
 }
-function rosterFace(i){return 'assets-vision-ui/faces/face-'+String((i%30)+1).padStart(2,'0')+'.jpg'}
+function rosterFace(i){return 'assets/faces/face-'+String((i%30)+1).padStart(2,'0')+'.jpg'}
 function rosterShortStatus(s){
  if(/paper/i.test(s))return 'PAPER';
  if(/tower|GPU/i.test(s))return 'NEEDS TOWER';
@@ -672,7 +672,7 @@ function buildAgentRoster(){
  el.innerHTML=html;
  el.querySelectorAll('.rosterCard').forEach(c=>c.onclick=()=>openAgentCard(agents[+c.dataset.i],+c.dataset.i));
  const ex=document.getElementById('rosterExpand');
- if(ex)ex.onclick=e=>{e.stopPropagation();el.classList.toggle('expanded');
+ if(ex)ex.onclick=e=>{e.stopPropagation();el.classList.toggle('expanded');if(typeof fit==='function')fit();
   if(typeof toast==='function')toast(el.classList.contains('expanded')?'Lineup expanded — scroll the fleet':'Lineup back in left widget')};
  const sc=document.getElementById('rosterScroll');
  if(sc){sc.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});

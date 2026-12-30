@@ -4,9 +4,8 @@
 <title>VISION — Visio Agent OS</title>
 <meta name="theme-color" content="#050607">
 <link rel="manifest" href="vision-ui.webmanifest">
-<link rel="stylesheet" href="vision-ui.css">
+<link rel="stylesheet" href="vision-ui.css?v=fitfix20261229b">
 </head><body>
-<div id="backdrop"></div>
 <main id="stageWrap"><section id="stage" aria-label="Vision page">
   <img id="pageImg" alt="">
   <div id="hotspots"></div>
@@ -14,15 +13,15 @@
   <div id="splashBar" hidden><div id="splashFill"></div><span id="splashPct">0%</span></div>
 </section></main>
 
-<nav id="dock" aria-label="Vision navigation">
-  <button id="prevBtn" title="Previous page">‹</button>
-  <button id="pagesBtn">▦ Pages</button>
-  <div id="dockTitle"><b id="pageName">Download</b><span id="pageCount">1 / 34</span></div>
-  <button id="tasksBtn">Tasks <em id="taskCount">0</em></button>
-  <button id="agentsBtn" title="Free-model agent lineup and hierarchy">🤖 Agents</button>
-  <button id="systemsBtn" title="Systems, packs, teams, LLMs — seat-owed status">⚡ Systems</button>
-  <button id="zoomBtn" title="Zoom for phone reading">⤢</button>
-  <button id="nextBtn" title="Next page">›</button>
+<nav id="sidebar" aria-label="Vision pages">
+  <div id="sideBrand" title="VISION"><span id="sideOrb"></span><b>VISION</b><span id="pageCount">1 / 34</span></div>
+  <div id="sideTabs" role="tablist" aria-label="All 34 pages"></div>
+  <div id="sideTools">
+    <button id="tasksBtn" title="Tasks, workflows and schedules">Tasks <em id="taskCount">0</em></button>
+    <button id="agentsBtn" title="Agent lineup and hierarchy">Agents</button>
+    <button id="systemsBtn" title="Systems, packs, teams, LLMs">Systems</button>
+  </div>
+  <div id="pageName" hidden>Download</div>
 </nav>
 
 <div id="drawer" hidden>
@@ -51,8 +50,8 @@
   <header><b>VISION — Agent Lineup · Free-Model Hierarchy (canonical, seat-owed)</b><button class="x" data-close="agents">✕</button></header>
   <div id="agentList"></div>
 </div>
-<script src="vision-ui-packs.js"></script>
-<script src="vision-ui-agents-free.js"></script>
-<script src="vision-ui-agents-roster.js"></script>
-<script src="vision-ui.js"></script>
-</body></html>
+<script src="vision-ui-packs.js?v=fitfix20261229b"></script>
+<script src="vision-ui-agents-free.js?v=fitfix20261229b"></script>
+<script src="vision-ui-agents-roster.js?v=fitfix20261229b"></script>
+<script src="vision-ui.js?v=fitfix20261229b"></script>
+<script src="inchat-browser.js?v=fitfix20261229b" defer></script></body></html>

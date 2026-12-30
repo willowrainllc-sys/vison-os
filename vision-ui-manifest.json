@@ -4,7 +4,7 @@
    "n": 1,
    "id": "download",
    "title": "Download \u2014 Anthony + Lily Center",
-   "img": "assets-vision-ui/01-download.jpg",
+   "img": "assets-vision-ui/01-download.webp?v=fitfix20261229b",
    "w": 1920,
    "h": 1080,
    "widgets": [
@@ -49,9 +49,9 @@
    "n": 2,
    "id": "login",
    "title": "Login",
-   "img": "assets-vision-ui/02-login.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/02-login.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Username / ID",
@@ -94,9 +94,9 @@
    "n": 3,
    "id": "age-verification",
    "title": "Age Verification",
-   "img": "assets-vision-ui/03-age-verification.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/03-age-verification.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Gateway Protocol Steps",
@@ -134,9 +134,9 @@
    "n": 4,
    "id": "account-setup",
    "title": "Account Setup \u2014 Workspace Style",
-   "img": "assets-vision-ui/04-account-setup.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/04-account-setup.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Vision Guide",
@@ -179,9 +179,9 @@
    "n": 5,
    "id": "permissions",
    "title": "Agent Permissions & Privacy",
-   "img": "assets-vision-ui/05-permissions.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/05-permissions.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Notifications & Alerts",
@@ -219,9 +219,9 @@
    "n": 6,
    "id": "splash-loading",
    "title": "Splash \u2014 Initializing Dashboard",
-   "img": "assets-vision-ui/06-splash-loading.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/06-splash-loading.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Initializing Main Overview",
@@ -244,9 +244,9 @@
    "n": 7,
    "id": "overview",
    "title": "Overview",
-   "img": "assets-vision-ui/07-overview.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/07-overview.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Vision Orb \u2014 Command",
@@ -284,9 +284,9 @@
    "n": 8,
    "id": "all-systems",
    "title": "All Systems",
-   "img": "assets-vision-ui/08-all-systems.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/08-all-systems.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Systems Grid",
@@ -314,9 +314,9 @@
    "n": 9,
    "id": "team",
    "title": "Team",
-   "img": "assets-vision-ui/09-team.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/09-team.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Team Roster",
@@ -344,9 +344,9 @@
    "n": 10,
    "id": "studio",
    "title": "Studio",
-   "img": "assets-vision-ui/10-studio.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/10-studio.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Studio Canvas",
@@ -374,9 +374,9 @@
    "n": 11,
    "id": "brains",
    "title": "Brains \u2014 Second Brain",
-   "img": "assets-vision-ui/11-brains.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/11-brains.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Brain Core",
@@ -404,9 +404,9 @@
    "n": 12,
    "id": "bot-farm",
    "title": "Bot Farm",
-   "img": "assets-vision-ui/12-bot-farm.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/12-bot-farm.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Operators & Avatars",
@@ -434,9 +434,9 @@
    "n": 13,
    "id": "page07-agents",
    "title": "Page 07 \u2014 Agents",
-   "img": "assets-vision-ui/13-page07-agents.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/13-page07-agents.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Agent Roster",
@@ -464,9 +464,9 @@
    "n": 14,
    "id": "page08-infrastructure",
    "title": "Page 08 \u2014 Infrastructure",
-   "img": "assets-vision-ui/14-page08-infrastructure.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/14-page08-infrastructure.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Infrastructure Map",
@@ -494,9 +494,9 @@
    "n": 15,
    "id": "page09-bounty-security",
    "title": "Page 09 \u2014 Bounty / Security",
-   "img": "assets-vision-ui/15-page09-bounty-security.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/15-page09-bounty-security.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Bounty Board",
@@ -524,9 +524,9 @@
    "n": 16,
    "id": "page11-browser",
    "title": "Browser & Web Automation",
-   "img": "assets-vision-ui/16-page11-browser.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/16-page11-browser.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Browser Engine",
@@ -554,9 +554,9 @@
    "n": 17,
    "id": "page12-code",
    "title": "Code & Runtime",
-   "img": "assets-vision-ui/17-page12-code.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/17-page12-code.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Code Editor",
@@ -584,9 +584,9 @@
    "n": 18,
    "id": "page13-connectors",
    "title": "Connectors",
-   "img": "assets-vision-ui/18-page13-connectors.jpg",
-   "w": 1920,
-   "h": 1200,
+   "img": "assets-vision-ui/18-page13-connectors.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1600,
    "widgets": [
     {
      "name": "Connector Grid",
@@ -614,9 +614,9 @@
    "n": 19,
    "id": "page13-tasks",
    "title": "Tasks",
-   "img": "assets-vision-ui/19-page13-tasks.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/19-page13-tasks.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Task Board",
@@ -644,9 +644,9 @@
    "n": 20,
    "id": "page14-trading",
    "title": "Trading",
-   "img": "assets-vision-ui/20-page14-trading.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/20-page14-trading.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Trading Desk",
@@ -674,9 +674,9 @@
    "n": 21,
    "id": "page15-stores",
    "title": "Stores",
-   "img": "assets-vision-ui/21-page15-stores.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/21-page15-stores.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Storefront",
@@ -704,9 +704,9 @@
    "n": 22,
    "id": "page16-content",
    "title": "Content",
-   "img": "assets-vision-ui/22-page16-content.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/22-page16-content.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Content Studio",
@@ -734,9 +734,9 @@
    "n": 23,
    "id": "page19-towers",
    "title": "Page 19 \u2014 Towers",
-   "img": "assets-vision-ui/23-page19-towers.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/23-page19-towers.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Towers Map",
@@ -764,9 +764,9 @@
    "n": 24,
    "id": "page21-location",
    "title": "Page 21 \u2014 Location",
-   "img": "assets-vision-ui/24-page21-location.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/24-page21-location.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Location Map",
@@ -794,9 +794,9 @@
    "n": 25,
    "id": "page22-forever-ecosystem",
    "title": "Page 22 \u2014 Forever Ecosystem / Live Log",
-   "img": "assets-vision-ui/25-page22-forever-ecosystem.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/25-page22-forever-ecosystem.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Live Log",
@@ -824,9 +824,9 @@
    "n": 26,
    "id": "page23-metrics",
    "title": "Page 23 \u2014 Metrics",
-   "img": "assets-vision-ui/26-page23-metrics.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/26-page23-metrics.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Performance Analytics",
@@ -854,9 +854,9 @@
    "n": 27,
    "id": "page24-settings",
    "title": "Page 24 \u2014 Settings",
-   "img": "assets-vision-ui/27-page24-settings.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/27-page24-settings.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Settings Panels",
@@ -884,9 +884,9 @@
    "n": 28,
    "id": "page25-automation",
    "title": "Page 25 \u2014 Automation",
-   "img": "assets-vision-ui/28-page25-automation.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/28-page25-automation.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Automation Pipelines",
@@ -914,9 +914,9 @@
    "n": 29,
    "id": "page31-security",
    "title": "Page 31 \u2014 Security",
-   "img": "assets-vision-ui/29-page31-security.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/29-page31-security.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Security Center",
@@ -944,9 +944,9 @@
    "n": 30,
    "id": "page33-memecoin-trading",
    "title": "Page 33 \u2014 Memecoin Trading",
-   "img": "assets-vision-ui/30-page33-memecoin-trading.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/30-page33-memecoin-trading.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Memecoin Desk",
@@ -974,7 +974,7 @@
    "n": 31,
    "id": "page34-towers-two",
    "title": "Page 34 \u2014 Towers Two",
-   "img": "assets-vision-ui/31-page34-towers-two.jpg",
+   "img": "assets-vision-ui/31-page34-towers-two.webp?v=fitfix20261229b",
    "w": 1232,
    "h": 680,
    "widgets": [
@@ -999,9 +999,9 @@
    "n": 32,
    "id": "agent-swarm",
    "title": "Agent Swarm",
-   "img": "assets-vision-ui/32-agent-swarm.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/32-agent-swarm.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Swarm Core",
@@ -1029,9 +1029,9 @@
    "n": 33,
    "id": "news-live-media",
    "title": "News Live Media",
-   "img": "assets-vision-ui/33-news-live-media.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/33-news-live-media.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Live TV \u2014 Embedded Native",
@@ -1059,9 +1059,9 @@
    "n": 34,
    "id": "control-panel",
    "title": "Control Panel \u2014 Connectors Hub",
-   "img": "assets-vision-ui/34-control-panel.jpg",
-   "w": 1920,
-   "h": 1080,
+   "img": "assets-vision-ui/34-control-panel.webp?v=fitfix20261229b",
+   "w": 2560,
+   "h": 1440,
    "widgets": [
     {
      "name": "Connector Search \u2014 245+",
