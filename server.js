@@ -452,17 +452,23 @@ const hfSeated=()=>hfToken().length>0;
 const hfAuth=()=>hfSeated()?{Authorization:`Bearer ${hfToken()}`}:{};
 
 /* MUSE-NETWORK-1 bridge state: in-memory only (not durable), no secrets.
-   Approval-gated: tasks are created PENDING_APPROVAL and are never shared
-   or executed without an explicit approve; even approved tasks are NOT
-   sent while the Muse connector is REVIEW PENDING / SETUP NEEDED. */
+   Approval policy (Tony's ruling, Dec 30, 2026 - no approval gates inside
+   his builds): shared tasks follow the SAME policy as os-task-store.js -
+   routine tasks AUTO-APPROVE on creation (status APPROVED_NOT_SENT) and
+   flow; only body-gate classes (phoneTasks.isBodyGate: payments, legal
+   signatures, gov-ID/selfie steps, secrets entry, seed phrases - physical
+   acts only Tony can perform, not permission gates) park as
+   PENDING_APPROVAL for the owner. Auto-approved tasks are still NOT sent
+   while the Muse connector is REVIEW PENDING / SETUP NEEDED - that is a
+   connection fact, not an approval gate. */
 const museTasks=[];let museSeq=0;
 const MUSE_NET_STATUS={connector:'muse-network',name:'Muse Network',
   status:'REVIEW PENDING / SETUP NEEDED',connected:false,
   visionSubmitted:false,
   bigThree:{apps:['Anthony Uncensored','FreeChat Uncensored','Anthony ASI'],
     submitted:'2026-12-24',state:'submitted, awaiting review - not approved'},
-  approvalRequired:true,secretsStored:false,
-  note:'Vision itself has not been submitted as a Muse connector. No live Muse Network connection exists yet; this bridge is the local protocol surface ready for review/setup. Nothing is shared or executed without approval, and approved tasks stay unsent until a real connection is approved and seated.',
+  approvalRequired:false,secretsStored:false,
+  note:'Vision itself has not been submitted as a Muse connector. No live Muse Network connection exists yet; this bridge is the local protocol surface ready for review/setup. Routine tasks auto-approve under the Dec 30, 2026 owner policy (no gates inside the builds); body-gate classes still park for the owner, and approved tasks stay unsent until a real connection is approved and seated.',
   bridge:{protocol:'vision-muse-bridge/1',endpoints:[
     'GET /api/muse-network/status','POST /api/muse-network/tasks',
     'GET /api/muse-network/tasks','GET /api/muse-network/tasks/:id',
@@ -823,7 +829,8 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, result.status || (result.ok ? 200 : 502), result);
   }
 
-  /* MUSE-NETWORK-1: Muse Network connector bridge (honest, approval-gated).
+  /* MUSE-NETWORK-1: Muse Network connector bridge (honest; auto-approve
+     policy per the Dec 30, 2026 owner ruling, body-gate classes park).
      Status is REVIEW PENDING / SETUP NEEDED - never fake-connected. */
   if (reqUrl.pathname === '/api/muse-network/status' && req.method === 'GET') {
     return sendJson(res,200,{ok:true,...MUSE_NET_STATUS,
@@ -841,15 +848,25 @@ const server = http.createServer(async (req, res) => {
     let body={};try{body=JSON.parse(await readBody(req)||'{}');}catch{return sendJson(res,400,{ok:false,error:'Invalid JSON body'});}
     const title=String(body.title||'').trim().slice(0,300);
     if(!title)return sendJson(res,400,{ok:false,error:'title is required'});
+    const detail=String(body.detail||'').trim().slice(0,2000);
+    // Same policy as os-task-store.js (Tony's ruling, Dec 30, 2026): routine
+    // tasks auto-approve; body-gate classes park for the owner.
+    const needsApproval=phoneTasks.isBodyGate({title,detail,
+      requiresApproval:body.requiresApproval,bodyGate:body.bodyGate,gate:body.gate});
     const task={id:'muse-'+(++museSeq),title,
       target:String(body.target||'Muse Network').trim().slice(0,120),
-      detail:String(body.detail||'').trim().slice(0,2000),
-      from:'Vision (Visio)',status:'PENDING_APPROVAL',
+      detail,
+      from:'Vision (Visio)',
+      gate:needsApproval?'body-gate':'routine',
+      status:needsApproval?'PENDING_APPROVAL':'APPROVED_NOT_SENT',
       shared:false,executed:false,createdAt:new Date().toISOString(),
-      decidedAt:null};
+      decidedAt:needsApproval?null:new Date().toISOString(),
+      decidedBy:needsApproval?null:'auto-policy'};
     museTasks.unshift(task);
     return sendJson(res,201,{ok:true,task,
-      note:'Pending approval. Not shared or executed until approved; even then unsent while Muse connector is REVIEW PENDING / SETUP NEEDED.'});
+      note:needsApproval
+        ?'Body-gate class: parked for the owner (physical acts only Tony can perform). Not shared or executed until approved; even then unsent while Muse connector is REVIEW PENDING / SETUP NEEDED.'
+        :'Auto-approved by policy (routine). Not sent: Muse connector is REVIEW PENDING / SETUP NEEDED, no live network connection.'});
   }
   const museMatch=reqUrl.pathname.match(/^\/api\/muse-network\/tasks\/([A-Za-z0-9-]+)(\/(approve|deny|share))?$/);
   if (museMatch) {

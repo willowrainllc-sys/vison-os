@@ -202,4 +202,4 @@ async function handle(req, res, reqUrl) {
   return true;
 }
 
-module.exports = { handle, state, createTask, transition, LANES, _reset() { tasks.clear(); receipts.clear(); activity.length = 0; transcript.length = 0; } };
+module.exports = { handle, state, createTask, transition, LANES, isBodyGate, BODY_GATE_RE, _reset() { tasks.clear(); receipts.clear(); activity.length = 0; transcript.length = 0; } };
