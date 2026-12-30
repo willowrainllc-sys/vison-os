@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {motion,AnimatePresence} from 'framer-motion';
-import {Button,Card,Input,Badge,Switch} from './components/ui/ui.jsx';
+import {Button,Button3D,Button3DLink,Card,Input,Badge,Switch,AvatarMedallion} from './components/ui/ui.jsx';
 import {speak} from './market.js';
 export const fmt=(s,p)=>p>=1000?p.toLocaleString(undefined,{maximumFractionDigits:0}):p>=1?p.toFixed(2):p.toPrecision(3);
 
@@ -60,4 +60,25 @@ export function ActionWidget({title,sub,agent,say,span}){
     <Button variant="ghost" onClick={()=>{setSched(s=>!s);say(sched?`${title} schedule off.`:`${title} runs every hour.`)}}>{sched?'Every hour ✓':'Every hour'}</Button>
     <span className="text-[11px] text-zinc-400">{state}{runs?` · ${runs} run${runs>1?'s':''}`:''}</span></div></Widget>;
 }
-export {Button,Card,Input,Badge,Switch,motion,AnimatePresence};
+export function Sparkline({data=[],width=260,height=64,color='#14e0c8'}){
+  const ref=useRef();
+  useEffect(()=>{const cv=ref.current;if(!cv||data.length<2)return;const dpr=devicePixelRatio||1;
+    cv.width=width*dpr;cv.height=height*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+    const vals=data.map(d=>d.c),hi=Math.max(...vals),lo=Math.min(...vals),rg=hi-lo||1;
+    const X=i=>i/(vals.length-1)*(width-8)+4,Y=v=>height-6-((v-lo)/rg)*(height-14);
+    const fill=x.createLinearGradient(0,0,0,height);fill.addColorStop(0,color+'55');fill.addColorStop(1,color+'00');
+    x.beginPath();vals.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
+    x.lineTo(X(vals.length-1),height);x.lineTo(X(0),height);x.closePath();x.fillStyle=fill;x.fill();
+    x.beginPath();vals.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
+    x.strokeStyle=color;x.lineWidth=2.2;x.shadowColor=color;x.shadowBlur=8;x.stroke();x.shadowBlur=0;
+    x.fillStyle='#f7f8f2';x.beginPath();x.arc(X(vals.length-1),Y(vals[vals.length-1]),3.4,0,7);x.fill();
+  },[data,width,height,color]);
+  return <canvas ref={ref} style={{width,height}} className="max-w-full"/>;
+}
+export function StatChip({label,value,sub,accent='#14e0c8'}){
+  return <div className="chip3d px-4 py-3 min-w-[128px]">
+    <div className="text-[9px] font-black tracking-[.2em]" style={{color:accent}}>{label}</div>
+    <div className="text-xl font-black leading-tight mt-0.5">{value}</div>
+    {sub&&<div className="text-[10px] text-zinc-400">{sub}</div>}</div>;
+}
+export {Button,Button3D,Button3DLink,Card,Input,Badge,Switch,AvatarMedallion,motion,AnimatePresence};

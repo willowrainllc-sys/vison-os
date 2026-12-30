@@ -3,10 +3,11 @@ import {createRootRoute,createRoute,createRouter,RouterProvider,Link,useNavigate
 import {motion,AnimatePresence} from 'framer-motion';
 import {PAGES,AGENTS,SYMBOLS,HEADLINES} from './data.js';
 import {useMarket,useLocal,speak} from './market.js';
-import {Button,Card,Input,Badge,Switch,Widget,ActionWidget,CandleChart,OrderBook,ExecutionDeck,Guide,fmt} from './widgets.jsx';
+import {Button,Button3DLink,Card,Input,Badge,Switch,Widget,ActionWidget,CandleChart,OrderBook,ExecutionDeck,Guide,AvatarMedallion,Sparkline,StatChip,fmt} from './widgets.jsx';
 
 const Ctx=createContext(null);const useV=()=>useContext(Ctx);
 const PAGE_WIDGETS={
+ 'overview':[['Vision Claw','Agent runtime lane','VISION CLAW'],['Forge','Build + ship lane','FORGE'],['Market City','Ledger market','LEDGER'],['Oversight','Towers watch','OVERSIGHT']],
  'all-systems':[['Vision Claw','Agent runtime lane','VISION CLAW'],['Forge','Build + ship lane','FORGE'],['Evolve','Self-improve lane','EVOLVE'],['Aegis','Guardian lane','AEGIS'],['Oversight','Towers watch','OVERSIGHT'],['Market City','Ledger market','LEDGER']],
  'team':[['Founder Desk','Command + briefings','FOUNDER DESK'],['Shared Brain','Team memory sync','SHARED BRAIN'],['Multiplayer','Crew sessions','MULTIPLAYER'],['Orchestration','Elite team routing','ORCHESTRATION']],
  'brains':[['Memory Core','Long-term recall','SHARED BRAIN'],['Training Room','Dataset → trainer','TRAINING ROOM'],['Model Lanes','In-house models','NANO'],['Render Box','Image + video models','RENDER BOX']],
@@ -42,7 +43,10 @@ function Shell(){
   const ticker=[...SYMBOLS,...SYMBOLS].map((s,i)=><span key={i} className="mx-4 font-mono text-xs"><b>{s}</b> <span className="text-[#14e0c8]">{fmt(s,market.prices[s])}</span></span>);
   return <Ctx.Provider value={ctx}><div className="flex h-screen w-screen overflow-hidden bg-[#050607]">
     <aside className="w-[228px] shrink-0 hidden md:flex flex-col m-2 mr-0 rounded-2xl border border-white/10 bg-[#0a0c0f]/95 shadow-[0_24px_60px_rgba(0,0,0,.8),inset_0_1px_0_rgba(255,255,255,.08)] overflow-hidden">
-      <nav className="flex-1 overflow-y-auto px-3 py-4">
+      <div className="px-4 pt-4 pb-1 flex items-center gap-2.5"><div className="orb" style={{width:30,height:30}}/>
+          <div className="leading-none"><div className="chrome text-lg font-black tracking-[.22em]">VISION</div>
+          <div className="text-[9px] font-bold tracking-[.3em] text-zinc-500 mt-0.5">OPERATING SYSTEM</div></div></div>
+      <nav className="flex-1 overflow-y-auto px-3 py-3">
         {[['ENTRY',['download','login','age','account-setup','permissions','splash']],['COMMAND',['overview','all-systems','team','studio']],['BRAIN & AGENTS',['brains','bot-farm','agents','infrastructure','bounty','browser','code','connectors']],['WORK',['tasks','trading','memecoin','stores','content','automation','security','swarm','control']],['COMMS',['towers','towers-two','location','forever','metrics','news','settings']]].map(([g,ids])=><div key={g} className="mb-4">
           <div className="px-2 pb-1.5 text-[10px] font-semibold tracking-[.18em] text-zinc-500">{g}</div>
           {ids.map(id=>{const p=PAGES.find(x=>x.id===id);return <Link key={id} to="/page/$id" params={{id}} className="flex items-center gap-2.5 px-2.5 py-[7px] rounded-lg text-[13px] text-zinc-300 hover:bg-white/[.07] hover:text-white [&.active]:bg-white/10 [&.active]:text-white [&.active]:shadow-[inset_0_1px_0_rgba(255,255,255,.12)]">
@@ -88,16 +92,107 @@ function TellVisio(){const{say,nav,order,prices,symbol}=useV();const[t,setT]=use
   return <div className="flex gap-1.5"><Input placeholder="Tell Visio…" value={t} onChange={e=>setT(e.target.value)} onKeyDown={e=>e.key==='Enter'&&go()} className="!py-2 text-xs"/>
     <Button onClick={go} className="!px-3">➤</Button></div>}
 
+const ENTRY=['download','login','age','account-setup','permissions','splash'];
+function OrbStage({size=128,ring=true}){
+  return <div className="relative grid place-items-center float-slow" style={{width:size*1.9,height:size*1.55}}>
+    <div className="orb-halo" style={{width:size*1.9,height:size*1.9}}/>
+    {ring&&<><div className="orb-ring dash" style={{width:size*1.62,height:size*1.62}}/>
+    <div className="orb-ring dash2" style={{width:size*1.34,height:size*1.34}}/></>}
+    <div className="orb" style={{width:size,height:size}}/>
+    <div className="orb-floor" style={{width:size*1.25,height:size*.3,bottom:-size*.16}}/></div>;
+}
+function SceneShell({page,children,tall}){
+  return <motion.section initial={{opacity:0,y:18}} animate={{opacity:1,y:0}}
+    transition={{type:'spring',stiffness:260,damping:26}}
+    className="scene mb-4" style={{'--a':page.a,'--b':page.b}}>
+    <div className="scene-stars"/><div className="scene-grid"/><div className="scene-sheen"/>
+    <div className={`relative z-10 ${tall?'min-h-[340px]':'min-h-[228px]'}`}>{children}</div>
+  </motion.section>;
+}
+function SceneTitle({page,center}){
+  return <div className={center?'text-center':''}>
+    <div className="font-mono text-[11px] font-bold tracking-[.34em]" style={{color:page.a}}>VISION OS</div>
+    <h1 className="chrome text-4xl sm:text-5xl font-black tracking-tight leading-none mt-1.5">{page.title}</h1>
+    <p className="text-sm text-zinc-300 mt-2 max-w-md" style={center?{marginInline:'auto'}:{}}>{page.tag}</p></div>;
+}
+function FloatPanels(){
+  const{prices,symbol,setSymbol,say,nav}=useV();
+  return <>
+    <div className="hidden xl:block absolute left-7 top-1/2 -translate-y-1/2 chip3d px-4 py-3.5 w-[218px] float-slow z-10">
+      <div className="text-[9px] font-black tracking-[.24em] text-[#ff2ea6] mb-2.5">FLEET ON TASK</div>
+      {['VISIO','SELENA','FORGE','AEGIS'].map(a=><button key={a}
+        onClick={()=>{say(`${a} on task. Reporting back to Visio.`);nav({to:'/page/$id',params:{id:'agents'}})}}
+        className="flex items-center gap-2.5 w-full py-1.5 cursor-pointer hover:text-[#14e0c8] text-left">
+        <AvatarMedallion name={a} size={30} dot={false}/>
+        <span className="text-xs font-black">{a}</span>
+        <span className="ml-auto text-[9px] font-black text-[#14e0c8]"><span className="pulse-dot">●</span> READY</span></button>)}
+    </div>
+    <div className="hidden xl:block absolute right-7 top-1/2 -translate-y-1/2 chip3d px-4 py-3.5 w-[218px] float-slower z-10">
+      <div className="text-[9px] font-black tracking-[.24em] text-[#22d3ee] mb-2.5">MARKET PULSE</div>
+      {['BTC','ETH','SOL','PEPE'].map(sym=><button key={sym}
+        onClick={()=>{setSymbol(sym);say(`${sym} on the desk at ${fmt(sym,prices[sym])}.`)}}
+        className={`flex w-full justify-between py-1.5 text-xs font-mono cursor-pointer hover:text-[#14e0c8] ${symbol===sym?'text-[#d8ff3d]':''}`}>
+        <span className="font-black">{sym}</span><span>{fmt(sym,prices[sym])}</span></button>)}
+    </div></>;
+}
 function Hero({page,children}){
-  return <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{type:'spring',stiffness:260,damping:26}}>
-    <div className="relative rounded-[2rem] overflow-hidden border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,.7)] mb-4 min-h-[180px]">
-      <img src={page.img} alt="" className="absolute inset-0 w-full h-full object-cover"/>
-      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent"/>
-      <div className="absolute inset-y-0 w-1/3 bg-white/10 blur-2xl sheen pointer-events-none"/>
-      <div className="relative p-6 flex flex-col justify-end min-h-[180px]">
-        <div className="font-mono text-xs text-[#d8ff3d] tracking-[.25em]">VISION OS</div>
-        <h1 className="text-4xl font-black tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,.9)]">{page.title}</h1>
-        {children}</div></div></motion.div>;
+  const{prices,candles,symbol,paper,say,nav}=useV();
+  const stats=<div className="flex gap-2.5 flex-wrap">
+    <StatChip label="AGENT FLEET" value="48" sub="all lanes reporting" accent={page.a}/>
+    <StatChip label="PAPER DESK" value={`$${paper.cash.toLocaleString(undefined,{maximumFractionDigits:0})}`} sub={`${paper.positions.length} open tickets`} accent="#d8ff3d"/>
+    <StatChip label={symbol} value={fmt(symbol,prices[symbol])} sub="live stream" accent={page.b}/></div>;
+  if(ENTRY.includes(page.id))return <SceneShell page={page} tall><FloatPanels/>
+    <div className="relative flex flex-col items-center px-6 pt-5 pb-7">
+      <OrbStage size={page.id==='splash'?150:118}/>
+      <div className="-mt-3"><SceneTitle page={page} center/></div>
+      {children&&<div className="mt-4 flex justify-center w-full">{children}</div>}
+    </div></SceneShell>;
+  if(page.id==='overview'){
+    const orbit=['VISIO','SELENA','FORGE','AEGIS','LEDGER','NOVA'];
+    return <SceneShell page={page} tall><FloatPanels/><div className="relative flex flex-col items-center px-6 pt-4 pb-7">
+      <div className="relative">
+        <OrbStage size={138}/>
+        {orbit.map((a,i)=>{const ang=i/orbit.length*Math.PI*2-Math.PI/2;
+          return <motion.button key={a} whileHover={{scale:1.14}} whileTap={{scale:.94}}
+            onClick={()=>{say(`${a} on task. Reporting back to Visio.`);nav({to:'/page/$id',params:{id:'agents'}})}}
+            className="absolute cursor-pointer" title={a}
+            style={{left:`calc(50% + ${Math.cos(ang)*168}px - 24px)`,top:`calc(50% + ${Math.sin(ang)*94}px - 24px)`}}>
+            <AvatarMedallion name={a} size={48}/></motion.button>})}
+      </div>
+      <div className="mt-1"><SceneTitle page={page} center/></div>
+      <div className="mt-5 flex justify-center">{stats}</div>
+      {children}
+    </div></SceneShell>;}
+  if(page.id==='trading'||page.id==='memecoin')return <SceneShell page={page}>
+    <div className="flex flex-wrap items-center gap-6 px-6 sm:px-8 py-6">
+      <div className="min-w-[240px]"><SceneTitle page={page}/>
+        <div className="mt-4 flex items-end gap-3">
+          <div><div className="text-[10px] font-black tracking-[.24em] text-zinc-400">{symbol} / USD</div>
+          <div className="text-4xl font-black font-mono text-[#14e0c8] drop-shadow-[0_0_18px_rgba(20,224,200,.45)]">{fmt(symbol,prices[symbol])}</div></div>
+          <Badge><span className="pulse-dot">●</span> LIVE</Badge></div></div>
+      <div className="hidden 2xl:flex">{stats}</div>
+      <div className="chip3d px-4 py-3 ml-auto"><div className="text-[9px] font-black tracking-[.22em] text-zinc-400 mb-1">{symbol} MOMENTUM</div>
+        <Sparkline data={candles[symbol]} width={300} height={72} color={page.a}/></div>
+      <div className="hidden xl:block"><OrbStage size={84}/></div>
+    </div>{children}</SceneShell>;
+  if(['agents','team','swarm','bot-farm'].includes(page.id))return <SceneShell page={page}>
+    <div className="flex flex-wrap items-center gap-6 px-6 sm:px-8 py-6">
+      <div className="min-w-[240px]"><SceneTitle page={page}/><div className="mt-4">{stats}</div></div>
+      <div className="ml-auto flex items-center gap-4">
+        <div className="grid grid-cols-4 gap-2.5">
+          {AGENTS.slice(0,8).map(a=><motion.button key={a} whileHover={{y:-4,scale:1.08}} whileTap={{scale:.94}}
+            className="cursor-pointer" title={a} onClick={()=>say(`${a} on task. Reporting back to Visio.`)}>
+            <AvatarMedallion name={a} size={56}/></motion.button>)}
+        </div>
+        <div className="hidden lg:block"><OrbStage size={92}/></div>
+      </div>
+    </div>{children}</SceneShell>;
+  return <SceneShell page={page}>
+    <div className="flex flex-wrap items-center gap-6 px-6 sm:px-8 py-6">
+      <div className="glyph-tile float-slower" style={{'--a':page.a,'--b':page.b,width:92,height:92,fontSize:34,color:'#f7f8f2'}}>{page.glyph}</div>
+      <div className="min-w-[240px] flex-1"><SceneTitle page={page}/><div className="mt-4">{stats}</div></div>
+      <div className="hidden lg:block ml-auto"><OrbStage size={96}/></div>
+    </div>{children}</SceneShell>;
 }
 const Grid=({children})=><div className="grid grid-cols-12 gap-4">{children}</div>;
 
@@ -107,10 +202,10 @@ function LoginPage({page}){const{say,nav}=useV();const[u,setU]=useState(''),[pw,
     <div className="space-y-3"><Input placeholder="Username" value={u} onChange={e=>setU(e.target.value)} autoComplete="username"/>
     <div className="relative"><Input type={show?'text':'password'} placeholder="Password" value={pw} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==='Enter'&&go()} autoComplete="current-password"/>
     <button className="absolute right-3 top-2.5 text-xs cursor-pointer" onClick={()=>setShow(s=>!s)}>{show?'Hide':'Show'}</button></div>
-    <Button className="w-full py-3" onClick={go}>LOG IN</Button>
+    <Button variant="neon" className="w-full py-3 text-sm" onClick={go}>LOG IN</Button>
     <div className="grid grid-cols-2 gap-2"><Button variant="ghost" onClick={()=>say('Google sign-in opens in the secure browser window.')}>G · Google</Button>
     <Button variant="ghost" onClick={()=>say('GitHub sign-in opens in the secure browser window.')}>◆ · GitHub</Button></div>
-    <Button variant="violet" className="w-full" onClick={()=>nav({to:'/page/$id',params:{id:'account-setup'}})}>CREATE ACCOUNT</Button></div></Widget>
+    <Button variant="primary" className="w-full py-3" onClick={()=>nav({to:'/page/$id',params:{id:'account-setup'}})}>CREATE ACCOUNT</Button></div></Widget>
     <ActionWidget title="Owner Deck" sub="Anthony command entry" agent="VISIO" say={say} span="lg:col-span-7"/></Grid></>}
 
 function SetupPage({page}){const{say,voiceOn,nav}=useV();const[style,setStyle]=useLocal('style','AI Agents & Ops');
@@ -132,11 +227,12 @@ function PermissionsPage({page}){const{say,voiceOn,nav}=useV();const[perms,setPe
 function AgentsPage({page}){const{say}=useV();const[sel,setSel]=useState(null);
   return <><Hero page={page}/><Grid><Widget title="ACTIVE AGENT FLEET & ROSTER" sub="48 agents · tap any card, it runs" span="lg:col-span-8" badge="48 AGENTS">
     <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2 max-h-[560px] overflow-y-auto pr-1">
-    {AGENTS.map((a,i)=><motion.button key={a} whileHover={{y:-4,scale:1.04}} whileTap={{scale:.95}} onClick={()=>{setSel(a);say(`${a} on task. Reporting back to Visio.`)}} className="glass rounded-2xl p-2 text-center cursor-pointer relative">
-      <img src={`./assets-vision-ui/faces/face-${String(i%30+1).padStart(2,'0')}.jpg`} alt="" className="w-full h-16 object-cover rounded-xl"/>
+    {AGENTS.map((a)=><motion.button key={a} whileHover={{y:-4,scale:1.04}} whileTap={{scale:.95}} onClick={()=>{setSel(a);say(`${a} on task. Reporting back to Visio.`)}} className="glass rounded-2xl p-2 text-center cursor-pointer relative">
+      <span className="flex justify-center py-1"><AvatarMedallion name={a} size={58}/></span>
       <div className="text-[9px] font-black mt-1.5 leading-tight">{a}</div><div className="text-[9px] text-[#14e0c8]">● READY</div></motion.button>)}</div></Widget>
   <Widget title={sel||'VISIO'} sub="Command lane" span="lg:col-span-4" badge="COMMAND">
-    <div className="orb w-24 h-24 rounded-full mx-auto my-3"/><p className="text-sm text-zinc-300 text-center">{sel?`${sel} is working its lane under Visio.`:'Visio commands the fleet. Pick an agent.'}</p>
+    {sel?<div className="flex justify-center my-3"><AvatarMedallion name={sel} size={96}/></div>
+      :<div className="flex justify-center my-1"><OrbStage size={82}/></div>}<p className="text-sm text-zinc-300 text-center">{sel?`${sel} is working its lane under Visio.`:'Visio commands the fleet. Pick an agent.'}</p>
     <Button className="w-full mt-3" onClick={()=>say(`${sel||'VISIO'} status: all lanes green.`)}>Status report</Button></Widget></Grid></>}
 
 function TradingPage({page,memecoin}){const{prices,candles,symbol,setSymbol,order,paper,say,trades,nav}=useV();
@@ -204,7 +300,7 @@ function TasksPage({page}){const{say}=useV();const[tasks,setTasks]=useLocal('tas
 function StoresPage({page}){const{say}=useV();const[cart,setCart]=useLocal('cart',[]);
   const items=[['Vision Hoodie',64],['Orb Tee',38],['Operator Jacket',120],['Visio Cap',28],['Market City Crew',54],['Guardian Windbreaker',88]];
   return <><Hero page={page}/><Grid>{items.map(([n,p])=><Widget key={n} title={n.toUpperCase()} sub={`$${p}`} span="lg:col-span-4" badge="STORE">
-    <div className="h-24 rounded-2xl bg-gradient-to-br from-[#6d28ff]/50 via-black to-[#14e0c8]/40 flex items-center justify-center text-3xl font-black rainbow">V</div>
+    <div className="glyph-tile h-24 text-4xl" style={{'--a':'#ffb020','--b':'#ff2ea6'}}><span className="rainbow">V</span></div>
     <Button className="w-full mt-3" onClick={()=>{setCart(c=>[...c,n]);say(`${n} in cart. Checkout stays in-app.`)}}>Add to cart</Button></Widget>)}
   <Widget title="CART" sub={`${cart.length} items · in-app checkout`} span="lg:col-span-12">
     <div className="flex gap-2 flex-wrap items-center">{cart.map((c,i)=><Badge key={i}>{c}</Badge>)}
@@ -222,6 +318,28 @@ function SettingsPage({page}){const{voiceOn,setVoiceOn,say}=useV();const[s,setS]
     {Object.entries(s).map(([k,v])=><Row key={k} label={k[0].toUpperCase()+k.slice(1)} on={v} flip={()=>setS(x=>({...x,[k]:!v}))}/>)}</div></Widget>
   <ActionWidget title="Language" sub="Auto-match device + switcher" agent="VISIO" say={say} span="lg:col-span-5"/></Grid></>}
 
+function OverviewPage({page}){const{say,nav,prices,symbol,setSymbol,log}=useV();
+  return <><Hero page={page}/><Grid>
+    <Widget title="AGENT FLEET" sub="Tap any specialist — it runs its lane" span="lg:col-span-5" badge="48 AGENTS">
+      <div className="grid grid-cols-4 gap-2.5">
+        {AGENTS.slice(0,12).map(a=><motion.button key={a} whileHover={{y:-4,scale:1.06}} whileTap={{scale:.94}}
+          className="cursor-pointer flex flex-col items-center gap-1" onClick={()=>say(`${a} on task. Reporting back to Visio.`)}>
+          <AvatarMedallion name={a} size={52}/>
+          <span className="text-[8px] font-black leading-tight text-center">{a}</span></motion.button>)}
+      </div>
+      <Button variant="primary" className="w-full mt-3 py-3" onClick={()=>nav({to:'/page/$id',params:{id:'agents'}})}>Full roster →</Button></Widget>
+    <Widget title="MARKET PULSE" sub="Tap a symbol, the desk follows" span="lg:col-span-4" badge="LIVE">
+      {SYMBOLS.map(sym=><button key={sym} onClick={()=>{setSymbol(sym);say(`${sym} on the desk at ${fmt(sym,prices[sym])}.`)}}
+        className={`flex w-full justify-between py-2 border-b border-white/10 text-sm font-mono cursor-pointer hover:text-[#14e0c8] ${symbol===sym?'text-[#d8ff3d]':''}`}>
+        <span className="font-bold">{sym}</span><span>{fmt(sym,prices[sym])}</span></button>)}
+      <Button variant="neon" className="w-full mt-3 py-3" onClick={()=>nav({to:'/page/$id',params:{id:'trading'}})}>Open trading desk →</Button></Widget>
+    <Widget title="LIVE LOG" sub="Every run reports here" span="lg:col-span-3" badge="LOG">
+      <div className="space-y-1.5 max-h-52 overflow-y-auto">{log.slice(0,8).map((l,i)=>
+        <div key={i} className="text-xs text-zinc-300"><span className="font-mono text-[#14e0c8]">{l.at}</span> {l.t}</div>)}
+        {log.length===0&&<p className="text-xs text-zinc-400">Visio is standing by. Give an order below or tap a lane.</p>}</div></Widget>
+    {PAGE_WIDGETS.overview.map(([t,sub,a])=><ActionWidget key={t} title={t} sub={sub} agent={a} say={say} span="lg:col-span-3"/>)}
+  </Grid></>}
+
 function GenericPage({page}){const{say,log}=useV();const widgets=PAGE_WIDGETS[page.id]||[[page.title+' Core','Main lane','VISIO'],['Agent Lane','Owning team','ORCHESTRATION'],['Schedule','Hourly routines','OFFLINE WORKERS'],['Receipts','Work log','LEDGER']];
   return <><Hero page={page}/><Grid>
     {widgets.map(([t,s,a],i)=><ActionWidget key={t} title={t} sub={s} agent={a} say={say} span={i%3===0?'lg:col-span-5':'lg:col-span-3'}/>)}
@@ -230,10 +348,31 @@ function GenericPage({page}){const{say,log}=useV();const widgets=PAGE_WIDGETS[pa
   </Grid></>}
 
 function FlowPage({page}){const{say,nav}=useV();const[age,setAge]=useState('');
-  if(page.id==='download')return <><Hero page={page}><p className="text-zinc-200 mt-1">Mac · Phone · Computer · GitHub repo</p></Hero><Grid>
-    {[['Download for Mac','Vision desktop'],['Download for Phone','Play Store build'],['Download for Computer','Windows / Linux'],['GitHub Repo','Source + releases']].map(([t,s])=>
-    <Widget key={t} title={t.toUpperCase()} sub={s} span="lg:col-span-3"><Button variant="violet" className="w-full" onClick={()=>say(`${t} — package building from the release lane.`)}>{t}</Button></Widget>)}
-    <Widget title="ENTER VISION" sub="Already have it?" span="lg:col-span-12"><Button className="w-full py-3" onClick={()=>nav({to:'/page/$id',params:{id:'login'}})}>Open Vision →</Button></Widget></Grid></>;
+  if(page.id==='download'){
+    const repo='https://github.com/willowrainllc-sys/vison-os';
+    const plats=[
+      ['Mac','Vision desktop for macOS','M4 5h16v11H4z M2 20h20','#22d3ee','#8b3dff','neon'],
+      ['Windows','Vision desktop for Windows','M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z','#14e0c8','#22d3ee','primary'],
+      ['Phone','Vision in your pocket','M8 3h8v18H8z M11 18h2','#ff2ea6','#ffb020','gold'],
+      ['GitHub','Source, releases and builds','M8 4 4 8l4 4 M16 4l4 4-4 4 M13 3l-2 18','#d8ff3d','#14e0c8','ghost']];
+    return <><Hero page={page}>
+      <div className="flex gap-2.5 flex-wrap justify-center">
+        <StatChip label="AGENT FLEET" value="48" sub="specialists included" accent="#d8ff3d"/>
+        <StatChip label="PLATFORMS" value="Mac · Win · Phone" sub="one account, every screen" accent="#22d3ee"/>
+        <StatChip label="SOURCE" value="GitHub" sub="willowrainllc-sys/vison-os" accent="#ff2ea6"/></div>
+    </Hero><Grid>
+    {plats.map(([t,sub,d,a,b,v])=><Widget key={t} title={t.toUpperCase()} sub={sub} span="lg:col-span-3" badge="VISION OS">
+      <div className="glyph-tile h-28 mb-3" style={{'--a':a,'--b':b}}>
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#f7f8f2" strokeWidth="1.7"
+          strokeLinecap="round" strokeLinejoin="round" style={{filter:`drop-shadow(0 0 10px ${a})`}}><path d={d}/></svg></div>
+      <Button3DLink variant={v} href={repo} target="_blank" rel="noreferrer" className="w-full py-3">
+        {t==='GitHub'?'Open the repo':`Download for ${t}`}</Button3DLink></Widget>)}
+    <Widget title="EVERYTHING IN THE BOX" sub="One download, the whole command deck" span="lg:col-span-8" badge="VISION OS">
+      <div className="flex flex-wrap gap-2">{['48-agent fleet','Trading desks','Studio renders','Vision Browser','Connectors','Tasks + routines','News live media','Voice command'].map(f=>
+        <span key={f} className="chip3d px-3.5 py-2 text-xs font-bold">{f}</span>)}</div></Widget>
+    <Widget title="ALREADY HAVE IT?" sub="Jump straight into your deck" span="lg:col-span-4">
+      <Button variant="neon" className="w-full py-3.5 text-sm" onClick={()=>nav({to:'/page/$id',params:{id:'login'}})}>Open Vision →</Button></Widget>
+    </Grid></>;}
   if(page.id==='age')return <><Hero page={page}/><Grid><Widget title="AGE VERIFICATION" sub="21+ operator check" span="lg:col-span-6" badge="VISION">
     <Input placeholder="Birth year" inputMode="numeric" value={age} onChange={e=>setAge(e.target.value)}/>
     <Button className="w-full py-3 mt-3" onClick={()=>{const y=parseInt(age);if(y&&new Date().getFullYear()-y>=21){say('Verified. Welcome, operator.');nav({to:'/page/$id',params:{id:'account-setup'}})}else say('Enter a valid birth year, 21+.')}}>CONTINUE</Button></Widget></Grid></>;
@@ -249,7 +388,7 @@ function PageView(){const{id}=useParams({from:'/page/$id'});const page=PAGES.fin
   return <motion.div key={key} initial={{opacity:0,x:24}} animate={{opacity:1,x:0}} transition={{type:'spring',stiffness:300,damping:28}}>
     {key==='login'?<LoginPage page={page}/>:key==='account-setup'?<SetupPage page={page}/>:key==='permissions'?<PermissionsPage page={page}/>
     :key==='agents'||key==='team'?<AgentsPage page={page}/>:key==='trading'?<TradingPage page={page}/>:key==='memecoin'?<TradingPage page={page} memecoin/>
-    :key==='browser'?<BrowserPage page={page}/>:key==='studio'||key==='content'?<StudioPage page={page}/>:key==='code'?<CodePage page={page}/>
+    :key==='overview'?<OverviewPage page={page}/>:key==='browser'?<BrowserPage page={page}/>:key==='studio'||key==='content'?<StudioPage page={page}/>:key==='code'?<CodePage page={page}/>
     :key==='connectors'?<ConnectorsPage page={page}/>:key==='tasks'?<TasksPage page={page}/>:key==='stores'?<StoresPage page={page}/>
     :key==='news'?<NewsPage page={page}/>:key==='settings'?<SettingsPage page={page}/>
     :['download','age','splash'].includes(key)?<FlowPage page={page}/>:<GenericPage page={page}/>}
