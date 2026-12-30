@@ -4,6 +4,8 @@ import {motion,AnimatePresence} from 'framer-motion';
 import {PAGES,AGENTS,SYMBOLS,HEADLINES} from './data.js';
 import {useMarket,useLocal,speak} from './market.js';
 import {Button,Button3DLink,Card,Input,Badge,Switch,Widget,ActionWidget,CandleChart,OrderBook,ExecutionDeck,Guide,AvatarMedallion,Sparkline,StatChip,fmt} from './widgets.jsx';
+import {OnyxOverview,OnyxTrading,OnyxBrains,OnyxAgents,OnyxConnectors} from './onyx/OnyxPages.jsx';
+import './onyx/onyx.css';
 
 const Ctx=createContext(null);const useV=()=>useContext(Ctx);
 const PAGE_WIDGETS={
@@ -29,6 +31,8 @@ function Shell(){
   const market=useMarket();const nav=useNavigate();
   const [caption,setCaption]=useState('Vision online. Tell me what to handle.');
   const [voiceOn,setVoiceOn]=useLocal('voice',true);const [cmd,setCmd]=useState(false);const [q,setQ]=useState('');
+  const [clockNow,setClockNow]=useState(()=>new Date());useEffect(()=>{const id=setInterval(()=>setClockNow(new Date()),1000);return()=>clearInterval(id)},[]);
+  const clock=clockNow.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const [symbol,setSymbol]=useState('SOL');
   const [paper,setPaper]=useLocal('paper',{cash:10000,positions:[]});
   const [log,setLog]=useLocal('log',[]);
@@ -41,7 +45,19 @@ function Shell(){
   useEffect(()=>{const h=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCmd(c=>!c)}};addEventListener('keydown',h);return()=>removeEventListener('keydown',h)},[]);
   const ctx={...market,say,caption,voiceOn,setVoiceOn,symbol,setSymbol,paper,setPaper,order,log,nav};
   const ticker=[...SYMBOLS,...SYMBOLS].map((s,i)=><span key={i} className="mx-4 font-mono text-xs"><b>{s}</b> <span className="text-[#14e0c8]">{fmt(s,market.prices[s])}</span></span>);
-  return <Ctx.Provider value={ctx}><div className="flex h-screen w-screen overflow-hidden bg-[#050607]">
+  return <Ctx.Provider value={ctx}><div className="flex flex-col h-screen w-screen overflow-hidden bg-[#050607]">
+    <div className="onyx-chrome">
+      <div className="onyx-lights"><span className="onyx-light r"/><span className="onyx-light y"/><span className="onyx-light g"/></div>
+      <div className="onyx-brand"><div className="orb"/>VISION</div>
+      <div className="onyx-status">
+        <span className="onyx-tag">🌙 NIGHT · ONYX BLACK</span>
+        <span className="onyx-tag live">✦ MARKET CITY ACTIVE</span>
+        <span className="onyx-tag hot">GUARDIAN · PAPER ONLY</span>
+        <span className="onyx-clock">{clock}</span>
+      </div>
+    </div>
+    <nav className="onyx-tabs">{PAGES.filter(p=>p.group!=='ENTRY').map(p=><Link key={p.id} to="/page/$id" params={{id:p.id}} className="onyx-tab" activeProps={{className:'onyx-tab on'}}>{p.title}</Link>)}</nav>
+    <div className="flex flex-1 min-h-0 w-full">
     <aside className="w-[228px] shrink-0 hidden md:flex flex-col m-2 mr-0 rounded-2xl border border-white/10 bg-[#0a0c0f]/95 shadow-[0_24px_60px_rgba(0,0,0,.8),inset_0_1px_0_rgba(255,255,255,.08)] overflow-hidden">
       <div className="px-4 pt-4 pb-1 flex items-center gap-2.5"><div className="orb" style={{width:30,height:30}}/>
           <div className="leading-none"><div className="chrome text-lg font-black tracking-[.22em]">VISION</div>
@@ -72,7 +88,7 @@ function Shell(){
         {[['overview','Home'],['agents','Agents'],['trading','Trading'],['browser','Browser'],['login','Entry']].map(([id,l])=>
         <Link key={id} to="/page/$id" params={{id}} className="px-3 py-1.5 rounded-lg [&.active]:bg-[#6d28ff]/60">{l}</Link>)}
         <Link to="/desk/mobile" className="px-3 py-1.5 rounded-lg">MT5</Link></nav>
-    </main>
+    </main></div>
     <AnimatePresence>{cmd&&<motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-24" onClick={()=>setCmd(false)}>
       <motion.div initial={{y:-24,scale:.97}} animate={{y:0,scale:1}} transition={{type:'spring',stiffness:400,damping:28}} className="glass rounded-3xl w-[min(560px,92vw)] p-4 relative" onClick={e=>e.stopPropagation()}>
         <Input autoFocus placeholder="Search pages + actions…" value={q} onChange={e=>setQ(e.target.value)}
@@ -81,6 +97,17 @@ function Shell(){
           <button key={p.id} className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-sm cursor-pointer" onClick={()=>{nav({to:'/page/$id',params:{id:p.id}});setCmd(false)}}>
           <span className="font-mono text-[#14e0c8] text-xs mr-2">{String(p.n).padStart(2,'0')}</span>{p.title}</button>)}</div>
       </motion.div></motion.div>}</AnimatePresence>
+    <footer className="onyx-statbar">
+        <div className="onyx-stat"><b>{PAGES.length}</b><span>Systems</span></div>
+        <div className="onyx-stat"><b>{AGENTS.length}</b><span>Agents</span></div>
+        <div className="onyx-stat"><b>9</b><span>Connectors</span></div>
+        <div className="onyx-stat"><b>${paper.cash.toLocaleString(undefined,{maximumFractionDigits:0})}</b><span>Paper Trading · {paper.positions.length} open</span></div>
+        <div className="onyx-actions"><span className="navsection hidden lg:block">OPEN TASKS & QUICK ACTION BAR</span>
+          <button className="onyx-act" onClick={()=>say('Brief queued. Visio is reading the house board.')}>▶ RUN BRIEF</button>
+          <button className="onyx-act" onClick={()=>{say('Unison health check running across every lane.');nav({to:'/page/$id',params:{id:'all-systems'}})}}>◉ UNISON HEALTH</button>
+          <button className="onyx-act" onClick={()=>say('Chief order noted. Routing to Visio now.')}>⌁ CHIEF ORDER</button>
+        </div>
+      </footer>
   </div></Ctx.Provider>;
 }
 function TellVisio(){const{say,nav,order,prices,symbol}=useV();const[t,setT]=useState('');
@@ -382,16 +409,16 @@ function FlowPage({page}){const{say,nav}=useV();const[age,setAge]=useState('');
       onAnimationComplete={()=>nav({to:'/page/$id',params:{id:'overview'}})}/></Widget></Grid></>;
   return <GenericPage page={page}/>}
 
-function PageView(){const{id}=useParams({from:'/page/$id'});const page=PAGES.find(p=>p.id===id)||PAGES[6];
+function PageView(){const{id}=useParams({from:'/page/$id'});const page=PAGES.find(p=>p.id===id)||PAGES[6];const v=useV();
   useEffect(()=>{scrollTo(0,0)},[id]);
   const key=page.id;
   return <motion.div key={key} initial={{opacity:0,x:24}} animate={{opacity:1,x:0}} transition={{type:'spring',stiffness:300,damping:28}}>
     {key==='login'?<LoginPage page={page}/>:key==='account-setup'?<SetupPage page={page}/>:key==='permissions'?<PermissionsPage page={page}/>
-    :key==='agents'||key==='team'?<AgentsPage page={page}/>:key==='trading'?<TradingPage page={page}/>:key==='memecoin'?<TradingPage page={page} memecoin/>
-    :key==='overview'?<OverviewPage page={page}/>:key==='browser'?<BrowserPage page={page}/>:key==='studio'||key==='content'?<StudioPage page={page}/>:key==='code'?<CodePage page={page}/>
-    :key==='connectors'?<ConnectorsPage page={page}/>:key==='tasks'?<TasksPage page={page}/>:key==='stores'?<StoresPage page={page}/>
+    :key==='agents'||key==='team'?<OnyxAgents page={page} v={v}/>:key==='trading'?<OnyxTrading page={page} v={v}/>:key==='memecoin'?<OnyxTrading page={page} v={v} memecoin/>
+    :key==='overview'?<OnyxOverview page={page} v={v}/>:key==='browser'?<BrowserPage page={page}/>:key==='studio'||key==='content'?<StudioPage page={page}/>:key==='code'?<CodePage page={page}/>
+    :key==='connectors'?<OnyxConnectors page={page} v={v}/>:key==='tasks'?<TasksPage page={page}/>:key==='stores'?<StoresPage page={page}/>
     :key==='news'?<NewsPage page={page}/>:key==='settings'?<SettingsPage page={page}/>
-    :['download','age','splash'].includes(key)?<FlowPage page={page}/>:<GenericPage page={page}/>}
+    :['download','age','splash'].includes(key)?<FlowPage page={page}/>:key==='brains'?<OnyxBrains page={page} v={v}/>:<GenericPage page={page}/>}
   </motion.div>}
 
 function Superchart(){const{prices,candles,symbol,setSymbol,order,paper,say}=useV();
