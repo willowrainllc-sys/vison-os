@@ -325,3 +325,18 @@ function publicView(c) {
 }
 
 module.exports = { CONNECTORS, byId, GROUPS, envNames, tokenEnvName, publicView };
+
+// House extension (wiring branch feat/connector-wiring, Dec 30, 2026):
+// the house connector extension entries live in ./house-registry.js and
+// are re-exported here so the connectors hub/status surfaces can read
+// them from this one registry module. House entries carry a houseState
+// (SPEC-ONLY / BLOCKED / EXCLUDED) — listing != connected, the same rule
+// this file's header states. Values never live in the repo: env NAMES
+// and status only.
+try {
+  const houseExt = require('./house-registry');
+  module.exports.HOUSE_CONNECTORS =
+    houseExt && Array.isArray(houseExt.HOUSE_CONNECTORS) ? houseExt.HOUSE_CONNECTORS : [];
+} catch (e) {
+  module.exports.HOUSE_CONNECTORS = [];
+}
