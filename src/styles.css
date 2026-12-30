@@ -1,0 +1,12 @@
+@import "tailwindcss";
+html,body{background:#050607;color:#f7f8f2;font-family:Inter,system-ui,sans-serif}
+.glass{background:linear-gradient(145deg,rgba(28,31,38,.82),rgba(10,10,14,.78));backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -18px 30px rgba(0,0,0,.35)}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 85% -10%,rgba(139,61,255,.22),transparent 60%),radial-gradient(500px 200px at 0% 110%,rgba(20,224,200,.14),transparent 60%);pointer-events:none}
+.orb{background:radial-gradient(circle at 35% 30%,#fff 0 4%,#22d3ee 12%,#6d28ff 38%,#ff2ea6 62%,#12041f 78%);box-shadow:0 0 40px rgba(139,61,255,.8),0 0 90px rgba(34,211,238,.45),inset -12px -14px 30px rgba(0,0,0,.7),inset 8px 8px 18px rgba(255,255,255,.35);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{animation:ticker 30s linear infinite}
+@keyframes sheen{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+.sheen{animation:sheen 5s ease-in-out infinite}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:linear-gradient(#8b3dff,#14e0c8);border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+.rainbow{background:linear-gradient(90deg,#d8ff3d,#14e0c8,#22d3ee,#8b3dff,#ff2ea6,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent}
