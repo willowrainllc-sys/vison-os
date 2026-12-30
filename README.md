@@ -108,3 +108,10 @@ drive-by calls; inbound bridge is Bearer-only; peer URLs must be https.
 Never expose :8787 raw to the internet — phone/bridge access via Tailscale
 serve or an authenticated tunnel only, because local UI routes trust the
 same-origin page (no per-user login in Vision OS yet).
+
+## Team brief: 34 designs, code map, and gaps
+
+Anthony's 34 chosen Vision designs are the spec; code must match them as a
+real app, not a poster. Full brief: [docs/34-DESIGNS-AND-CODE-GAPS.md](docs/34-DESIGNS-AND-CODE-GAPS.md).
+Open gaps are tracked in Issues. No secrets in this repo — credentials live
+server-side in the host vault only.
