@@ -5,7 +5,14 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "browse": "node browser-runner.js"
+    "browse": "node browser-runner.js",
+    "build:src": "esbuild src/App.jsx --bundle --format=iife --outfile=dist/app.bundle.js"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
   },
   "engines": {
     "node": ">=18"

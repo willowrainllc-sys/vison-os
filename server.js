@@ -16,6 +16,7 @@ const { spawn } = require('child_process');
 const visionOs = require('./vision-os-core'); // OS control plane: tasks/routines/crawl/research/browser
 const VoiceEngine = require('./voice-engine.js'); // Lane 4 smooth-human voice
 const phoneTasks = require('./os-task-store'); // Lane 6 phone terminal (/api/phone/*)
+const halDesk = require('./api/_lib/hal-desk'); // HAL bounty desk (Red Hat Team Desk, /api/bounty/*)
 
 // Host .env loader (zero-dep): Anthony pastes values into .env next to
 // server.js on HIS host only (.gitignore covers .env*). Allowlisted keys,
@@ -543,6 +544,12 @@ const server = http.createServer(async (req, res) => {
   if (reqUrl.pathname.startsWith('/api/phone/')) {
     if (await phoneTasks.handle(req, res, reqUrl)) return;
     return sendJson(res, 404, { ok: false, error: 'unknown phone route' });
+  }
+  // HAL bounty desk: state + tasks + run spawn + pipeline ingest.
+  // handle() returns true for every /api/bounty/* path (404s unknown ones
+  // itself) and false for everything else. No submit route exists by design.
+  if (reqUrl.pathname.startsWith('/api/bounty/')) {
+    if (await halDesk.handle(req, res, reqUrl)) return;
   }
   // Vision OS control plane (tasks/routines/research/browser/code surfaces)
   if (reqUrl.pathname.startsWith('/api/os/') || reqUrl.pathname === '/api/research') {
