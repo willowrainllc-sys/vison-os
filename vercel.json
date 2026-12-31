@@ -7,10 +7,7 @@
   "api/connector/mcp.js": {
    "maxDuration": 120
   },
-  "api/connectors/[id]/action.js": {
-   "maxDuration": 60
-  },
-  "api/connectors/[id]/callback.js": {
+  "api/connectors/[id]/[...slug].js": {
    "maxDuration": 60
   }
  },
